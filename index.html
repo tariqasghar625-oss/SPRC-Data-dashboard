@@ -261,22 +261,30 @@
     .chart-foot a { color: var(--blue); text-decoration: none; }
     .chart-foot a:hover { text-decoration: underline; }
 
-    /* Indicator Summary Panel Underneath Chart */
-    .summary-panel {
-      background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--blue);
-      border-radius: 2px; padding: 16px 20px; margin-bottom: 20px;
+    /* Editorial Summary & Key Figures (Unboxed, Newspaper / FRED Style) */
+    .summary-section {
+      border-top: 1px solid var(--border);
+      padding: 18px 0 22px;
+      margin-bottom: 10px;
     }
-    .summary-panel h3 {
-      font-family: "IBM Plex Sans", sans-serif; font-size: 0.92rem; font-weight: 600; color: var(--navy); margin: 0 0 10px;
+    .summary-section h3 {
+      font-family: "IBM Plex Sans", sans-serif; font-size: 0.78rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin: 0 0 12px;
     }
-    .sum-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
-    .sum-stat { background: #FFFFFF; border: 1px solid var(--border); border-radius: 2px; padding: 9px 12px; }
-    .sum-stat span { display: block; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.3px; }
-    .sum-stat strong { font-size: 0.92rem; color: var(--navy); font-weight: 600; }
-    .summary-panel p { margin: 0 0 8px; font-size: 0.88rem; color: #334155; }
-    .sum-src-line { font-size: 0.78rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 8px; margin-top: 8px; }
-    .sum-src-line a { color: var(--blue); text-decoration: none; word-break: break-all; }
-    .sum-src-line a:hover { text-decoration: underline; }
+    .key-figures {
+      display: grid; grid-template-columns: repeat(4, minmax(120px, 1fr));
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    @media (max-width: 720px) { .key-figures { grid-template-columns: repeat(2, 1fr); } }
+    .kf-col { padding: 10px 14px 10px 0; border-right: 1px solid var(--border); }
+    .kf-col:not(:first-child) { padding-left: 14px; }
+    .kf-col:last-child { border-right: none; }
+    .kf-col span { display: block; font-size: 0.71rem; color: var(--muted); margin-bottom: 2px; }
+    .kf-col strong { font-family: "IBM Plex Mono", monospace; font-size: 0.9rem; color: var(--navy); font-weight: 500; }
+    .summary-note { margin: 0 0 10px; font-size: 0.9rem; line-height: 1.65; color: #2D3748; max-width: 78ch; }
+    .summary-src { font-size: 0.8rem; color: var(--muted); }
+    .summary-src strong { color: var(--text); font-weight: 600; }
 
     /* Tables */
     table.data-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; border-top: 2px solid var(--navy); border-bottom: 1px solid var(--navy); }
@@ -490,7 +498,7 @@
             <div class="chart-meta">
               <span>Units: <strong id="cUnits">—</strong></span>
               <span>Frequency: <strong id="cFreq">—</strong></span>
-              <span>Source: <a id="cSrcLink" href="#" target="_blank" rel="noopener">—</a></span>
+              <span>Source: <strong id="cSrc">—</strong></span>
               <span>Last Released: <strong id="cLast">—</strong></span>
               <span>Next Expected: <strong id="cNext" style="color:var(--blue);">—</strong></span>
             </div>
@@ -560,19 +568,17 @@
             </div>
           </div>
 
-          <!-- SUMMARY SECTION UNDERNEATH CHART -->
-          <div class="summary-panel">
-            <h3>Summary</h3>
-            <div class="sum-stats">
-              <div class="sum-stat"><span>Latest</span><strong id="sumLatest">—</strong></div>
-              <div class="sum-stat"><span>High</span><strong id="sumHigh">—</strong></div>
-              <div class="sum-stat"><span>Low</span><strong id="sumLow">—</strong></div>
-              <div class="sum-stat"><span>Earliest</span><strong id="sumStart">—</strong></div>
+          <!-- EDITORIAL SUMMARY & NOTES SECTION UNDERNEATH CHART -->
+          <div class="summary-section">
+            <h3>Notes &amp; Key Figures</h3>
+            <div class="key-figures">
+              <div class="kf-col"><span>Latest</span><strong id="sumLatest">—</strong></div>
+              <div class="kf-col"><span>High</span><strong id="sumHigh">—</strong></div>
+              <div class="kf-col"><span>Low</span><strong id="sumLow">—</strong></div>
+              <div class="kf-col"><span>Earliest</span><strong id="sumStart">—</strong></div>
             </div>
-            <p id="sumPlain">—</p>
-            <div class="sum-src-line">
-              <strong>Data fetched from:</strong> <a id="sumSrcUrl" href="#" target="_blank" rel="noopener">—</a>
-            </div>
+            <p class="summary-note" id="sumPlain">—</p>
+            <div class="summary-src">Source: <strong id="sumSrcName">—</strong></div>
           </div>
 
           <table class="data-table">
@@ -714,8 +720,8 @@
         <a href="https://www.sprc.org.pk/" target="_blank">SPRC Website</a>
         <a href="https://www.sprc.org.pk/" target="_blank">Services Portfolio &amp; Partners</a>
         <a href="https://www.sprc.org.pk/" target="_blank">Careers &amp; Contact Us</a>
-        <a href="#" onclick="downloadMasterCSV(); return false;" style="color:#93C5FD;">Download All Data (CSV with Sources)</a>
-        <a href="#" onclick="downloadMasterExcel(); return false;" style="color:#93C5FD;">Download All Data (Excel with Sources)</a>
+        <a href="#" onclick="downloadMasterCSV(); return false;" style="color:#93C5FD;">Download All Data (CSV)</a>
+        <a href="#" onclick="downloadMasterExcel(); return false;" style="color:#93C5FD;">Download All Data (Excel)</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -882,26 +888,21 @@
 
     function renderIndicatorDetails() {
       const s = currentSeries;
-      const srcUrl = s.source_url || "https://easydata.sbp.org.pk/";
       document.getElementById("cTitle").textContent = s.title;
       document.getElementById("cLatest").textContent = s.latest_formatted;
       document.getElementById("cUnits").textContent = s.units;
       document.getElementById("cFreq").textContent = s.frequency;
-      const srcLink = document.getElementById("cSrcLink");
-      srcLink.textContent = s.source;
-      srcLink.href = srcUrl;
+      document.getElementById("cSrc").textContent = s.source;
       document.getElementById("cLast").textContent = s.last_released;
       document.getElementById("cNext").textContent = s.next_release;
-      document.getElementById("cFootSrc").innerHTML = `Source: <strong>${s.source}</strong> — <a href="${srcUrl}" target="_blank" rel="noopener">${srcUrl}</a>`;
+      document.getElementById("cFootSrc").textContent = `Source: ${s.source}`;
 
       document.getElementById("sumLatest").textContent = `${s.summary.latest_formatted} (${s.latest_period})`;
       document.getElementById("sumHigh").textContent = s.summary.high_formatted;
       document.getElementById("sumLow").textContent = s.summary.low_formatted;
       document.getElementById("sumStart").textContent = s.summary.earliest_formatted;
       document.getElementById("sumPlain").textContent = s.summary.plain_english;
-      const sumUrlEl = document.getElementById("sumSrcUrl");
-      sumUrlEl.textContent = `${s.source} (${srcUrl})`;
-      sumUrlEl.href = srcUrl;
+      document.getElementById("sumSrcName").textContent = s.source;
 
       const tb = document.getElementById("obsBody");
       tb.innerHTML = "";
@@ -1011,9 +1012,9 @@
     function renderPeerChart(key, btn) {
       if (btn) { btn.parentElement.querySelectorAll(".btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); }
       const rows = (P.peer_benchmarks && P.peer_benchmarks[key]) || [];
-      document.getElementById("peerFoot").innerHTML = key === "private_credit_gdp_2025"
-        ? `Source: <strong>World Bank WDI (2025)</strong> — <a href="https://data.worldbank.org/indicator/FD.AST.PRVT.GD.ZS" target="_blank" rel="noopener">data.worldbank.org/indicator/FD.AST.PRVT.GD.ZS</a>`
-        : `Source: <strong>IMF GFSR &amp; SBP (Jun 2026)</strong> — <a href="https://www.sbp.org.pk/publications/q_reviews/q_reviews.htm" target="_blank" rel="noopener">sbp.org.pk/publications/q_reviews</a>`;
+      document.getElementById("peerFoot").textContent = key === "private_credit_gdp_2025"
+        ? "Source: World Bank, World Development Indicators (2025)"
+        : "Source: International Monetary Fund (GFSR) & State Bank of Pakistan (Jun 2026)";
       if (peerChart) peerChart.destroy();
       peerChart = new Chart(document.getElementById("peerChart"), {
         type: "bar",
@@ -1219,25 +1220,22 @@
       a.click();
     }
 
-    // ── EXPORTS WITH FULL SOURCE & FETCH URL ATTRIBUTION ──
+    // ── EXPORTS WITH PROPER OFFICIAL SOURCE NAME (NO URLS) ──
     function copyCitation(btn) {
       const s = currentSeries;
-      const url = s.source_url || "https://easydata.sbp.org.pk/";
-      navigator.clipboard.writeText(`${s.title}. Source: ${s.source} (${url}). Compiled by Social Policy Resource Centre (https://www.sprc.org.pk).`);
+      navigator.clipboard.writeText(`${s.title}. Source: ${s.source}. Compiled by Social Policy Resource Centre (SPRC).`);
       const o = btn.textContent; btn.textContent = "Copied!"; setTimeout(() => btn.textContent = o, 1400);
     }
 
     function downloadCSV() {
       const s = currentSeries;
-      const url = s.source_url || "https://easydata.sbp.org.pk/";
       const rows = [
         ["Series", s.title],
         ["Sector", s.sector_name],
         ["Units", s.units],
         ["Frequency", s.frequency],
         ["Source", s.source],
-        ["Source URL (Fetched From)", url],
-        ["Compiled By", "Social Policy Resource Centre (https://www.sprc.org.pk)"],
+        ["Compiled By", "Social Policy Resource Centre (SPRC)"],
         [],
         ["Period", `${s.title} (${s.units})`],
         ...s.data
@@ -1251,15 +1249,13 @@
 
     function downloadExcel() {
       const s = currentSeries;
-      const url = s.source_url || "https://easydata.sbp.org.pk/";
       const rows = [
         ["Series", s.title],
         ["Sector", s.sector_name],
         ["Units", s.units],
         ["Frequency", s.frequency],
         ["Source", s.source],
-        ["Source URL (Fetched From)", url],
-        ["Compiled By", "Social Policy Resource Centre (https://www.sprc.org.pk)"],
+        ["Compiled By", "Social Policy Resource Centre (SPRC)"],
         [],
         ["Period", `Value (${s.units})`],
         ...s.data
@@ -1268,8 +1264,8 @@
       if (window.XLSX) {
         const wb = XLSX.utils.book_new();
         const ws = XLSX.utils.aoa_to_sheet(rows);
-        ws["!cols"] = [{ wch: 26 }, { wch: 58 }];
-        XLSX.utils.book_append_sheet(wb, ws, "Data & Source");
+        ws["!cols"] = [{ wch: 24 }, { wch: 52 }];
+        XLSX.utils.book_append_sheet(wb, ws, "Data");
         XLSX.writeFile(wb, `${fname}.xlsx`);
       } else {
         downloadCSV();
@@ -1278,19 +1274,16 @@
 
     function downloadPNG() {
       const s = currentSeries;
-      const url = s.source_url || "https://easydata.sbp.org.pk/";
       const src = document.getElementById("mainChart");
       const out = document.createElement("canvas");
-      out.width = src.width; out.height = src.height + 86;
+      out.width = src.width; out.height = src.height + 68;
       const ctx = out.getContext("2d");
       ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, out.width, out.height);
       ctx.fillStyle = "#102A43"; ctx.font = "600 17px 'IBM Plex Sans', sans-serif";
       ctx.fillText(`SPRC Data  |  ${s.title}`, 18, 28);
       ctx.drawImage(src, 0, 40);
       ctx.fillStyle = "#486581"; ctx.font = "12px 'IBM Plex Sans', sans-serif";
-      ctx.fillText(`Source: ${s.source}  •  Units: ${s.units}  •  Compiled by SPRC (sprc.org.pk)`, 18, out.height - 26);
-      ctx.fillStyle = "#1D5B8C"; ctx.font = "11px 'IBM Plex Mono', monospace";
-      ctx.fillText(`Fetched from: ${url}`, 18, out.height - 10);
+      ctx.fillText(`Source: ${s.source}  •  Units: ${s.units}  •  Social Policy Resource Centre (SPRC)`, 18, out.height - 12);
       const a = document.createElement("a");
       a.href = out.toDataURL("image/png");
       a.download = `${s.title.replace(/[^a-z0-9]+/gi, "_")}_SPRC.png`;
@@ -1298,35 +1291,33 @@
     }
 
     function downloadMasterCSV() {
-      const rows = [["Sector", "Series", "Frequency", "Units", "Source", "Source URL (Fetched From)", "Period", "Value"]];
+      const rows = [["Sector", "Series", "Frequency", "Units", "Source", "Period", "Value"]];
       P.series.forEach(s => {
-        const url = s.source_url || "https://easydata.sbp.org.pk/";
-        s.data.forEach(([per, val]) => rows.push([s.sector_name, s.title, s.frequency, s.units, s.source, url, per, val]));
+        s.data.forEach(([per, val]) => rows.push([s.sector_name, s.title, s.frequency, s.units, s.source, per, val]));
       });
       const csv = rows.map(r => r.map(x => `"${String(x ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
-      a.download = "SPRC_Pakistan_Data_With_Sources.csv";
+      a.download = "SPRC_Pakistan_Data.csv";
       a.click();
     }
 
     function downloadMasterExcel() {
       if (!window.XLSX) { downloadMasterCSV(); return; }
-      const dataRows = [["Sector", "Series", "Frequency", "Units", "Source", "Source URL (Fetched From)", "Period", "Value"]];
-      const srcRows = [["Sector", "Series", "Frequency", "Units", "Source Agency / Publication", "Source URL (Fetched From)", "Latest Period", "Latest Value"]];
+      const dataRows = [["Sector", "Series", "Frequency", "Units", "Source", "Period", "Value"]];
+      const srcRows = [["Sector", "Series", "Frequency", "Units", "Source", "Latest Period", "Latest Value"]];
       P.series.forEach(s => {
-        const url = s.source_url || "https://easydata.sbp.org.pk/";
-        srcRows.push([s.sector_name, s.title, s.frequency, s.units, s.source, url, s.latest_period, s.latest_formatted]);
-        s.data.forEach(([per, val]) => dataRows.push([s.sector_name, s.title, s.frequency, s.units, s.source, url, per, val]));
+        srcRows.push([s.sector_name, s.title, s.frequency, s.units, s.source, s.latest_period, s.latest_formatted]);
+        s.data.forEach(([per, val]) => dataRows.push([s.sector_name, s.title, s.frequency, s.units, s.source, per, val]));
       });
       const wb = XLSX.utils.book_new();
       const ws1 = XLSX.utils.aoa_to_sheet(dataRows);
-      ws1["!cols"] = [{ wch: 28 }, { wch: 42 }, { wch: 12 }, { wch: 24 }, { wch: 36 }, { wch: 52 }, { wch: 14 }, { wch: 14 }];
+      ws1["!cols"] = [{ wch: 28 }, { wch: 42 }, { wch: 12 }, { wch: 24 }, { wch: 44 }, { wch: 14 }, { wch: 14 }];
       const ws2 = XLSX.utils.aoa_to_sheet(srcRows);
-      ws2["!cols"] = [{ wch: 28 }, { wch: 42 }, { wch: 12 }, { wch: 24 }, { wch: 38 }, { wch: 54 }, { wch: 14 }, { wch: 18 }];
+      ws2["!cols"] = [{ wch: 28 }, { wch: 42 }, { wch: 12 }, { wch: 24 }, { wch: 46 }, { wch: 14 }, { wch: 18 }];
       XLSX.utils.book_append_sheet(wb, ws1, "All Time Series");
-      XLSX.utils.book_append_sheet(wb, ws2, "Data Sources");
-      XLSX.writeFile(wb, "SPRC_Pakistan_Data_With_Sources.xlsx");
+      XLSX.utils.book_append_sheet(wb, ws2, "Sources");
+      XLSX.writeFile(wb, "SPRC_Pakistan_Data.xlsx");
     }
 
     // Boot

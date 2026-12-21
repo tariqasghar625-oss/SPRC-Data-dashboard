@@ -49,7 +49,7 @@ SECTORS = [
         "slug": "trade-tariffs",
         "name": "International Trade, Tariffs & Customs",
         "old_cat": "Trade & Tariffs",
-        "desc": "Merchandise exports and imports, FBR customs duty collections, and Pakistan's statutory import tariff rationalization schedule."
+        "desc": "Merchandise exports, imports, trade balance, textile/petroleum/machinery groups, services trade, FBR customs duties, import-stage sales tax, and statutory tariff schedules."
     },
     {
         "slug": "sme-export-finance",
@@ -142,16 +142,18 @@ SOURCE_URLS = {
 
 def format_with_unit(val, units):
     u = (units or "").lower()
+    sign = "-" if isinstance(val, (int, float)) and val < 0 else ""
+    av = abs(val) if isinstance(val, (int, float)) else val
     if "usd billions" in u:
-        return f"${val} Bn"
+        return f"{sign}${av} Bn"
     if "usd per barrel" in u:
-        return f"${val}/bbl"
+        return f"{sign}${av}/bbl"
     if "pkr trillions" in u:
-        return f"Rs {val} Tn"
+        return f"{sign}Rs {av} Tn"
     if "pkr billions" in u:
-        return f"Rs {val:,.1f} Bn" if val >= 100 else f"Rs {val} Bn"
+        return f"{sign}Rs {av:,.1f} Bn" if isinstance(av, (int, float)) and av >= 100 else f"{sign}Rs {av} Bn"
     if "pkr per 1 usd" in u:
-        return f"Rs {val} / USD"
+        return f"{sign}Rs {av} / USD"
     if "thousands of accounts" in u:
         return f"{val:,.1f}k Accounts"
     if "number of borrowers" in u:

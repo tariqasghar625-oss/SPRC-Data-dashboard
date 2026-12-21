@@ -165,12 +165,134 @@ def build_catalog():
         },
         {
             "id": "PKCUSTOMS", "title": "FBR Customs Duty Collections",
-            "category": "Trade & Tariffs", "frequency": "Monthly", "units": "PKR Billions",
-            "source": "Federal Board of Revenue (FBR)", "last_released": "FY26 Provisional",
-            "next_release": "Jan 1–2, 2027", "chart_type": "bar", "ticker": False,
-            "note": "Federal customs duties collected on merchandise imports. Grew 16.4% in FY25 to Rs 1,284.6 Bn (led by POL at 22.7% share and vehicles) and scaled to ~Rs 1,355 Bn in FY26.",
+            "category": "Trade & Tariffs", "frequency": "Annual", "units": "PKR Billions",
+            "source": "Federal Board of Revenue (Revenue Division Year Book)", "last_released": "FY26 Provisional",
+            "next_release": "July 2027 (Annual) / Monthly", "chart_type": "bar", "ticker": False,
+            "note": "Net customs duties collected by Pakistan Customs on merchandise imports. Expanded from Rs 627.0 Bn in FY20 to Rs 1,104.1 Bn (FY24), Rs 1,284.6 Bn (FY25), and Rs 1,355.0 Bn (FY26 provisional).",
             "data": [
-                ["FY24", 1103.5], ["FY25", 1284.6], ["FY26 (Prov.)", 1355.0]
+                ["FY20", 627.0], ["FY21", 748.4], ["FY22", 1011.0], ["FY23", 931.0],
+                ["FY24", 1104.1], ["FY25", 1284.6], ["FY26 (Prov.)", 1355.0]
+            ]
+        },
+        {
+            "id": "PKTRDBAL", "title": "Merchandise Goods Trade Balance (Deficit)",
+            "category": "Trade & Tariffs", "frequency": "Annual", "units": "USD Billions",
+            "source": "Pakistan Bureau of Statistics & State Bank of Pakistan", "last_released": "FY25 (-$26.7B)",
+            "next_release": "Jan 3–5, 2027 (Monthly)", "chart_type": "bar", "ticker": False,
+            "note": "Annual balance of trade in merchandise goods (exports minus imports). Widened to -$39.0B in FY22, narrowed to -$22.2B in FY24 under import compression, and widened again to -$26.7B in FY25.",
+            "data": [
+                ["FY18", -30.9], ["FY19", -27.6], ["FY20", -21.1], ["FY21", -28.7],
+                ["FY22", -39.0], ["FY23", -24.8], ["FY24", -22.2], ["FY25", -26.7]
+            ]
+        },
+        {
+            "id": "PKTEXTEXP", "title": "Textile Group Exports",
+            "category": "Trade & Tariffs", "frequency": "Annual", "units": "USD Billions",
+            "source": "Pakistan Bureau of Statistics", "last_released": "FY25 ($17.88B)",
+            "next_release": "Jan 18–20, 2027 (Monthly)", "chart_type": "bar", "ticker": False,
+            "note": "Pakistan's largest export earner, comprising knitwear, readymade garments, bedwear, cotton cloth, and yarn. Peaked at $19.33B in FY22, eased to $16.50B in FY23, and recovered to $17.88B in FY25.",
+            "data": [
+                ["FY19", 13.33], ["FY20", 12.52], ["FY21", 15.40], ["FY22", 19.33],
+                ["FY23", 16.50], ["FY24", 16.65], ["FY25", 17.88]
+            ]
+        },
+        {
+            "id": "PKPETIMP", "title": "Petroleum Group Imports",
+            "category": "Trade & Tariffs", "frequency": "Annual", "units": "USD Billions",
+            "source": "Pakistan Bureau of Statistics", "last_released": "FY25 ($16.9B)",
+            "next_release": "Jan 18–20, 2027 (Monthly)", "chart_type": "bar", "ticker": False,
+            "note": "Annual import bill for crude oil, refined petroleum products, LNG, and LPG. Surged from $10.5B in FY20 to $21.2B in FY22 during global energy price spikes before stabilizing near $16.9B in FY24–FY25.",
+            "data": [
+                ["FY20", 10.5], ["FY21", 11.4], ["FY22", 21.2], ["FY23", 17.0],
+                ["FY24", 16.9], ["FY25", 16.9]
+            ]
+        },
+        {
+            "id": "PKMACHIMP", "title": "Machinery Group Imports",
+            "category": "Trade & Tariffs", "frequency": "Annual", "units": "USD Billions",
+            "source": "Pakistan Bureau of Statistics", "last_released": "FY25 ($9.7B)",
+            "next_release": "Jan 18–20, 2027 (Monthly)", "chart_type": "bar", "ticker": False,
+            "note": "Annual imports of power-generating, electrical (including solar panels), telecom, textile, and industrial machinery. Fell to $5.8B in FY23 during LC restrictions before rebounding to $9.7B in FY25.",
+            "data": [
+                ["FY20", 6.5], ["FY21", 7.6], ["FY22", 8.9], ["FY23", 5.8],
+                ["FY24", 8.5], ["FY25", 9.7]
+            ]
+        },
+        {
+            "id": "PKSERVEXP", "title": "Exports of Services",
+            "category": "Trade & Tariffs", "frequency": "Annual", "units": "USD Billions",
+            "source": "State Bank of Pakistan (Balance of Payments)", "last_released": "FY26 ($10.05B)",
+            "next_release": "Jan 18–20, 2027 (Monthly)", "chart_type": "line", "ticker": False,
+            "note": "Total foreign exchange receipts from services exports (ICT, business services, transport, and travel). Crossed $10.05B in FY26, nearly doubling from $5.44B in FY20.",
+            "data": [
+                ["FY19", 5.45], ["FY20", 5.44], ["FY21", 5.95], ["FY22", 7.10],
+                ["FY23", 7.30], ["FY24", 7.81], ["FY25", 8.45], ["FY26", 10.05]
+            ]
+        },
+        {
+            "id": "PKSERVIMP", "title": "Imports of Services",
+            "category": "Trade & Tariffs", "frequency": "Annual", "units": "USD Billions",
+            "source": "State Bank of Pakistan (Balance of Payments)", "last_released": "FY26 ($11.94B)",
+            "next_release": "Jan 18–20, 2027 (Monthly)", "chart_type": "line", "ticker": False,
+            "note": "Annual payments for imported services, led by sea/air freight, travel, and technical/business services. Spiked to $12.94B in FY22 on global shipping costs before reaching $11.94B in FY26.",
+            "data": [
+                ["FY19", 9.03], ["FY20", 7.96], ["FY21", 7.78], ["FY22", 12.94],
+                ["FY23", 8.02], ["FY24", 10.12], ["FY25", 11.29], ["FY26", 11.94]
+            ]
+        },
+        {
+            "id": "PKSERVBAL", "title": "Services Trade Balance",
+            "category": "Trade & Tariffs", "frequency": "Annual", "units": "USD Billions",
+            "source": "State Bank of Pakistan (Balance of Payments)", "last_released": "FY26 (-$1.89B)",
+            "next_release": "Jan 18–20, 2027 (Monthly)", "chart_type": "bar", "ticker": False,
+            "note": "Net balance on trade in services (services exports minus services imports). Narrowed from -$5.84B in FY22 to -$1.89B in FY26 as ICT export receipts grew.",
+            "data": [
+                ["FY19", -3.58], ["FY20", -2.52], ["FY21", -1.83], ["FY22", -5.84],
+                ["FY23", -0.72], ["FY24", -2.31], ["FY25", -2.84], ["FY26", -1.89]
+            ]
+        },
+        {
+            "id": "PKSTIMP", "title": "FBR Sales Tax Collected at Import Stage",
+            "category": "Trade & Tariffs", "frequency": "Annual", "units": "PKR Billions",
+            "source": "Federal Board of Revenue (Revenue Division Year Book)", "last_released": "FY25 (Rs 2,281.9 Bn)",
+            "next_release": "Annual FBR Year Book", "chart_type": "bar", "ticker": False,
+            "note": "General Sales Tax collected by Pakistan Customs directly at the import stage. Rose from Rs 876.0 Bn in FY20 to Rs 2,281.9 Bn in FY25, making border taxation a primary pillar of federal indirect revenue.",
+            "data": [
+                ["FY20", 876.0], ["FY21", 1116.0], ["FY22", 1740.7], ["FY23", 1616.3],
+                ["FY24", 1864.0], ["FY25", 2281.9]
+            ]
+        },
+        {
+            "id": "PKSTDOM", "title": "FBR Domestic Sales Tax Collection",
+            "category": "Trade & Tariffs", "frequency": "Annual", "units": "PKR Billions",
+            "source": "Federal Board of Revenue (Revenue Division Year Book)", "last_released": "FY25 (Rs 1,619.5 Bn)",
+            "next_release": "Annual FBR Year Book", "chart_type": "bar", "ticker": False,
+            "note": "Net Sales Tax collected on domestic goods and services (excluding import-stage sales tax). Increased from Rs 720.0 Bn in FY20 to Rs 1,619.5 Bn in FY25, remaining smaller than import-stage sales tax.",
+            "data": [
+                ["FY20", 720.0], ["FY21", 872.0], ["FY22", 791.5], ["FY23", 975.1],
+                ["FY24", 1222.8], ["FY25", 1619.5]
+            ]
+        },
+        {
+            "id": "PKSTIMPSHARE", "title": "Import-Stage Share of Total FBR Sales Tax",
+            "category": "Trade & Tariffs", "frequency": "Annual", "units": "Percent (%)",
+            "source": "Federal Board of Revenue (Revenue Division Year Book)", "last_released": "FY25 (58.5%)",
+            "next_release": "Annual FBR Year Book", "chart_type": "line", "ticker": False,
+            "note": "Share of total FBR net Sales Tax collected at customs stations on imports rather than domestically. Peaked at 68.7% in FY22 and stood at 58.5% in FY25.",
+            "data": [
+                ["FY20", 54.9], ["FY21", 56.1], ["FY22", 68.7], ["FY23", 62.4],
+                ["FY24", 60.4], ["FY25", 58.5]
+            ]
+        },
+        {
+            "id": "PKCDTOSHARE", "title": "Customs Duty Share of Total FBR Tax Collection",
+            "category": "Trade & Tariffs", "frequency": "Annual", "units": "Percent (%)",
+            "source": "Federal Board of Revenue (Revenue Division Year Book)", "last_released": "FY25 (10.9%)",
+            "next_release": "Annual FBR Year Book", "chart_type": "line", "ticker": False,
+            "note": "Customs Duty as a percentage of total FBR federal tax revenue. Declined from 16.4% in FY22 to 10.9% in FY25 as direct tax collections expanded faster than customs duties.",
+            "data": [
+                ["FY20", 15.7], ["FY21", 15.8], ["FY22", 16.4], ["FY23", 13.0],
+                ["FY24", 11.9], ["FY25", 10.9]
             ]
         },
         {
@@ -438,13 +560,35 @@ def build_catalog():
         {
             "id": "PKFBRTAX", "title": "FBR Federal Tax Collection",
             "category": "Fiscal & Debt", "frequency": "Monthly", "units": "PKR Billions",
-            "source": "Federal Board of Revenue / MoF", "last_released": "FY26 Prov. (Rs 13,010 Bn)",
+            "source": "Federal Board of Revenue (Revenue Division Year Book)", "last_released": "FY26 Prov. (Rs 13,010 Bn)",
             "next_release": "Jan 1–2, 2027", "chart_type": "bar", "ticker": False,
             "note": "Annual federal tax revenue collected by FBR across direct taxes, sales tax, FED, and customs duties.",
             "data": [
                 ["FY15", 2588.2], ["FY16", 3112.0], ["FY17", 3361.0], ["FY18", 3842.1],
                 ["FY19", 3829.5], ["FY20", 3997.9], ["FY21", 4764.3], ["FY22", 6142.8],
                 ["FY23", 7169.1], ["FY24", 9311.0], ["FY25", 11744.3], ["FY26", 13010.4]
+            ]
+        },
+        {
+            "id": "PKFBRDIRECT", "title": "FBR Direct Taxes Collection",
+            "category": "Fiscal & Debt", "frequency": "Annual", "units": "PKR Billions",
+            "source": "Federal Board of Revenue (Revenue Division Year Book)", "last_released": "FY25 (Rs 5,792.0 Bn)",
+            "next_release": "Annual FBR Year Book", "chart_type": "bar", "ticker": False,
+            "note": "Net federal direct taxes (income tax, corporate tax, and withholding taxes) collected by FBR, increasing from Rs 1,523.0 Bn in FY20 to Rs 5,792.0 Bn in FY25.",
+            "data": [
+                ["FY20", 1523.0], ["FY21", 1726.0], ["FY22", 2285.0], ["FY23", 3271.0],
+                ["FY24", 4530.7], ["FY25", 5792.0]
+            ]
+        },
+        {
+            "id": "PKFBRFED", "title": "FBR Federal Excise Duty (FED) Collection",
+            "category": "Fiscal & Debt", "frequency": "Annual", "units": "PKR Billions",
+            "source": "Federal Board of Revenue (Revenue Division Year Book)", "last_released": "FY25 (Rs 767.0 Bn)",
+            "next_release": "Annual FBR Year Book", "chart_type": "bar", "ticker": False,
+            "note": "Net Federal Excise Duty collected on domestic and imported excisable goods and services (including tobacco, cement, beverages, and air travel), rising from Rs 250.0 Bn in FY20 to Rs 767.0 Bn in FY25.",
+            "data": [
+                ["FY20", 250.0], ["FY21", 277.0], ["FY22", 320.0], ["FY23", 370.0],
+                ["FY24", 577.5], ["FY25", 767.0]
             ]
         },
         {

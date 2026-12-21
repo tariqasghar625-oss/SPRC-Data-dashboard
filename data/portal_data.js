@@ -1,6 +1,6 @@
 window.SPRC_PORTAL_DATA = {
-  "updated_at": "Dec 21, 2026 • 03:40 AM PKT",
-  "live_fx_rate": 276.68,
+  "updated_at": "Dec 21, 2026 • 02:43 PM PKT",
+  "live_fx_rate": 276.7,
   "sectors": [
     {
       "slug": "external-sector",
@@ -12,7 +12,7 @@ window.SPRC_PORTAL_DATA = {
       "slug": "trade-tariffs",
       "name": "International Trade, Tariffs & Customs",
       "old_cat": "Trade & Tariffs",
-      "desc": "Merchandise exports and imports, FBR customs duty collections, and Pakistan's statutory import tariff rationalization schedule."
+      "desc": "Merchandise exports, imports, trade balance, textile/petroleum/machinery groups, services trade, FBR customs duties, import-stage sales tax, and statutory tariff schedules."
     },
     {
       "slug": "sme-export-finance",
@@ -61,7 +61,7 @@ window.SPRC_PORTAL_DATA = {
     {
       "id": "PKUSDPKR",
       "name": "USD / PKR",
-      "formatted_value": "Rs 276.68 / USD",
+      "formatted_value": "Rs 276.7 / USD",
       "period": "Latest (2026-12-21)"
     },
     {
@@ -381,16 +381,16 @@ window.SPRC_PORTAL_DATA = {
         ],
         [
           "Latest (2026-12-21)",
-          276.68
+          276.7
         ]
       ],
       "sector_slug": "external-sector",
       "sector_name": "External Sector & Exchange Rate",
       "source_url": "https://www.sbp.org.pk/ecodata/rates/m2m/m2m-current.asp",
-      "latest_formatted": "Rs 276.68 / USD",
+      "latest_formatted": "Rs 276.7 / USD",
       "latest_period": "Latest (2026-12-21)",
       "summary": {
-        "latest_formatted": "Rs 276.68 / USD",
+        "latest_formatted": "Rs 276.7 / USD",
         "earliest_formatted": "Rs 70.3 / USD (FY08)",
         "high_formatted": "Rs 286.0 / USD (FY23)",
         "low_formatted": "Rs 70.3 / USD (FY08)",
@@ -771,18 +771,34 @@ window.SPRC_PORTAL_DATA = {
       "id": "PKCUSTOMS",
       "title": "FBR Customs Duty Collections",
       "category": "Trade & Tariffs",
-      "frequency": "Monthly",
+      "frequency": "Annual",
       "units": "PKR Billions",
-      "source": "Federal Board of Revenue (FBR)",
+      "source": "Federal Board of Revenue (Revenue Division Year Book)",
       "last_released": "FY26 Provisional",
-      "next_release": "Jan 1–2, 2027",
+      "next_release": "July 2027 (Annual) / Monthly",
       "chart_type": "bar",
       "ticker": false,
-      "note": "Federal customs duties collected on merchandise imports. Grew 16.4% in FY25 to Rs 1,284.6 Bn (led by POL at 22.7% share and vehicles) and scaled to ~Rs 1,355 Bn in FY26.",
+      "note": "Net customs duties collected by Pakistan Customs on merchandise imports. Expanded from Rs 627.0 Bn in FY20 to Rs 1,104.1 Bn (FY24), Rs 1,284.6 Bn (FY25), and Rs 1,355.0 Bn (FY26 provisional).",
       "data": [
         [
+          "FY20",
+          627.0
+        ],
+        [
+          "FY21",
+          748.4
+        ],
+        [
+          "FY22",
+          1011.0
+        ],
+        [
+          "FY23",
+          931.0
+        ],
+        [
           "FY24",
-          1103.5
+          1104.1
         ],
         [
           "FY25",
@@ -800,10 +816,607 @@ window.SPRC_PORTAL_DATA = {
       "latest_period": "FY26 (Prov.)",
       "summary": {
         "latest_formatted": "Rs 1,355.0 Bn",
-        "earliest_formatted": "Rs 1,103.5 Bn (FY24)",
+        "earliest_formatted": "Rs 627.0 Bn (FY20)",
         "high_formatted": "Rs 1,355.0 Bn (FY26 (Prov.))",
-        "low_formatted": "Rs 1,103.5 Bn (FY24)",
-        "plain_english": "Federal customs duties collected on merchandise imports. Grew 16.4% in FY25 to Rs 1,284.6 Bn (led by POL at 22.7% share and vehicles) and scaled to ~Rs 1,355 Bn in FY26."
+        "low_formatted": "Rs 627.0 Bn (FY20)",
+        "plain_english": "Net customs duties collected by Pakistan Customs on merchandise imports. Expanded from Rs 627.0 Bn in FY20 to Rs 1,104.1 Bn (FY24), Rs 1,284.6 Bn (FY25), and Rs 1,355.0 Bn (FY26 provisional)."
+      }
+    },
+    {
+      "id": "PKTRDBAL",
+      "title": "Merchandise Goods Trade Balance (Deficit)",
+      "category": "Trade & Tariffs",
+      "frequency": "Annual",
+      "units": "USD Billions",
+      "source": "Pakistan Bureau of Statistics & State Bank of Pakistan",
+      "last_released": "FY25 (-$26.7B)",
+      "next_release": "Jan 3–5, 2027 (Monthly)",
+      "chart_type": "bar",
+      "ticker": false,
+      "note": "Annual balance of trade in merchandise goods (exports minus imports). Widened to -$39.0B in FY22, narrowed to -$22.2B in FY24 under import compression, and widened again to -$26.7B in FY25.",
+      "data": [
+        [
+          "FY18",
+          -30.9
+        ],
+        [
+          "FY19",
+          -27.6
+        ],
+        [
+          "FY20",
+          -21.1
+        ],
+        [
+          "FY21",
+          -28.7
+        ],
+        [
+          "FY22",
+          -39.0
+        ],
+        [
+          "FY23",
+          -24.8
+        ],
+        [
+          "FY24",
+          -22.2
+        ],
+        [
+          "FY25",
+          -26.7
+        ]
+      ],
+      "sector_slug": "trade-tariffs",
+      "sector_name": "International Trade, Tariffs & Customs",
+      "source_url": "https://easydata.sbp.org.pk/",
+      "latest_formatted": "-$26.7 Bn",
+      "latest_period": "FY25",
+      "summary": {
+        "latest_formatted": "-$26.7 Bn",
+        "earliest_formatted": "-$30.9 Bn (FY18)",
+        "high_formatted": "-$21.1 Bn (FY20)",
+        "low_formatted": "-$39.0 Bn (FY22)",
+        "plain_english": "Annual balance of trade in merchandise goods (exports minus imports). Widened to -$39.0B in FY22, narrowed to -$22.2B in FY24 under import compression, and widened again to -$26.7B in FY25."
+      }
+    },
+    {
+      "id": "PKTEXTEXP",
+      "title": "Textile Group Exports",
+      "category": "Trade & Tariffs",
+      "frequency": "Annual",
+      "units": "USD Billions",
+      "source": "Pakistan Bureau of Statistics",
+      "last_released": "FY25 ($17.88B)",
+      "next_release": "Jan 18–20, 2027 (Monthly)",
+      "chart_type": "bar",
+      "ticker": false,
+      "note": "Pakistan's largest export earner, comprising knitwear, readymade garments, bedwear, cotton cloth, and yarn. Peaked at $19.33B in FY22, eased to $16.50B in FY23, and recovered to $17.88B in FY25.",
+      "data": [
+        [
+          "FY19",
+          13.33
+        ],
+        [
+          "FY20",
+          12.52
+        ],
+        [
+          "FY21",
+          15.4
+        ],
+        [
+          "FY22",
+          19.33
+        ],
+        [
+          "FY23",
+          16.5
+        ],
+        [
+          "FY24",
+          16.65
+        ],
+        [
+          "FY25",
+          17.88
+        ]
+      ],
+      "sector_slug": "trade-tariffs",
+      "sector_name": "International Trade, Tariffs & Customs",
+      "source_url": "https://easydata.sbp.org.pk/",
+      "latest_formatted": "$17.88 Bn",
+      "latest_period": "FY25",
+      "summary": {
+        "latest_formatted": "$17.88 Bn",
+        "earliest_formatted": "$13.33 Bn (FY19)",
+        "high_formatted": "$19.33 Bn (FY22)",
+        "low_formatted": "$12.52 Bn (FY20)",
+        "plain_english": "Pakistan's largest export earner, comprising knitwear, readymade garments, bedwear, cotton cloth, and yarn. Peaked at $19.33B in FY22, eased to $16.50B in FY23, and recovered to $17.88B in FY25."
+      }
+    },
+    {
+      "id": "PKPETIMP",
+      "title": "Petroleum Group Imports",
+      "category": "Trade & Tariffs",
+      "frequency": "Annual",
+      "units": "USD Billions",
+      "source": "Pakistan Bureau of Statistics",
+      "last_released": "FY25 ($16.9B)",
+      "next_release": "Jan 18–20, 2027 (Monthly)",
+      "chart_type": "bar",
+      "ticker": false,
+      "note": "Annual import bill for crude oil, refined petroleum products, LNG, and LPG. Surged from $10.5B in FY20 to $21.2B in FY22 during global energy price spikes before stabilizing near $16.9B in FY24–FY25.",
+      "data": [
+        [
+          "FY20",
+          10.5
+        ],
+        [
+          "FY21",
+          11.4
+        ],
+        [
+          "FY22",
+          21.2
+        ],
+        [
+          "FY23",
+          17.0
+        ],
+        [
+          "FY24",
+          16.9
+        ],
+        [
+          "FY25",
+          16.9
+        ]
+      ],
+      "sector_slug": "trade-tariffs",
+      "sector_name": "International Trade, Tariffs & Customs",
+      "source_url": "https://easydata.sbp.org.pk/",
+      "latest_formatted": "$16.9 Bn",
+      "latest_period": "FY25",
+      "summary": {
+        "latest_formatted": "$16.9 Bn",
+        "earliest_formatted": "$10.5 Bn (FY20)",
+        "high_formatted": "$21.2 Bn (FY22)",
+        "low_formatted": "$10.5 Bn (FY20)",
+        "plain_english": "Annual import bill for crude oil, refined petroleum products, LNG, and LPG. Surged from $10.5B in FY20 to $21.2B in FY22 during global energy price spikes before stabilizing near $16.9B in FY24–FY25."
+      }
+    },
+    {
+      "id": "PKMACHIMP",
+      "title": "Machinery Group Imports",
+      "category": "Trade & Tariffs",
+      "frequency": "Annual",
+      "units": "USD Billions",
+      "source": "Pakistan Bureau of Statistics",
+      "last_released": "FY25 ($9.7B)",
+      "next_release": "Jan 18–20, 2027 (Monthly)",
+      "chart_type": "bar",
+      "ticker": false,
+      "note": "Annual imports of power-generating, electrical (including solar panels), telecom, textile, and industrial machinery. Fell to $5.8B in FY23 during LC restrictions before rebounding to $9.7B in FY25.",
+      "data": [
+        [
+          "FY20",
+          6.5
+        ],
+        [
+          "FY21",
+          7.6
+        ],
+        [
+          "FY22",
+          8.9
+        ],
+        [
+          "FY23",
+          5.8
+        ],
+        [
+          "FY24",
+          8.5
+        ],
+        [
+          "FY25",
+          9.7
+        ]
+      ],
+      "sector_slug": "trade-tariffs",
+      "sector_name": "International Trade, Tariffs & Customs",
+      "source_url": "https://easydata.sbp.org.pk/",
+      "latest_formatted": "$9.7 Bn",
+      "latest_period": "FY25",
+      "summary": {
+        "latest_formatted": "$9.7 Bn",
+        "earliest_formatted": "$6.5 Bn (FY20)",
+        "high_formatted": "$9.7 Bn (FY25)",
+        "low_formatted": "$5.8 Bn (FY23)",
+        "plain_english": "Annual imports of power-generating, electrical (including solar panels), telecom, textile, and industrial machinery. Fell to $5.8B in FY23 during LC restrictions before rebounding to $9.7B in FY25."
+      }
+    },
+    {
+      "id": "PKSERVEXP",
+      "title": "Exports of Services",
+      "category": "Trade & Tariffs",
+      "frequency": "Annual",
+      "units": "USD Billions",
+      "source": "State Bank of Pakistan (Balance of Payments)",
+      "last_released": "FY26 ($10.05B)",
+      "next_release": "Jan 18–20, 2027 (Monthly)",
+      "chart_type": "line",
+      "ticker": false,
+      "note": "Total foreign exchange receipts from services exports (ICT, business services, transport, and travel). Crossed $10.05B in FY26, nearly doubling from $5.44B in FY20.",
+      "data": [
+        [
+          "FY19",
+          5.45
+        ],
+        [
+          "FY20",
+          5.44
+        ],
+        [
+          "FY21",
+          5.95
+        ],
+        [
+          "FY22",
+          7.1
+        ],
+        [
+          "FY23",
+          7.3
+        ],
+        [
+          "FY24",
+          7.81
+        ],
+        [
+          "FY25",
+          8.45
+        ],
+        [
+          "FY26",
+          10.05
+        ]
+      ],
+      "sector_slug": "trade-tariffs",
+      "sector_name": "International Trade, Tariffs & Customs",
+      "source_url": "https://easydata.sbp.org.pk/",
+      "latest_formatted": "$10.05 Bn",
+      "latest_period": "FY26",
+      "summary": {
+        "latest_formatted": "$10.05 Bn",
+        "earliest_formatted": "$5.45 Bn (FY19)",
+        "high_formatted": "$10.05 Bn (FY26)",
+        "low_formatted": "$5.44 Bn (FY20)",
+        "plain_english": "Total foreign exchange receipts from services exports (ICT, business services, transport, and travel). Crossed $10.05B in FY26, nearly doubling from $5.44B in FY20."
+      }
+    },
+    {
+      "id": "PKSERVIMP",
+      "title": "Imports of Services",
+      "category": "Trade & Tariffs",
+      "frequency": "Annual",
+      "units": "USD Billions",
+      "source": "State Bank of Pakistan (Balance of Payments)",
+      "last_released": "FY26 ($11.94B)",
+      "next_release": "Jan 18–20, 2027 (Monthly)",
+      "chart_type": "line",
+      "ticker": false,
+      "note": "Annual payments for imported services, led by sea/air freight, travel, and technical/business services. Spiked to $12.94B in FY22 on global shipping costs before reaching $11.94B in FY26.",
+      "data": [
+        [
+          "FY19",
+          9.03
+        ],
+        [
+          "FY20",
+          7.96
+        ],
+        [
+          "FY21",
+          7.78
+        ],
+        [
+          "FY22",
+          12.94
+        ],
+        [
+          "FY23",
+          8.02
+        ],
+        [
+          "FY24",
+          10.12
+        ],
+        [
+          "FY25",
+          11.29
+        ],
+        [
+          "FY26",
+          11.94
+        ]
+      ],
+      "sector_slug": "trade-tariffs",
+      "sector_name": "International Trade, Tariffs & Customs",
+      "source_url": "https://easydata.sbp.org.pk/",
+      "latest_formatted": "$11.94 Bn",
+      "latest_period": "FY26",
+      "summary": {
+        "latest_formatted": "$11.94 Bn",
+        "earliest_formatted": "$9.03 Bn (FY19)",
+        "high_formatted": "$12.94 Bn (FY22)",
+        "low_formatted": "$7.78 Bn (FY21)",
+        "plain_english": "Annual payments for imported services, led by sea/air freight, travel, and technical/business services. Spiked to $12.94B in FY22 on global shipping costs before reaching $11.94B in FY26."
+      }
+    },
+    {
+      "id": "PKSERVBAL",
+      "title": "Services Trade Balance",
+      "category": "Trade & Tariffs",
+      "frequency": "Annual",
+      "units": "USD Billions",
+      "source": "State Bank of Pakistan (Balance of Payments)",
+      "last_released": "FY26 (-$1.89B)",
+      "next_release": "Jan 18–20, 2027 (Monthly)",
+      "chart_type": "bar",
+      "ticker": false,
+      "note": "Net balance on trade in services (services exports minus services imports). Narrowed from -$5.84B in FY22 to -$1.89B in FY26 as ICT export receipts grew.",
+      "data": [
+        [
+          "FY19",
+          -3.58
+        ],
+        [
+          "FY20",
+          -2.52
+        ],
+        [
+          "FY21",
+          -1.83
+        ],
+        [
+          "FY22",
+          -5.84
+        ],
+        [
+          "FY23",
+          -0.72
+        ],
+        [
+          "FY24",
+          -2.31
+        ],
+        [
+          "FY25",
+          -2.84
+        ],
+        [
+          "FY26",
+          -1.89
+        ]
+      ],
+      "sector_slug": "trade-tariffs",
+      "sector_name": "International Trade, Tariffs & Customs",
+      "source_url": "https://easydata.sbp.org.pk/",
+      "latest_formatted": "-$1.89 Bn",
+      "latest_period": "FY26",
+      "summary": {
+        "latest_formatted": "-$1.89 Bn",
+        "earliest_formatted": "-$3.58 Bn (FY19)",
+        "high_formatted": "-$0.72 Bn (FY23)",
+        "low_formatted": "-$5.84 Bn (FY22)",
+        "plain_english": "Net balance on trade in services (services exports minus services imports). Narrowed from -$5.84B in FY22 to -$1.89B in FY26 as ICT export receipts grew."
+      }
+    },
+    {
+      "id": "PKSTIMP",
+      "title": "FBR Sales Tax Collected at Import Stage",
+      "category": "Trade & Tariffs",
+      "frequency": "Annual",
+      "units": "PKR Billions",
+      "source": "Federal Board of Revenue (Revenue Division Year Book)",
+      "last_released": "FY25 (Rs 2,281.9 Bn)",
+      "next_release": "Annual FBR Year Book",
+      "chart_type": "bar",
+      "ticker": false,
+      "note": "General Sales Tax collected by Pakistan Customs directly at the import stage. Rose from Rs 876.0 Bn in FY20 to Rs 2,281.9 Bn in FY25, making border taxation a primary pillar of federal indirect revenue.",
+      "data": [
+        [
+          "FY20",
+          876.0
+        ],
+        [
+          "FY21",
+          1116.0
+        ],
+        [
+          "FY22",
+          1740.7
+        ],
+        [
+          "FY23",
+          1616.3
+        ],
+        [
+          "FY24",
+          1864.0
+        ],
+        [
+          "FY25",
+          2281.9
+        ]
+      ],
+      "sector_slug": "trade-tariffs",
+      "sector_name": "International Trade, Tariffs & Customs",
+      "source_url": "https://easydata.sbp.org.pk/",
+      "latest_formatted": "Rs 2,281.9 Bn",
+      "latest_period": "FY25",
+      "summary": {
+        "latest_formatted": "Rs 2,281.9 Bn",
+        "earliest_formatted": "Rs 876.0 Bn (FY20)",
+        "high_formatted": "Rs 2,281.9 Bn (FY25)",
+        "low_formatted": "Rs 876.0 Bn (FY20)",
+        "plain_english": "General Sales Tax collected by Pakistan Customs directly at the import stage. Rose from Rs 876.0 Bn in FY20 to Rs 2,281.9 Bn in FY25, making border taxation a primary pillar of federal indirect revenue."
+      }
+    },
+    {
+      "id": "PKSTDOM",
+      "title": "FBR Domestic Sales Tax Collection",
+      "category": "Trade & Tariffs",
+      "frequency": "Annual",
+      "units": "PKR Billions",
+      "source": "Federal Board of Revenue (Revenue Division Year Book)",
+      "last_released": "FY25 (Rs 1,619.5 Bn)",
+      "next_release": "Annual FBR Year Book",
+      "chart_type": "bar",
+      "ticker": false,
+      "note": "Net Sales Tax collected on domestic goods and services (excluding import-stage sales tax). Increased from Rs 720.0 Bn in FY20 to Rs 1,619.5 Bn in FY25, remaining smaller than import-stage sales tax.",
+      "data": [
+        [
+          "FY20",
+          720.0
+        ],
+        [
+          "FY21",
+          872.0
+        ],
+        [
+          "FY22",
+          791.5
+        ],
+        [
+          "FY23",
+          975.1
+        ],
+        [
+          "FY24",
+          1222.8
+        ],
+        [
+          "FY25",
+          1619.5
+        ]
+      ],
+      "sector_slug": "trade-tariffs",
+      "sector_name": "International Trade, Tariffs & Customs",
+      "source_url": "https://easydata.sbp.org.pk/",
+      "latest_formatted": "Rs 1,619.5 Bn",
+      "latest_period": "FY25",
+      "summary": {
+        "latest_formatted": "Rs 1,619.5 Bn",
+        "earliest_formatted": "Rs 720.0 Bn (FY20)",
+        "high_formatted": "Rs 1,619.5 Bn (FY25)",
+        "low_formatted": "Rs 720.0 Bn (FY20)",
+        "plain_english": "Net Sales Tax collected on domestic goods and services (excluding import-stage sales tax). Increased from Rs 720.0 Bn in FY20 to Rs 1,619.5 Bn in FY25, remaining smaller than import-stage sales tax."
+      }
+    },
+    {
+      "id": "PKSTIMPSHARE",
+      "title": "Import-Stage Share of Total FBR Sales Tax",
+      "category": "Trade & Tariffs",
+      "frequency": "Annual",
+      "units": "Percent (%)",
+      "source": "Federal Board of Revenue (Revenue Division Year Book)",
+      "last_released": "FY25 (58.5%)",
+      "next_release": "Annual FBR Year Book",
+      "chart_type": "line",
+      "ticker": false,
+      "note": "Share of total FBR net Sales Tax collected at customs stations on imports rather than domestically. Peaked at 68.7% in FY22 and stood at 58.5% in FY25.",
+      "data": [
+        [
+          "FY20",
+          54.9
+        ],
+        [
+          "FY21",
+          56.1
+        ],
+        [
+          "FY22",
+          68.7
+        ],
+        [
+          "FY23",
+          62.4
+        ],
+        [
+          "FY24",
+          60.4
+        ],
+        [
+          "FY25",
+          58.5
+        ]
+      ],
+      "sector_slug": "trade-tariffs",
+      "sector_name": "International Trade, Tariffs & Customs",
+      "source_url": "https://easydata.sbp.org.pk/",
+      "latest_formatted": "58.5%",
+      "latest_period": "FY25",
+      "summary": {
+        "latest_formatted": "58.5%",
+        "earliest_formatted": "54.9% (FY20)",
+        "high_formatted": "68.7% (FY22)",
+        "low_formatted": "54.9% (FY20)",
+        "plain_english": "Share of total FBR net Sales Tax collected at customs stations on imports rather than domestically. Peaked at 68.7% in FY22 and stood at 58.5% in FY25."
+      }
+    },
+    {
+      "id": "PKCDTOSHARE",
+      "title": "Customs Duty Share of Total FBR Tax Collection",
+      "category": "Trade & Tariffs",
+      "frequency": "Annual",
+      "units": "Percent (%)",
+      "source": "Federal Board of Revenue (Revenue Division Year Book)",
+      "last_released": "FY25 (10.9%)",
+      "next_release": "Annual FBR Year Book",
+      "chart_type": "line",
+      "ticker": false,
+      "note": "Customs Duty as a percentage of total FBR federal tax revenue. Declined from 16.4% in FY22 to 10.9% in FY25 as direct tax collections expanded faster than customs duties.",
+      "data": [
+        [
+          "FY20",
+          15.7
+        ],
+        [
+          "FY21",
+          15.8
+        ],
+        [
+          "FY22",
+          16.4
+        ],
+        [
+          "FY23",
+          13.0
+        ],
+        [
+          "FY24",
+          11.9
+        ],
+        [
+          "FY25",
+          10.9
+        ]
+      ],
+      "sector_slug": "trade-tariffs",
+      "sector_name": "International Trade, Tariffs & Customs",
+      "source_url": "https://easydata.sbp.org.pk/",
+      "latest_formatted": "10.9%",
+      "latest_period": "FY25",
+      "summary": {
+        "latest_formatted": "10.9%",
+        "earliest_formatted": "15.7% (FY20)",
+        "high_formatted": "16.4% (FY22)",
+        "low_formatted": "10.9% (FY25)",
+        "plain_english": "Customs Duty as a percentage of total FBR federal tax revenue. Declined from 16.4% in FY22 to 10.9% in FY25 as direct tax collections expanded faster than customs duties."
       }
     },
     {
@@ -2350,7 +2963,7 @@ window.SPRC_PORTAL_DATA = {
       "category": "Fiscal & Debt",
       "frequency": "Monthly",
       "units": "PKR Billions",
-      "source": "Federal Board of Revenue / MoF",
+      "source": "Federal Board of Revenue (Revenue Division Year Book)",
       "last_released": "FY26 Prov. (Rs 13,010 Bn)",
       "next_release": "Jan 1–2, 2027",
       "chart_type": "bar",
@@ -2417,6 +3030,108 @@ window.SPRC_PORTAL_DATA = {
         "high_formatted": "Rs 13,010.4 Bn (FY26)",
         "low_formatted": "Rs 2,588.2 Bn (FY15)",
         "plain_english": "Annual federal tax revenue collected by FBR across direct taxes, sales tax, FED, and customs duties."
+      }
+    },
+    {
+      "id": "PKFBRDIRECT",
+      "title": "FBR Direct Taxes Collection",
+      "category": "Fiscal & Debt",
+      "frequency": "Annual",
+      "units": "PKR Billions",
+      "source": "Federal Board of Revenue (Revenue Division Year Book)",
+      "last_released": "FY25 (Rs 5,792.0 Bn)",
+      "next_release": "Annual FBR Year Book",
+      "chart_type": "bar",
+      "ticker": false,
+      "note": "Net federal direct taxes (income tax, corporate tax, and withholding taxes) collected by FBR, increasing from Rs 1,523.0 Bn in FY20 to Rs 5,792.0 Bn in FY25.",
+      "data": [
+        [
+          "FY20",
+          1523.0
+        ],
+        [
+          "FY21",
+          1726.0
+        ],
+        [
+          "FY22",
+          2285.0
+        ],
+        [
+          "FY23",
+          3271.0
+        ],
+        [
+          "FY24",
+          4530.7
+        ],
+        [
+          "FY25",
+          5792.0
+        ]
+      ],
+      "sector_slug": "public-finance",
+      "sector_name": "Public Finance & Sovereign Debt",
+      "source_url": "https://easydata.sbp.org.pk/",
+      "latest_formatted": "Rs 5,792.0 Bn",
+      "latest_period": "FY25",
+      "summary": {
+        "latest_formatted": "Rs 5,792.0 Bn",
+        "earliest_formatted": "Rs 1,523.0 Bn (FY20)",
+        "high_formatted": "Rs 5,792.0 Bn (FY25)",
+        "low_formatted": "Rs 1,523.0 Bn (FY20)",
+        "plain_english": "Net federal direct taxes (income tax, corporate tax, and withholding taxes) collected by FBR, increasing from Rs 1,523.0 Bn in FY20 to Rs 5,792.0 Bn in FY25."
+      }
+    },
+    {
+      "id": "PKFBRFED",
+      "title": "FBR Federal Excise Duty (FED) Collection",
+      "category": "Fiscal & Debt",
+      "frequency": "Annual",
+      "units": "PKR Billions",
+      "source": "Federal Board of Revenue (Revenue Division Year Book)",
+      "last_released": "FY25 (Rs 767.0 Bn)",
+      "next_release": "Annual FBR Year Book",
+      "chart_type": "bar",
+      "ticker": false,
+      "note": "Net Federal Excise Duty collected on domestic and imported excisable goods and services (including tobacco, cement, beverages, and air travel), rising from Rs 250.0 Bn in FY20 to Rs 767.0 Bn in FY25.",
+      "data": [
+        [
+          "FY20",
+          250.0
+        ],
+        [
+          "FY21",
+          277.0
+        ],
+        [
+          "FY22",
+          320.0
+        ],
+        [
+          "FY23",
+          370.0
+        ],
+        [
+          "FY24",
+          577.5
+        ],
+        [
+          "FY25",
+          767.0
+        ]
+      ],
+      "sector_slug": "public-finance",
+      "sector_name": "Public Finance & Sovereign Debt",
+      "source_url": "https://easydata.sbp.org.pk/",
+      "latest_formatted": "Rs 767.0 Bn",
+      "latest_period": "FY25",
+      "summary": {
+        "latest_formatted": "Rs 767.0 Bn",
+        "earliest_formatted": "Rs 250.0 Bn (FY20)",
+        "high_formatted": "Rs 767.0 Bn (FY25)",
+        "low_formatted": "Rs 250.0 Bn (FY20)",
+        "plain_english": "Net Federal Excise Duty collected on domestic and imported excisable goods and services (including tobacco, cement, beverages, and air travel), rising from Rs 250.0 Bn in FY20 to Rs 767.0 Bn in FY25."
       }
     },
     {
@@ -3698,15 +4413,15 @@ window.SPRC_PORTAL_DATA = {
     }
   ],
   "weekly_review": {
-    "scanned_at": "Dec 21, 2026 • 03:40 AM PKT",
+    "scanned_at": "Dec 21, 2026 • 02:43 PM PKT",
     "week_label": "Week of December 21, 2026",
-    "total_items": 66,
+    "total_items": 61,
     "layer_counts": {
-      "Press": 34,
-      "Ministry / Circular": 15,
-      "Official Statement": 7,
+      "Press": 33,
+      "Ministry / Circular": 14,
+      "Official Statement": 6,
       "Geo-Strategic": 5,
-      "Security": 5
+      "Security": 3
     },
     "domains": [
       {
@@ -3728,129 +4443,99 @@ window.SPRC_PORTAL_DATA = {
     ],
     "auto_review": {
       "fiscal_external": [
-        "w_36",
-        "w_45",
-        "w_37"
+        "w_35",
+        "w_43",
+        "w_36"
       ],
       "trade_industry": [
-        "w_1",
-        "w_14",
-        "w_16"
+        "w_11",
+        "w_13",
+        "w_14"
       ],
       "geostrategic": [
+        "w_26",
         "w_33",
-        "w_34",
-        "w_57"
+        "w_54"
       ],
       "security": [
-        "w_63",
-        "w_9",
-        "w_31"
+        "w_61",
+        "w_31",
+        "w_59"
       ]
     },
     "items": [
       {
         "id": "w_1",
+        "text": "How can Pakistan turn olive oil into an industry.",
+        "source": "Dawn",
+        "layer": "Press",
+        "domain": "trade_industry",
+        "date": "Mon, 21 Dec 2026 09:38",
+        "link": "https://www.dawn.com/news/2052737/how-can-pakistan-turn-olive-oil-into-an-industry",
+        "salience": 1.0
+      },
+      {
+        "id": "w_2",
+        "text": "China’s ‘balancing act’ in car industry.",
+        "source": "Dawn",
+        "layer": "Press",
+        "domain": "trade_industry",
+        "date": "Mon, 21 Dec 2026 06:47",
+        "link": "https://www.dawn.com/news/2052682/chinas-balancing-act-in-car-industry",
+        "salience": 0.9
+      },
+      {
+        "id": "w_3",
+        "text": "IMF pushes govt for sweeping tax reforms.",
+        "source": "Dawn",
+        "layer": "Press",
+        "domain": "fiscal_external",
+        "date": "Mon, 21 Dec 2026 09:40",
+        "link": "https://www.dawn.com/news/2052711/imf-pushes-govt-for-sweeping-tax-reforms",
+        "salience": 0.85
+      },
+      {
+        "id": "w_4",
         "text": "Islamic Development Bank approves $92.7m grid loan.",
         "source": "Dawn",
         "layer": "Press",
         "domain": "trade_industry",
         "date": "Sun, 20 Dec 2026 07:35",
         "link": "https://www.dawn.com/news/2052510/islamic-development-bank-approves-927m-grid-loan",
-        "salience": 2.9
+        "salience": 2.65
       },
       {
-        "id": "w_2",
+        "id": "w_5",
         "text": "IMF pressure not behind end of fuel relief scheme, funds held for future shocks: official.",
         "source": "Dawn",
         "layer": "Press",
         "domain": "fiscal_external",
         "date": "Sun, 20 Dec 2026 08:08",
         "link": "https://www.dawn.com/news/2052524/imf-pressure-not-behind-end-of-fuel-relief-scheme-funds-held-for-future-shocks-official",
-        "salience": 0.85
+        "salience": 0.6
       },
       {
-        "id": "w_3",
+        "id": "w_6",
         "text": "Food exports surge 23.96pc YoY in first five months of the fiscal year.",
         "source": "Dawn",
         "layer": "Press",
         "domain": "fiscal_external",
         "date": "Sun, 20 Dec 2026 07:22",
         "link": "https://www.dawn.com/news/2052518/food-exports-surge-2396pc-yoy-in-first-five-months-of-the-fiscal-year",
-        "salience": 2.8
-      },
-      {
-        "id": "w_4",
-        "text": "Banks face recovery hurdles as LHC curtails direct FIA action in wilful default cases.",
-        "source": "Dawn",
-        "layer": "Press",
-        "domain": "trade_industry",
-        "date": "Sun, 20 Dec 2026 09:08",
-        "link": "https://www.dawn.com/news/2052519/banks-face-recovery-hurdles-as-lhc-curtails-direct-fia-action-in-wilful-default-cases",
-        "salience": 0.75
-      },
-      {
-        "id": "w_5",
-        "text": "Pakistan eyes stronger trade ties with Russia, Tatarstan.",
-        "source": "Dawn",
-        "layer": "Press",
-        "domain": "trade_industry",
-        "date": "Sun, 20 Dec 2026 07:58",
-        "link": "https://www.dawn.com/news/2052503/pakistan-eyes-stronger-trade-ties-with-russia-tatarstan",
-        "salience": 2.7
-      },
-      {
-        "id": "w_6",
-        "text": "PSX extends weekly losses amid geopolitical concerns.",
-        "source": "Dawn",
-        "layer": "Press",
-        "domain": "trade_industry",
-        "date": "Sun, 20 Dec 2026 04:51",
-        "link": "https://www.dawn.com/news/2052497/psx-extends-weekly-losses-amid-geopolitical-concerns",
-        "salience": 0.55
+        "salience": 2.55
       },
       {
         "id": "w_7",
-        "text": "PM Shehbaz to embark on 2-day Oman visit on Monday.",
-        "source": "Dawn National",
-        "layer": "Press",
-        "domain": "trade_industry",
-        "date": "Sun, 20 Dec 2026 18:31",
-        "link": "https://www.dawn.com/news/2052577/pm-shehbaz-to-embark-on-2-day-oman-visit-on-monday",
-        "salience": 1.0
-      },
-      {
-        "id": "w_8",
-        "text": "4 Pakistanis killed, 2 injured in attack in Iran's Sistan-Baluchestan: FO.",
-        "source": "Dawn National",
-        "layer": "Press",
-        "domain": "geostrategic",
-        "date": "Mon, 21 Dec 2026 00:15",
-        "link": "https://www.dawn.com/news/2052591/4-pakistanis-killed-2-injured-in-attack-in-irans-sistan-baluchestan-fo",
-        "salience": 0.95
-      },
-      {
-        "id": "w_9",
-        "text": "Quaid-i-Azam University disputes reports on campus clash, blames students.",
+        "text": "Bangladesh tightens security ahead of ex-PM Hasina's possible return.",
         "source": "Dawn National",
         "layer": "Press",
         "domain": "security",
-        "date": "Mon, 21 Dec 2026 00:23",
-        "link": "https://www.dawn.com/news/2052600/quaid-i-azam-university-disputes-reports-on-campus-clash-blames-students",
-        "salience": 2.8
+        "date": "Mon, 21 Dec 2026 13:02",
+        "link": "https://www.dawn.com/news/2052782/bangladesh-tightens-security-ahead-of-ex-pm-hasinas-possible-return",
+        "salience": 0.85
       },
       {
-        "id": "w_10",
-        "text": "Air India files police complaint against staff over theft of safety-critical plane parts.",
-        "source": "Dawn National",
-        "layer": "Press",
-        "domain": "geostrategic",
-        "date": "Sun, 20 Dec 2026 16:58",
-        "link": "https://www.dawn.com/news/2052574/air-india-files-police-complaint-against-staff-over-theft-of-safety-critical-plane-parts",
-        "salience": 0.7
-      },
-      {
-        "id": "w_11",
+        "id": "w_8",
         "text": "Pakistan’s strong rupee is weakening its trade balance.",
         "source": "Business Recorder",
         "layer": "Press",
@@ -3860,7 +4545,7 @@ window.SPRC_PORTAL_DATA = {
         "salience": 1.0
       },
       {
-        "id": "w_12",
+        "id": "w_9",
         "text": "Trends - Pakistan’s export economy.",
         "source": "Business Recorder",
         "layer": "Press",
@@ -3870,7 +4555,7 @@ window.SPRC_PORTAL_DATA = {
         "salience": 0.95
       },
       {
-        "id": "w_13",
+        "id": "w_10",
         "text": "Pakistan, EU discuss expanding trade and investment.",
         "source": "Business Recorder",
         "layer": "Press",
@@ -3880,7 +4565,7 @@ window.SPRC_PORTAL_DATA = {
         "salience": 0.9
       },
       {
-        "id": "w_14",
+        "id": "w_11",
         "text": "Illicit cigarettes' trade: Companies intentionally present inflated numbers.",
         "source": "Business Recorder",
         "layer": "Press",
@@ -3890,7 +4575,7 @@ window.SPRC_PORTAL_DATA = {
         "salience": 2.85
       },
       {
-        "id": "w_15",
+        "id": "w_12",
         "text": "Pakistan’s missing link: services trade agreements.",
         "source": "Business Recorder",
         "layer": "Press",
@@ -3900,77 +4585,97 @@ window.SPRC_PORTAL_DATA = {
         "salience": 0.8
       },
       {
-        "id": "w_16",
+        "id": "w_13",
+        "text": "‘US market offers endless trade opportunities to Pakistan’.",
+        "source": "Business Recorder",
+        "layer": "Press",
+        "domain": "trade_industry",
+        "date": "Sat, 19 Dec 2026 21:19",
+        "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5LWjBfRjFZN05KRlptMnpkOTQwVk1oWkxCZHIxNkhwMS14bmRpVzI1dzR4cldRQkNkaENGVDFEZzlpM2R5T0UxV2g0cFNIaDlB0gFWQVVfeXFMTUNtQ1BEUFhVT3hNR2ZqQ0hDU2wtVlNIUE94dlBIaWUtbWtsM1MtVGZxaDRERUFDS3llS2ludWhCcVNReHd6VkdSa2c0dHd5bG1hRTRWTUE?oc=5",
+        "salience": 2.75
+      },
+      {
+        "id": "w_14",
         "text": "Citi Pakistan executes first FI trade loan with HBL.",
         "source": "Business Recorder",
         "layer": "Press",
         "domain": "trade_industry",
         "date": "Wed, 18 Nov 2026 08:00",
         "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOVFBOLTVMNUJESjVpRzRlNEZTRXlyS0FKWHZtaXZaQkRhOEt5cTN5dGMyb0lUbEhMdDVSVC1TX0VYTHdxUGdKOGY4VnpkaDNFTWJ4OG12UHVzVmJvVEs5cDBzMDB2MWxzd1FpdDVuQVN5ckFzSHhyU1lIa2QzVEdod1R4MC13b21ZV29yS2xXZlJXNkR6VWMyUTA2MzZSek5CZ0hfeExTTm1LNkJhR1pjRW44NGNEY01EcnfSAVZBVV95cUxPTEkzRWFNejRIYU00WnFWWmRFLWFGOHRZdDlVamdMWHdUTTdXMVN3T0ttWjZhZ2U5YVNaWGQ3LUxPc1p3aFBJS2dKZzRVRTFoQjFHTHdSUQ?oc=5",
-        "salience": 2.75
-      },
-      {
-        "id": "w_17",
-        "text": "‘US market offers endless trade opportunities to Pakistan’.",
-        "source": "Business Recorder",
-        "layer": "Press",
-        "domain": "trade_industry",
-        "date": "Sat, 19 Dec 2026 21:19",
-        "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOV2NqVWlEUDR2bU5ZZUlMcUZnT05NYUVfdDJldExLbThZajZoSE9rNDBMVVZFS3Q5OXY2MkRySTk5TXJyRXVoalZHS2pVaVZ2R21MRktSWldPRERZTHNpbmtOTTV5eENCZnZzQVBIMzRuWVh6WTNwVG1FdFRNV2xWa29MdWhiclFWSmw0bW44NEF6YUx1VlRqc3IwMXDSAVZBVV95cUxNQ21DUERQWFVPeE1HZmpDSENTbC1WU0hQT3h2UEhpZS1ta2wzUy1UZnFoNERFQUNLeWVLaW51aEJxU1F4d3pWR1JrZzR0d3lsbWFFNFZNQQ?oc=5",
         "salience": 2.7
       },
       {
-        "id": "w_18",
-        "text": "Pakistan, Maldives form JWG to boost maritime links, bilateral trade.",
-        "source": "Business Recorder",
-        "layer": "Press",
-        "domain": "trade_industry",
-        "date": "Thu, 19 Nov 2026 08:00",
-        "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQR0xPSnVGOVFaZEhTQUJyUnd1aEE3NXFHdmRtbjVwNTU5QjhVaG8yLURNcm5EZWV4WVBic2VCUGE4dlNOQmc0OURvczNKZWlOa0VQRFZjUzNOYk91YnZhRHFMNXlEbFJDZkViNktXdGpqWnF6TmxFUk00cjdYRkZUbWMwYlBXdXJ5VnpSc2hPZzRpdlpyRUVJMWZsMzFqN3pUQkFHZnpVaVJaT0JnbGVCVnliemt2cm9TcnZIOUYwZjR6TTl6YUE1YW1lMHRjQdIBVkFVX3lxTE9VQXZVTDh0Uk0wNWJQcS1jblVqX1dYRkt1a05UVG9xY0k3TmIyNm1OUG12d05nYjZaWU1jblNkRkhlMVh1Qy1TZWhPaXo5eWNqX0NRenhB?oc=5",
-        "salience": 0.65
-      },
-      {
-        "id": "w_19",
+        "id": "w_15",
         "text": "Hashmi for more trade with Oman.",
         "source": "Business Recorder",
         "layer": "Press",
         "domain": "trade_industry",
         "date": "Thu, 26 Nov 2026 08:00",
         "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9Kc0dCTlZQZlN3dENKSGQ1Um1WVG5yVlpWX2ZWaWFaTHJhTTFKWml4dHVOLUJlRWQwTWhaUmd2LUhwWUNvX0VVNTlhb05SVFhr0gFWQVVfeXFMTVp6clNLMFBJOUROQ0U1VExZbFU2LWpqVVNZRFZWWVYweFBlQnQ2MTlkRDZWTmI3OUx4MWYwSjNlNm5UTm5KeUlwZWM5eEdPRjEyRVVwUFE?oc=5",
-        "salience": 0.6
+        "salience": 0.65
       },
       {
-        "id": "w_20",
-        "text": "Improve market access for Pak products: Pakistan urged to engage ASEAN member states in trade dialogue.",
+        "id": "w_16",
+        "text": "Pakistan, Maldives form JWG to boost maritime links, bilateral trade.",
         "source": "Business Recorder",
         "layer": "Press",
         "domain": "trade_industry",
-        "date": "Sat, 19 Dec 2026 21:19",
-        "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFB1dVV2OWQ5WmZobWNadTRibXRBcUdSSVpORGk5S3FnUHNaYXRIcGZ2OFdJYnpBVVktOGNoOTdtMTJ5SnNPQ2RUWDRyZVhXUnhr0gFWQVVfeXFMTzhnNVZPeW9idVk1Z0xUblBLdmFLZlhTelJwOWtXUGtkcF9CcTEzZjhXa1hRTnNDOFhwZ2FSOGlJdWFRdWJmaDVpVDBhSXpqN0ZEODhHQUE?oc=5",
-        "salience": 0.55
+        "date": "Thu, 19 Nov 2026 08:00",
+        "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQMGVlUkFjOGpOOU5pUWVvOF9fTVNnRHR0amR0eV9UUlJxelpmNHROcUJzN0c5a3NMU1N6dVk5ejZvV05mVzNibUs3NFd4aGIxOWxkTXNVOS0wZ1RXTUIxbEx5WEFlMHNCZVdZdUdQYzVtemJHNGNkcWpiZ1BRUHFyd29Id2NIbkJBTWNrRk1hTlppazhhZE9ObC1TVVIzSk1qMUdoUkFTbWxoN0ppd1lUSkNJaDZ4a2tCbjRQZ1RnRGxwNkNacUhadUMzWDJ6UdIBVkFVX3lxTE9VQXZVTDh0Uk0wNWJQcS1jblVqX1dYRkt1a05UVG9xY0k3TmIyNm1OUG12d05nYjZaWU1jblNkRkhlMVh1Qy1TZWhPaXo5eWNqX0NRenhB?oc=5",
+        "salience": 0.6
       },
       {
-        "id": "w_21",
+        "id": "w_17",
+        "text": "Trade continuity amid ME conflict: MoC proposes alternative maritime, feeder corridors.",
+        "source": "Business Recorder",
+        "layer": "Press",
+        "domain": "trade_industry",
+        "date": "Fri, 18 Dec 2026 22:55",
+        "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPX0JhN2VnSDZZNjc3MGRxWTRhWjMyZXMzZElVN01DbEs3WXBFS29lM3VsRnE3Y3RURmxvU254SnN3WVpsZm94MlY1dG5nejBSRU5rZW9fRkc1cURIZ040SS16cGpDVnpxRkdXLWJLMEJtOFZXcXFNc09KYlJvcnBBd1hBNkRhSGlDdE0waVQxVS1ocVAxUnRoZ0xuSXFEOWppSkJYUmJBU0VGRUxHcGgzVk12bGxUWHJpaHZ2VGxnTllVZ9IBVkFVX3lxTE9RUUhLSC04WHlCWnJHbENtVERVWURQWFFrMUY1SnI5WURJVzljN3k2LS1HYWNFOU5ROU5SMzgtVC1MNjZ0OU1qTTZwRFc5ZHZwUlNQZmR3?oc=5",
+        "salience": 2.55
+      },
+      {
+        "id": "w_18",
+        "text": "Oil prices up as Middle East attacks stoke supply uncertainty.",
+        "source": "Express Tribune",
+        "layer": "Press",
+        "domain": "trade_industry",
+        "date": "Mon, 21 Dec 26 06:50:0",
+        "link": "https://tribune.com.pk/story/2646656/oil-prices-up-as-middle-east-attacks-stoke-supply-uncertainty",
+        "salience": 1.0
+      },
+      {
+        "id": "w_19",
+        "text": "The next-door trap in Pakistan's exports.",
+        "source": "Express Tribune",
+        "layer": "Press",
+        "domain": "trade_industry",
+        "date": "Sun, 20 Dec 26 20:55:2",
+        "link": "https://tribune.com.pk/story/2646575/the-next-door-trap-in-pakistans-exports",
+        "salience": 0.75
+      },
+      {
+        "id": "w_20",
         "text": "SBP showcases Raast at book fair.",
         "source": "Express Tribune",
         "layer": "Press",
         "domain": "fiscal_external",
         "date": "Sat, 19 Dec 26 20:16:4",
         "link": "https://tribune.com.pk/story/2646421/sbp-showcases-raast-at-book-fair",
-        "salience": 0.75
+        "salience": 0.7
       },
       {
-        "id": "w_22",
+        "id": "w_21",
         "text": "AI erodes entry-level IT jobs.",
         "source": "Express Tribune",
         "layer": "Press",
         "domain": "trade_industry",
         "date": "Sat, 19 Dec 26 20:16:4",
         "link": "https://tribune.com.pk/story/2646425/ai-erodes-entry-level-it-jobs",
-        "salience": 0.65
+        "salience": 0.6
       },
       {
-        "id": "w_23",
+        "id": "w_22",
         "text": "Demonetization of 5,000 rupee note.",
         "source": "The News International",
         "layer": "Press",
@@ -3980,7 +4685,7 @@ window.SPRC_PORTAL_DATA = {
         "salience": 0.95
       },
       {
-        "id": "w_24",
+        "id": "w_23",
         "text": "Pakistan team arrive in Kolkata amid tight security.",
         "source": "The News International",
         "layer": "Press",
@@ -3990,17 +4695,17 @@ window.SPRC_PORTAL_DATA = {
         "salience": 0.75
       },
       {
-        "id": "w_25",
+        "id": "w_24",
         "text": "Tax the rich, protect the poor: IMF chief tells Pakistan govt.",
         "source": "The News International",
         "layer": "Press",
         "domain": "fiscal_external",
         "date": "Thu, 21 Sep 2023 07:00",
         "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxON0FwRko2Tnh6MDBLR044bXktV3Njd2FQZHYxWnphTFFvNExBNnJqZ3lTdlRxaXRHSWtmTDNiRVBUU0tueThaMzlwaEJENTBZUGJscXV6UDdOUDlLSXJEajBlNE41OVRXR3hFUlRyMnFxbXRGZlB4NlkzS0xRMERucHpYNVNqRlA5MklUZFlFSnVHSGNUOFJKSG0yVUhKQ21CRUHSAZ8BQVVfeXFMT1drQVpvY1E1YkQ5eDBCVXdYVjdpekRRdHo1UWdwQlpWa2ozY3Bwcmlid0VKQVZQb1NoQzdrTk5EVl9TeXFDOXU3dHhtblFHcENrakdfbTN3VUM3WUxSMkRhYTJPVi1tU3Brd1Z1MTQ4c29iVl83WlRSZEVFamZoYThGZHIwZHhVcE8xVHZpTFd4Nl9zTUpwSk55SnFUaE5v?oc=5",
-        "salience": 0.6
+        "salience": 0.65
       },
       {
-        "id": "w_26",
+        "id": "w_25",
         "text": "Nvidia scandal: US adds entities from Pakistan, 11 other nations to trade blacklist.",
         "source": "Arab News Pakistan",
         "layer": "Press",
@@ -4010,6 +4715,16 @@ window.SPRC_PORTAL_DATA = {
         "salience": 1.0
       },
       {
+        "id": "w_26",
+        "text": "Pakistan announces end to fuel relief scheme after doling out $289 million in subsidies during Gulf conflict.",
+        "source": "Arab News Pakistan",
+        "layer": "Press",
+        "domain": "geostrategic",
+        "date": "Sat, 19 Dec 2026 16:12",
+        "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPbzRCSnZlMkVtd3MzVXM5Q0lZWWJtTlotV2FONjJ2NmZTRHl5SDdRWlZwNmdzMWpmT0I0VUFFSlNoa0Y5WFpOSkhPbkxuRVpMTk5EbzZNUEhKQ0poNDA1VjIyT3VIdWlnTWxueUpIc2gzdzZ4TWFtVnUzX0VTWlRWamt4cGtKNEJLazlpRU9ZdC13UzA5R2NyUDJaVW55bGlkRElXekwyYlFKQkk1UjMzQ3NKc3lyMVg0VmtSb0RIUmNta0ViemFieEJ5eHRJVEM3ZnpXV1ZaX2FYWTVxaXZxUy1B?oc=5",
+        "salience": 2.95
+      },
+      {
         "id": "w_27",
         "text": "Pakistan expects Barrick team within days for Reko Diq security talks-minister.",
         "source": "Arab News Pakistan",
@@ -4017,7 +4732,7 @@ window.SPRC_PORTAL_DATA = {
         "domain": "security",
         "date": "Fri, 18 Dec 2026 03:48",
         "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPZS12MHk5NXFLWUwxTU9TeFhXMksySUo3bHJNekZZc0gyLVA5cHhuWFU3S2FSSnNrWGtpc0EwcTZDdFVRSXhkdDM0dVhxZkJibmdjSjNBUDItZGt2RjF0V2pZV3dMX1VOd3ZDdDQzT05EMWZsM2diSE8tOE02Z3NuRi0taWVpLUhTcFBlVWtVMmRFRWZ3S1U4SmhrMlZzakxMY3hfSjZFeXpNckh6ckNsVjNhc1Q3V0ttZjE4?oc=5",
-        "salience": 0.95
+        "salience": 0.9
       },
       {
         "id": "w_28",
@@ -4027,7 +4742,7 @@ window.SPRC_PORTAL_DATA = {
         "domain": "security",
         "date": "Thu, 17 Dec 2026 07:12",
         "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPM2laa2VSZkJ6ZVFjRGNOajE1UDFUdUNXb3liRVFXT2c4Z3NyQnRsa2hNZV9YaGhUc1ZVWWJnZksweXpNNllYbGh6dFVIaVpSY1l0WUpoUDhfQmFDemlta1BBNFlzXzQ1b0tSdVRyTzdsQ3hyeTZGWEtTZ09EXzlReUdkWXpHOFJfaXhEMlZ4a19zcWpIdmJPOG9HcnE?oc=5",
-        "salience": 0.9
+        "salience": 0.85
       },
       {
         "id": "w_29",
@@ -4037,7 +4752,7 @@ window.SPRC_PORTAL_DATA = {
         "domain": "trade_industry",
         "date": "Wed, 16 Dec 2026 05:02",
         "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQVGp5eDNoOFBaLVFPSTRjdWNiajVIT01EbmtmRlZDeVpSV2s2M3BmTGY1NUNKd0ExZEpnTzdsZW9BSmhxZDN6N3Nfd3BYNm9UWkVLend6R0daZjFfbEQ4SGhGMHMtV3FvbHpnektzelgtVWNSNEhmWFJwS0hiSzJySUZwb3ZaZW01UjUyUXhVd21Sd2c?oc=5",
-        "salience": 0.85
+        "salience": 0.8
       },
       {
         "id": "w_30",
@@ -4047,7 +4762,7 @@ window.SPRC_PORTAL_DATA = {
         "domain": "geostrategic",
         "date": "Mon, 14 Dec 2026 16:18",
         "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOUmUxWWw5NVQ1Nk8xaUJZTzF3a29ZZ3dOS3duSVo2TmgyQWpONUdNYktzVk5zWHVHSGlFMy1hMF9UREVTMjNNUGtzS3Vjd1g5cFFfR3ZCVHc2Ujd3U1hHVk1Zc1NrZ3I2UnVfU0xPNk1LbXdkYnFFTzhnY0RuUWxkOGJTYTIxeFA3dEhLeDcwOUV4SjNVM0lKTDF2MTZveUdLa3RmYnlSazRqQWtpWkpIQ3ZaX1pTQXJibFl6Nm0xdlQtMlk?oc=5",
-        "salience": 0.8
+        "salience": 0.75
       },
       {
         "id": "w_31",
@@ -4057,7 +4772,7 @@ window.SPRC_PORTAL_DATA = {
         "domain": "security",
         "date": "Sun, 13 Dec 2026 04:56",
         "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNUlBDUXI3QlhlSHZWQk45MEtscGFucTVyWGxSaVVLZXNVRHk0MXVHZFN3RXk5TzVjX1VqQ1FPY3ljemp5SVRweGNjS0ZZb0VuQ3RZTlBGTW9KOER0UkVucGEzSHJSVGRkLUh6NERvR2tDMDJQZ2xiV3ZsNk9iTHJHREgzanNaOEk5a2dZOHBnMkZ0M3Rrd0lBdkduMEt1enRidFJPb3NGa1lLYVc5eXQyclVrcHNrVjRaeWU4cA?oc=5",
-        "salience": 2.75
+        "salience": 2.65
       },
       {
         "id": "w_32",
@@ -4067,7 +4782,7 @@ window.SPRC_PORTAL_DATA = {
         "domain": "geostrategic",
         "date": "Mon, 14 Dec 2026 04:39",
         "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxObjdRYVo1cEVWRlp2ZEQ4SmI3X29uaDdoYUVNOFFSMTR4WS1GdEVuRXAzRWdfdVNPV09EcEVnREthejZ4WFUxeUR3N1NHVzhJQUF1cjVTX3VXMFI3YUplYjY2cjlEbnllQ3RnSFZ4R3pFVV9WbkExQzNjX01kM29YcnJDLUNtaGI0UW1kX1dudlZPMHFIYXpfVXRnNFFERk5TYU90X1JJQW9jbWFyTnZmcFFjUGlYWjg?oc=5",
-        "salience": 0.7
+        "salience": 0.6
       },
       {
         "id": "w_33",
@@ -4077,20 +4792,10 @@ window.SPRC_PORTAL_DATA = {
         "domain": "geostrategic",
         "date": "Wed, 16 Dec 2026 21:22",
         "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPenkzaEZMY3JoeVVfLTFqLU56TloyMVNaclNITkJxSlFvMHVobzE5Q3hFYUFlTUlrWkltVDVVSVZHVFFYUHNoT1lTdDhsdkgxRWRuQXFKQWozcDZ6U3dZTHB6eXRxVi1pdHFuSXJjano0V1Y1V2NvdHcxbEMyRFhkOGhUcDJtdjJZYVJNdUJsci1DY0lyZG1pbWR6Z3V3aGg1ZFFUNGxoVGFnQ0h1dWxyVmFnd0g0ZDNCdjBLM05TczNBWlFTNTlB?oc=5",
-        "salience": 2.65
-      },
-      {
-        "id": "w_34",
-        "text": "Pakistan opens recruitment channel for domestic workers seeking jobs in Saudi Arabia.",
-        "source": "Arab News Pakistan",
-        "layer": "Press",
-        "domain": "geostrategic",
-        "date": "Sun, 20 Dec 2026 05:05",
-        "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOS3VTS19VT0ZnUk1RcXFTZXVQRmZlSXg2ZmN3RVJRc09yRDBkcVJKRlJsUU5qcXlRNTZ3NWVXTEtWbDNDRGpUcVRhT3JVRVRqQmVhSEpWaWZvN0xpMmI3OHd0WW5XT0VhS1VmRUZBSWdadER2MkRXV3FJbXVQYnRVMlRvbWoyd0VpbnpZRG9FYV9CTlBLZGl5UDFqSl94WW5QVUx1V0NCT2Iya0c1ZGNpeGUzWmJaYXc0TTFYT3pLMWFLdUk?oc=5",
         "salience": 2.55
       },
       {
-        "id": "w_35",
+        "id": "w_34",
         "text": "State Bank of Pakistan keeps policy rate unchanged at 12pc.",
         "source": "SBP & Monetary Policy",
         "layer": "Ministry / Circular",
@@ -4100,7 +4805,7 @@ window.SPRC_PORTAL_DATA = {
         "salience": 2.0
       },
       {
-        "id": "w_36",
+        "id": "w_35",
         "text": "Pakistan's rupee strengthens over 1.4% as reserves improve, dollar premium narrows.",
         "source": "SBP & Monetary Policy",
         "layer": "Ministry / Circular",
@@ -4110,47 +4815,47 @@ window.SPRC_PORTAL_DATA = {
         "salience": 3.95
       },
       {
-        "id": "w_37",
-        "text": "SBP-held foreign exchange reserves rise $231mn to $21.84bn.",
-        "source": "SBP & Monetary Policy",
-        "layer": "Ministry / Circular",
-        "domain": "fiscal_external",
-        "date": "Thu, 17 Dec 2026 15:58",
-        "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5zOUkxcFBGZkYteGxkbjR5cS1PRXJJZGhRby1RY21RSEJZOW1uNmNoNzVGS2NfRTZqNHRsT2hoUVJYcWxfM29CNlZ1VUlPNS1uOXU5Umxn0gFWQVVfeXFMTnM5STFwUEZmRi14bGRuNHlxLU9FcklkaFFvLVFjbVFIQlk5bW42Y2g3NUZLY19FNmo0dGxPaGhRUlhxbF8zb0I2VnVVSU81LW45dTlSbGc?oc=5",
-        "salience": 3.85
-      },
-      {
-        "id": "w_38",
+        "id": "w_36",
         "text": "Pakistan’s forex reserves reach $26.93 billion, SBP reports.",
         "source": "SBP & Monetary Policy",
         "layer": "Ministry / Circular",
         "domain": "fiscal_external",
         "date": "Thu, 17 Dec 2026 18:25",
         "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNS0EtMUMtZ25aYTQ5UnFpSlRqM2dVUC1QSV83eFpiRWt6cEFQQTZMUl9vV3lEYW5rbjJMVWVJc0xMQmJuWkFKNUtrLXJIdXRDeU5MX1kzRTM5cmpELXpNQVhqVkFHTGgtWmEwczRpYl95cTVmWHNJSjlNSUNZbjN1eF93NkptUXU1bHZXNTNWRExfMnhRY1VF?oc=5",
-        "salience": 3.8
+        "salience": 3.85
       },
       {
-        "id": "w_39",
+        "id": "w_37",
         "text": "What remittances reveal.",
         "source": "SBP & Monetary Policy",
         "layer": "Ministry / Circular",
         "domain": "fiscal_external",
         "date": "Fri, 18 Dec 2026 08:17",
         "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5kQ1ltbHYzOHpIS1ZlXzk2SDc4VHhNWXptbGxodlhQZGdNZENpRUlKcEpxTUdVVzFudnduRmFNd0NYOGVnRnkxb3BR?oc=5",
-        "salience": 1.75
+        "salience": 1.8
       },
       {
-        "id": "w_40",
+        "id": "w_38",
         "text": "Pakistan receives $1.2 billion from IMF as Middle East conflict clouds economic outlook.",
         "source": "SBP & Monetary Policy",
         "layer": "Ministry / Circular",
         "domain": "fiscal_external",
         "date": "Wed, 16 Dec 2026 09:59",
         "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQUGppT3IwclZvaHBBcmNNNnNqam1pcklueGV6dXNXZjNMNFJmcUtvOEEwaWZxZUM3RERmMXFSTVJ0VUphRGd2Zmg1QzR0MDh5VE9LTGlhcE8yTlU0TW1rMHVvNE5sWHJwNnZZMFllVUxIdHA5ejVlVHd3WTN4VGgxQUpSVHloUDRvWjFab3Q5NkthYVo4ejlMakJhRng1RzR5dUliYmd2eHJGYUJnR3lQMnhSWG44emlfakRhY0VEVDZmUHhn?oc=5",
+        "salience": 3.75
+      },
+      {
+        "id": "w_39",
+        "text": "SBP-held foreign exchange reserves rise $231mn to $21.84bn.",
+        "source": "SBP & Monetary Policy",
+        "layer": "Ministry / Circular",
+        "domain": "fiscal_external",
+        "date": "Thu, 17 Dec 2026 15:58",
+        "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQZ1dCSG0xX3RaNllPazRLY2YwTlFmUmxzZVFXaHQtcXlWdURxbXlNSEtka3Rkd1VyRTFiT3NQQWFLdDhIRWlMeDc4VlZZWngxMTN1STZ0Uks0WllITkRRNTdaSmpBUVJqY1dyZXltNWhLU0FST2dNdm5BXzlGUjBqVElBTm9VUUQzeGYtNWY4dlZpRnJaRlFuYklwVdIBVkFVX3lxTE5zOUkxcFBGZkYteGxkbjR5cS1PRXJJZGhRby1RY21RSEJZOW1uNmNoNzVGS2NfRTZqNHRsT2hoUVJYcWxfM29CNlZ1VUlPNS1uOXU5Umxn?oc=5",
         "salience": 3.7
       },
       {
-        "id": "w_41",
+        "id": "w_40",
         "text": "State Bank of Pakistan's reserves up $8m.",
         "source": "SBP & Monetary Policy",
         "layer": "Ministry / Circular",
@@ -4160,17 +4865,7 @@ window.SPRC_PORTAL_DATA = {
         "salience": 3.65
       },
       {
-        "id": "w_42",
-        "text": "SBP holds policy rate at 12%.",
-        "source": "SBP & Monetary Policy",
-        "layer": "Ministry / Circular",
-        "domain": "fiscal_external",
-        "date": "Mon, 14 Dec 2026 20:50",
-        "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9HQU9ubEF5NHNrT0xiZ3FxdjJQaXJsaDNSOEo4SWxjMzJqekFaVThTYm1HRU9MU1hfdktJNGpWZ3hWaTdvdy1jQ3dEdm1uVEFJSnItLUZGTzA4SVBMdEZsVjFDdUY4Nlc5d1pvNlFmWndOZG5K0gF8QVVfeXFMT0FUcEw2aVktaF81X2drY3pPWVBOeGtNRENzYWxMaFlNRVlPUl9MMEVQVnIxNkxrZjgtU3BvSkdleHdPR2pQTE1zQ2RrcFp0c3RscXBPSUdWVmY5RFNWR09QZGo0aDhnM1NvbjNwU0tZS0p3RU1uM3EtbHBmTQ?oc=5",
-        "salience": 3.55
-      },
-      {
-        "id": "w_43",
+        "id": "w_41",
         "text": "FBR moves to bring crypto assets into tax net.",
         "source": "MoF, FBR & Commerce SROs",
         "layer": "Ministry / Circular",
@@ -4180,7 +4875,7 @@ window.SPRC_PORTAL_DATA = {
         "salience": 2.0
       },
       {
-        "id": "w_44",
+        "id": "w_42",
         "text": "Govt moves to overhaul ‘weak’ audit system.",
         "source": "MoF, FBR & Commerce SROs",
         "layer": "Ministry / Circular",
@@ -4190,7 +4885,7 @@ window.SPRC_PORTAL_DATA = {
         "salience": 1.95
       },
       {
-        "id": "w_45",
+        "id": "w_43",
         "text": "FBR Proposes ATL Relief for Late Tax Filers Without Surcharge.",
         "source": "MoF, FBR & Commerce SROs",
         "layer": "Ministry / Circular",
@@ -4200,7 +4895,7 @@ window.SPRC_PORTAL_DATA = {
         "salience": 3.9
       },
       {
-        "id": "w_46",
+        "id": "w_44",
         "text": "SECP, FBR to hold joint stakeholder webinar on conversion of AOPs into companies on July 8 -.",
         "source": "MoF, FBR & Commerce SROs",
         "layer": "Ministry / Circular",
@@ -4210,7 +4905,7 @@ window.SPRC_PORTAL_DATA = {
         "salience": 3.8
       },
       {
-        "id": "w_47",
+        "id": "w_45",
         "text": "FBR to tax non-resident social media account holders.",
         "source": "MoF, FBR & Commerce SROs",
         "layer": "Ministry / Circular",
@@ -4220,7 +4915,7 @@ window.SPRC_PORTAL_DATA = {
         "salience": 3.75
       },
       {
-        "id": "w_48",
+        "id": "w_46",
         "text": "FBR issues SRO to launch Phase-II of Pak-China FTA.",
         "source": "MoF, FBR & Commerce SROs",
         "layer": "Ministry / Circular",
@@ -4230,7 +4925,7 @@ window.SPRC_PORTAL_DATA = {
         "salience": 1.6
       },
       {
-        "id": "w_49",
+        "id": "w_47",
         "text": "FBR’s SRO notifies Tajikistan-Pakistan Transit Trade Rules, 2023.",
         "source": "MoF, FBR & Commerce SROs",
         "layer": "Ministry / Circular",
@@ -4240,17 +4935,7 @@ window.SPRC_PORTAL_DATA = {
         "salience": 1.55
       },
       {
-        "id": "w_50",
-        "text": "Pakistan agrees to five new IMF benchmarks.",
-        "source": "Officials & Multilaterals",
-        "layer": "Official Statement",
-        "domain": "fiscal_external",
-        "date": "Sat, 19 Dec 2026 01:50",
-        "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9COWhXUUlHN21rd1lINWhSVFBnLWdVQ29DeFhmQVl3OXNUZ3M1djUwQkx3ZVp2djhYLWtCeFNLNkhkM1VDOVNVYw?oc=5",
-        "salience": 2.0
-      },
-      {
-        "id": "w_51",
+        "id": "w_48",
         "text": "IMF Pakistan | IMF New Conditions | Pakistan Economy | IMF Programme.",
         "source": "Officials & Multilaterals",
         "layer": "Official Statement",
@@ -4260,7 +4945,7 @@ window.SPRC_PORTAL_DATA = {
         "salience": 1.9
       },
       {
-        "id": "w_52",
+        "id": "w_49",
         "text": "Pakistan's Economic Growth Too Weak for Rising Population, IMF Warns Despite Stability.",
         "source": "Officials & Multilaterals",
         "layer": "Official Statement",
@@ -4270,17 +4955,17 @@ window.SPRC_PORTAL_DATA = {
         "salience": 1.85
       },
       {
-        "id": "w_53",
+        "id": "w_50",
         "text": "The IMF Deal Is Done: Now Pakistan Must Deliver Growth.",
         "source": "Officials & Multilaterals",
         "layer": "Official Statement",
         "domain": "fiscal_external",
         "date": "Thu, 17 Dec 2026 05:11",
         "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNeUc0MzMzMXNGczFPRFRjREpjYTlOTXZwLUFfY2FxaURuUTJTTHhkc212MGJLdi1FRXk5X2txaGFBS2gxQTQ0VkFwQk1qb1IzUzdrR1k4Q3ZWempPREVCSmFVaUF4T1E5OVhReUxMbE4xRHVXNDFsVU50Zm1tUTQ5RkRPdFdNdVRGc0RtUXR3?oc=5",
-        "salience": 1.8
+        "salience": 1.75
       },
       {
-        "id": "w_54",
+        "id": "w_51",
         "text": "IMF Says Pakistan’s Economy Is Stable, but Growth Still Lags Behind Population.",
         "source": "Officials & Multilaterals",
         "layer": "Official Statement",
@@ -4290,7 +4975,7 @@ window.SPRC_PORTAL_DATA = {
         "salience": 1.7
       },
       {
-        "id": "w_55",
+        "id": "w_52",
         "text": "IMF clears $1.2 billion for Pakistan.",
         "source": "Officials & Multilaterals",
         "layer": "Official Statement",
@@ -4300,114 +4985,94 @@ window.SPRC_PORTAL_DATA = {
         "salience": 3.6
       },
       {
-        "id": "w_56",
-        "text": "IMF Issues Major Statement on Pakistan's Economy.",
+        "id": "w_53",
+        "text": "Pakistan agrees to five new IMF benchmarks.",
         "source": "Officials & Multilaterals",
         "layer": "Official Statement",
         "domain": "fiscal_external",
-        "date": "Mon, 14 Dec 2026 10:52",
-        "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQOE9xN1gyNGwzakEwUlFlOC1FakhKeWZNd2NfR2VRQjFCREhud2ZfZ3FHTWV6VmJTWVJweU1yczdIREdHQ0tkekJicHVzYzNJZWhpT1BRY0M0Nko4NkpUQVdVN2ZPc3VScWxMOXpJd2pEdVF4Xy1SeUhHUVdZcG9HZWFURFdld3VKQy1rMUp4ck9VT1N4WkppaDVIazE?oc=5",
+        "date": "Sat, 19 Dec 2026 01:50",
+        "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9COWhXUUlHN21rd1lINWhSVFBnLWdVQ29DeFhmQVl3OXNUZ3M1djUwQkx3ZVp2djhYLWtCeFNLNkhkM1VDOVNVYw?oc=5",
         "salience": 1.55
       },
       {
-        "id": "w_57",
+        "id": "w_54",
         "text": "Pakistan says four nationals killed in Iran.",
         "source": "Geo-Strategic Wire",
         "layer": "Geo-Strategic",
         "domain": "geostrategic",
         "date": "Sun, 20 Dec 2026 15:47",
         "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOejJiM2ZJREVSaUJJN3FPZFlwVW5qLTREMWJTTTZqRlM1Si1kSXNFYmJLLUlkSVlFVG00c2NvQ0JHM19JNGZWTlA3Vk5BWVNLYzM2c0hTdnhHNVNUeVY4QjZGQWY2LTRRTnJrU1llUF9WMjRKclhHbEdMSlFjUjhqdkRaX25HQ2xTZlhiS3VDQUo1UHBEc0VyakRWZw?oc=5",
-        "salience": 1.95
+        "salience": 2.0
       },
       {
-        "id": "w_58",
-        "text": "Saudi Arabia, Pakistan hail ‘special bond’.",
+        "id": "w_55",
+        "text": "4 Pakistanis killed, 2 injured in attack in Iran's Sistan-Baluchestan: FO.",
         "source": "Geo-Strategic Wire",
         "layer": "Geo-Strategic",
         "domain": "geostrategic",
-        "date": "Sat, 19 Dec 2026 23:51",
-        "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5lcEZPWnBtUVBjLW13cDJjVWRzTXdmU2Q0VVg1N1R2SUtIM01sc05NbUMtcEN4RV9Uak5NSEIyWFpVVzU5QkM5ZWxCRkJWc3A1RkVPOGFCNkE2OHhra2FXNFVYSllBOWpMUkJpTzB2ME1vM2g3bzV2SmF2YWVldw?oc=5",
-        "salience": 1.8
+        "date": "Sun, 20 Dec 2026 16:13",
+        "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5tcXhySmVCVXZhOFBLTFkxME9uaEhFalJhN0JTRkYxUmtVYTJvUnM1REVsWUR3NzBtQzhyUUFFOTg4VUY2Mkhseg?oc=5",
+        "salience": 1.85
       },
       {
-        "id": "w_59",
+        "id": "w_56",
         "text": "What’s behind Pakistan’s claim of Indian, Afghan support for Baloch rebels?",
         "source": "Geo-Strategic Wire",
         "layer": "Geo-Strategic",
         "domain": "geostrategic",
         "date": "Fri, 18 Dec 2026 07:24",
         "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNX3Exb1c3WXJ5Tk9fRDdIb1NVRDdidDdqLUlNQ0hMOTJNWjc2Nm15Z1MtNWlXd2c3MlVTaWxhV0I1WUxHd2tQdnUtSlVWSEFZVzE4NFNwdWRDdkVhejV5M1lQeVl0Uzl6OVhZdjlrc05tdFNVYWNKNkNiNTFrZFVvT0Q5TTN1eW5nNGZrUmJkQkREQnBIQnc0RjRnMll0SUVyXzNnSHg4NkpFZ1lvQzhaTTl1LTBuZXhObUdoejFha9IBxAFBVV95cUxON3daYWpuaUZKRk1mRG92WjcyMjlPcE9vTkViaTUzV1VuZHo4VFBSX3QteW9XVElMdi1EWHBLSU9ob1RtU3lVWjJSOS1HZW1OUnhpaFRsZTdDaDdJU1Vsc1MtZWNreGJPeWNGT2pqdzFvaDc1S1hEZlVDV19wVlZHLVR6R1lMbGhGOUdVcmxKVHdOQ2Nrbkg5cDZGWFBkdzNhUlV1d3ROVVRZV2RXM1hFS1UzV21zRUh1LVlmQkNvUjBSQnpP?oc=5",
-        "salience": 1.75
+        "salience": 1.8
       },
       {
-        "id": "w_60",
+        "id": "w_57",
         "text": "Dec 20, 2026 | Saudi Arabia, Pakistan hail ‘special bond’.",
         "source": "Geo-Strategic Wire",
         "layer": "Geo-Strategic",
         "domain": "geostrategic",
         "date": "Sat, 19 Dec 2026 19:00",
         "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBmR1hIYUJ4MWZhcFF6aDlsVzJjeDNpbVNuYmNseGgxQW9xcHpYVGgzZXROcEIzd29FLTZaZk9wTkIyMHgtTmZqandjLXZIWVpiVTlwd2YxYi1WQjEwdVRBejJGdV8wa0phT2otMzlaQmZJak5pOWc?oc=5",
-        "salience": 1.7
+        "salience": 1.75
       },
       {
-        "id": "w_61",
+        "id": "w_58",
         "text": "'Unsubstantiated allegations': FO condemns 'unprovoked' firing by India's BSF that killed Pakistani farmer.",
         "source": "Geo-Strategic Wire",
         "layer": "Geo-Strategic",
         "domain": "geostrategic",
         "date": "Sat, 19 Dec 2026 09:36",
         "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBYLVBnRm9fYjdVU1ZTalEyLXNXNkNTVlIwaHQ4ZjVEZW51NDZKMTVpcGRqVlp3bzhBMHN4T3M3U0xFOTBiVS1Ndw?oc=5",
-        "salience": 1.65
+        "salience": 1.6
       },
       {
-        "id": "w_62",
-        "text": "Balochistan Assembly seeks federal climate aid.",
+        "id": "w_59",
+        "text": "Severe cold disrupts life in Gilgit-Baltistan, Balochistan.",
         "source": "Security & Borders Watch",
         "layer": "Security",
         "domain": "security",
-        "date": "Sat, 19 Dec 2026 23:52",
-        "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1vLXRrMERhaTU5aElsWDBOY2VvVXh5UW5UamlsODRaTmFVR0xEc1hRSzNRME9uNWlMTWlxelhDYV9uWGFBTUN5RlBwaTdXS1Y1V2taZkd0aTcyQmN1LVdQVVB3Uk5JYzdJTFlzeUhrRktvOFVLN1VQQ1NISQ?oc=5",
+        "date": "Mon, 21 Dec 2026 01:42",
+        "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1LSnRpUHdCdkpOd0diU3VHcFpBcjlESlpUemViZWMtT3dNbXZUYW0ydTVWR0xha01mdzg2YVBIZVNNY1habXRMTw?oc=5",
         "salience": 1.9
       },
       {
-        "id": "w_63",
+        "id": "w_60",
+        "text": "Balochistan CM Bugti calls for greater investment in youth.",
+        "source": "Security & Borders Watch",
+        "layer": "Security",
+        "domain": "security",
+        "date": "Mon, 21 Dec 2026 01:42",
+        "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNWjUzWmVDZXZvdEUyYWdPdVc5TE1OcE4xcUV5NWE1TEFPMlNiZE1GSFVuVlNFQ190MXM2SEFpczdwWkxHbTJDUkFYd2FtNFVKbjVtZFJRdFVULV9UVG9razR0YmVKUFZNalJmVmRyRVZoSlM5b0NtX1RuN1NFdUNxbm00Yw?oc=5",
+        "salience": 1.8
+      },
+      {
+        "id": "w_61",
         "text": "Bangladesh deploys security personnel after 8 killed in clashes between Hasina’s supporters, police.",
         "source": "Security & Borders Watch",
         "layer": "Security",
         "domain": "security",
         "date": "Sun, 20 Dec 2026 09:23",
         "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5ZV0g0a1FwN0lJNHVFQ3U2cHpVUzVBUDF1X2hHc2xIT3Zvd3M0OTZiVGhWN2NZQV80bU5CdUgxMGltQTFMQ0V5cw?oc=5",
-        "salience": 3.8
-      },
-      {
-        "id": "w_64",
-        "text": "Pakistani farmer shot dead by Indian Border Security Force in Kasur village.",
-        "source": "Security & Borders Watch",
-        "layer": "Security",
-        "domain": "security",
-        "date": "Sat, 19 Dec 2026 01:55",
-        "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE05c0ZCa3ViQmw5LWlhRnN4RUducHN0Y0ZLandtSzh5SVM1M2h4a1VqTGI0azI5T0VtZ0hsYWMxenBwRUhVaDFyMA?oc=5",
-        "salience": 1.7
-      },
-      {
-        "id": "w_65",
-        "text": "Lessons from Reko Diq: Why the international community must go beyond just words to stand with Pakistan against terrorism.",
-        "source": "Security & Borders Watch",
-        "layer": "Security",
-        "domain": "security",
-        "date": "Sat, 19 Dec 2026 05:00",
-        "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE0yc200STE1cng3OExXdTZXSlVBVENMV212S3ltRGdlSklVZHBLbWJDNmgyQlphRElPSFduTVhUMEV1RG5KODJGMA?oc=5",
-        "salience": 1.65
-      },
-      {
-        "id": "w_66",
-        "text": "Balochistan tightens rules on public spending.",
-        "source": "Security & Borders Watch",
-        "layer": "Security",
-        "domain": "security",
-        "date": "Sat, 19 Dec 2026 01:51",
-        "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE11Y3lNYWhhenAyWXgzaGs2VnJsMWRENUVWNjVnakJRdTg2dElPSmVWWU0yc29WVUF0bk0xNmtSSjkwTFFrZDVyUw?oc=5",
-        "salience": 1.55
+        "salience": 3.55
       }
     ]
   }
