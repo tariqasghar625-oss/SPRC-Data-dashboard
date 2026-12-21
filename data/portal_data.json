@@ -1,5 +1,5 @@
 {
-  "updated_at": "Dec 21, 2026 • 08:07 AM PKT",
+  "updated_at": "Dec 21, 2026 • 08:15 AM PKT",
   "live_fx_rate": 276.7,
   "sectors": [
     {
@@ -3698,7 +3698,7 @@
     }
   ],
   "weekly_review": {
-    "scanned_at": "Dec 21, 2026 • 08:07 AM PKT",
+    "scanned_at": "Dec 21, 2026 • 08:15 AM PKT",
     "week_label": "Week of December 21, 2026",
     "total_items": 61,
     "layer_counts": {
@@ -3734,8 +3734,8 @@
       ],
       "trade_industry": [
         "w_10",
-        "w_12",
-        "w_13"
+        "w_13",
+        "w_4"
       ],
       "geostrategic": [
         "w_25",
@@ -3851,63 +3851,63 @@
       },
       {
         "id": "w_11",
+        "text": "Pakistan, Qatar explore trade routes linking Middle East, Türkiye, Europe.",
+        "source": "Business Recorder",
+        "layer": "Press",
+        "domain": "trade_industry",
+        "date": "Sat, 12 Sep 2026 07:00",
+        "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPdVg2aU12SlJHeDFXWTRhUmtQbjZKamh0dnZzeDJkUFlYS2ptT3lZRVFMd2NfeFVvNWR6a3dOSlY1RG1ZZENkU3p6OG5SLXZfdmh5bjZUYTVUMFVFNEstWlNITnJCZ20yV0tZWmpfUGc2M3hyazFlbE1uQWxMaHQ4TEt30gFWQVVfeXFMUEp4Q2hUTTFvaGVSaU1MQUU2ZHV0UlAtMnRyRjRKZU1rbHhCeEdhQjl0RFd4bHBsS2JNWVlzVWQ2YV9Cc0RpWDRJZnhxcl9GT2ZjczZIcXc?oc=5",
+        "salience": 0.8
+      },
+      {
+        "id": "w_12",
         "text": "Pakistan’s missing link: services trade agreements.",
         "source": "Business Recorder",
         "layer": "Press",
         "domain": "trade_industry",
         "date": "Sat, 05 Dec 2026 08:00",
         "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1lUVFOa1RXTjk0a3RuYkg2VldlUUVfRjZmVGs4Y0N5UzRSQ3k1S3A3cmxsR0NxX0NfRFhLbU1KMnlUdlB6cTVtbm1jdUNwT0R00gFWQVVfeXFMUEpLcENpVVBGSkJxN3hTUmJfcTN1bE4yQlhNY1JFWHBkRmgtaHFob1BiVWdfaGRQUFBDaF9KMlBYZnIwVTJJZ1lyNm9LMldDOEFCaVVaZ0E?oc=5",
-        "salience": 0.8
+        "salience": 0.75
       },
       {
-        "id": "w_12",
+        "id": "w_13",
+        "text": "Pakistan exports up 8.8%, but trade deficit up even more.",
+        "source": "Business Recorder",
+        "layer": "Press",
+        "domain": "trade_industry",
+        "date": "Tue, 17 Nov 2026 08:00",
+        "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBzQU1FdlVGVm5ncWVpcHZEcndGb2FoWXRETUVRYjd1QzJTZEYxbThDbF82WmpwVGpWOXczdm9QWGEyWTFJd1RKLXJ1T2loRnY00gFWQVVfeXFMTWlwMXQzcTY2cFF1QzBUUzB4NmZzR2JHZDc0VTdWV2JqbGpVTENpaEdqdWZ5S2MzUmZ5SUF6R0pJcUpfdlhKRkZxMnlFNGtUa0g5TC1BOFE?oc=5",
+        "salience": 2.7
+      },
+      {
+        "id": "w_14",
         "text": "Citi Pakistan executes first FI trade loan with HBL.",
         "source": "Business Recorder",
         "layer": "Press",
         "domain": "trade_industry",
         "date": "Wed, 18 Nov 2026 08:00",
         "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOVFBOLTVMNUJESjVpRzRlNEZTRXlyS0FKWHZtaXZaQkRhOEt5cTN5dGMyb0lUbEhMdDVSVC1TX0VYTHdxUGdKOGY4VnpkaDNFTWJ4OG12UHVzVmJvVEs5cDBzMDB2MWxzd1FpdDVuQVN5ckFzSHhyU1lIa2QzVEdod1R4MC13b21ZV29yS2xXZlJXNkR6VWMyUTA2MzZSek5CZ0hfeExTTm1LNkJhR1pjRW44NGNEY01EcnfSAVZBVV95cUxPTEkzRWFNejRIYU00WnFWWmRFLWFGOHRZdDlVamdMWHdUTTdXMVN3T0ttWjZhZ2U5YVNaWGQ3LUxPc1p3aFBJS2dKZzRVRTFoQjFHTHdSUQ?oc=5",
-        "salience": 2.75
+        "salience": 2.65
       },
       {
-        "id": "w_13",
+        "id": "w_15",
         "text": "‘US market offers endless trade opportunities to Pakistan’.",
         "source": "Business Recorder",
         "layer": "Press",
         "domain": "trade_industry",
         "date": "Sat, 19 Dec 2026 21:19",
         "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5LWjBfRjFZN05KRlptMnpkOTQwVk1oWkxCZHIxNkhwMS14bmRpVzI1dzR4cldRQkNkaENGVDFEZzlpM2R5T0UxV2g0cFNIaDlB0gFWQVVfeXFMTUNtQ1BEUFhVT3hNR2ZqQ0hDU2wtVlNIUE94dlBIaWUtbWtsM1MtVGZxaDRERUFDS3llS2ludWhCcVNReHd6VkdSa2c0dHd5bG1hRTRWTUE?oc=5",
-        "salience": 2.7
+        "salience": 2.6
       },
       {
-        "id": "w_14",
+        "id": "w_16",
         "text": "Hashmi for more trade with Oman.",
         "source": "Business Recorder",
         "layer": "Press",
         "domain": "trade_industry",
         "date": "Thu, 26 Nov 2026 08:00",
         "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9Kc0dCTlZQZlN3dENKSGQ1Um1WVG5yVlpWX2ZWaWFaTHJhTTFKWml4dHVOLUJlRWQwTWhaUmd2LUhwWUNvX0VVNTlhb05SVFhr0gFWQVVfeXFMTVp6clNLMFBJOUROQ0U1VExZbFU2LWpqVVNZRFZWWVYweFBlQnQ2MTlkRDZWTmI3OUx4MWYwSjNlNm5UTm5KeUlwZWM5eEdPRjEyRVVwUFE?oc=5",
-        "salience": 0.65
-      },
-      {
-        "id": "w_15",
-        "text": "Pakistan, Maldives form JWG to boost maritime links, bilateral trade.",
-        "source": "Business Recorder",
-        "layer": "Press",
-        "domain": "trade_industry",
-        "date": "Thu, 19 Nov 2026 08:00",
-        "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQR0xPSnVGOVFaZEhTQUJyUnd1aEE3NXFHdmRtbjVwNTU5QjhVaG8yLURNcm5EZWV4WVBic2VCUGE4dlNOQmc0OURvczNKZWlOa0VQRFZjUzNOYk91YnZhRHFMNXlEbFJDZkViNktXdGpqWnF6TmxFUk00cjdYRkZUbWMwYlBXdXJ5VnpSc2hPZzRpdlpyRUVJMWZsMzFqN3pUQkFHZnpVaVJaT0JnbGVCVnliemt2cm9TcnZIOUYwZjR6TTl6YUE1YW1lMHRjQdIBVkFVX3lxTE9VQXZVTDh0Uk0wNWJQcS1jblVqX1dYRkt1a05UVG9xY0k3TmIyNm1OUG12d05nYjZaWU1jblNkRkhlMVh1Qy1TZWhPaXo5eWNqX0NRenhB?oc=5",
-        "salience": 0.6
-      },
-      {
-        "id": "w_16",
-        "text": "Trade continuity amid ME conflict: MoC proposes alternative maritime, feeder corridors.",
-        "source": "Business Recorder",
-        "layer": "Press",
-        "domain": "trade_industry",
-        "date": "Fri, 18 Dec 2026 22:55",
-        "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPX0JhN2VnSDZZNjc3MGRxWTRhWjMyZXMzZElVN01DbEs3WXBFS29lM3VsRnE3Y3RURmxvU254SnN3WVpsZm94MlY1dG5nejBSRU5rZW9fRkc1cURIZ040SS16cGpDVnpxRkdXLWJLMEJtOFZXcXFNc09KYlJvcnBBd1hBNkRhSGlDdE0waVQxVS1ocVAxUnRoZ0xuSXFEOWppSkJYUmJBU0VGRUxHcGgzVk12bGxUWHJpaHZ2VGxnTllVZ9IBVkFVX3lxTE9RUUhLSC04WHlCWnJHbENtVERVWURQWFFrMUY1SnI5WURJVzljN3k2LS1HYWNFOU5ROU5SMzgtVC1MNjZ0OU1qTTZwRFc5ZHZwUlNQZmR3?oc=5",
-        "salience": 2.55
+        "salience": 0.55
       },
       {
         "id": "w_17",
@@ -3977,7 +3977,7 @@
         "domain": "fiscal_external",
         "date": "Thu, 21 Sep 2023 07:00",
         "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxON0FwRko2Tnh6MDBLR044bXktV3Njd2FQZHYxWnphTFFvNExBNnJqZ3lTdlRxaXRHSWtmTDNiRVBUU0tueThaMzlwaEJENTBZUGJscXV6UDdOUDlLSXJEajBlNE41OVRXR3hFUlRyMnFxbXRGZlB4NlkzS0xRMERucHpYNVNqRlA5MklUZFlFSnVHSGNUOFJKSG0yVUhKQ21CRUHSAZ8BQVVfeXFMT1drQVpvY1E1YkQ5eDBCVXdYVjdpekRRdHo1UWdwQlpWa2ozY3Bwcmlid0VKQVZQb1NoQzdrTk5EVl9TeXFDOXU3dHhtblFHcENrakdfbTN3VUM3WUxSMkRhYTJPVi1tU3Brd1Z1MTQ4c29iVl83WlRSZEVFamZoYThGZHIwZHhVcE8xVHZpTFd4Nl9zTUpwSk55SnFUaE5v?oc=5",
-        "salience": 0.65
+        "salience": 0.6
       },
       {
         "id": "w_24",
