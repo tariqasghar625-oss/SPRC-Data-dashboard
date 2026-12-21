@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+data/fred_catalog.js
+data/fred_catalog.json
+data/intelligence_feed.js
+data/intelligence_feed.json

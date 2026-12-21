@@ -1,0 +1,64 @@
+name: Update SPRC Data & Deploy to GitHub Pages
+
+on:
+  schedule:
+    # Runs daily at 6:30 PM PKT (13:30 UTC)
+    - cron: '30 13 * * *'
+  workflow_dispatch:
+  push:
+    branches: ['main']
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: 'pages'
+  cancel-in-progress: false
+
+jobs:
+  update-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Refresh live FX, indicators, and Weekly Review
+        run: python auto_update_all.py
+
+      - name: Commit refreshed data files if changed
+        run: |
+          git config user.name "SPRC Data Bot"
+          git config user.email "info@sprc.org.pk"
+          git add data/portal_data.js data/portal_data.json data/sprc_logo_b64.js data/sprc-logo.png
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto-update SPRC Data ($(date -u '+%Y-%m-%d %H:%M UTC'))"
+            git push
+          fi
+
+      - name: Stage public web files
+        run: |
+          mkdir -p _site/data
+          cp index.html .nojekyll _site/
+          cp data/portal_data.js data/portal_data.json data/sprc_logo_b64.js data/sprc-logo.png _site/data/
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '_site'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

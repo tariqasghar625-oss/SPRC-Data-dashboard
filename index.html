@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPRC Data — Social Policy Resource Centre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="data/portal_data.js"></script>
+  <script src="data/sprc_logo_b64.js"></script>
+  <style>
+    :root {
+      --navy: #102A43;
+      --blue: #1D5B8C;
+      --blue-dark: #144369;
+      --blue-soft: #EEF4F8;
+      --bg: #FFFFFF;
+      --surface: #F7F8FA;
+      --border: #DCE2E8;
+      --border-strong: #C3CCD6;
+      --text: #1B2430;
+      --muted: #5A6776;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .ticker-bar {
+      background: var(--navy);
+      color: #F0F4F8;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid #0B1F33;
+      font-size: 0.77rem;
+      height: 34px;
+      overflow: hidden;
+    }
+    .ticker-clock {
+      background: #0B1F33;
+      padding: 0 14px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+      border-right: 1px solid rgba(255,255,255,0.12);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.71rem;
+      color: #BCCCDC;
+      flex-shrink: 0;
+    }
+    .ticker-viewport { flex: 1; overflow: hidden; height: 100%; display: flex; align-items: center; }
+    .ticker-track { display: inline-flex; align-items: center; white-space: nowrap; animation: scrollTicker 68s linear infinite; }
+    .ticker-viewport:hover .ticker-track { animation-play-state: paused; }
+    @keyframes scrollTicker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .tick-item {
+      display: inline-flex; align-items: center; gap: 6px; padding: 0 18px;
+      border-right: 1px solid rgba(255,255,255,0.12); cursor: pointer; color: #D9E2EC; text-decoration: none;
+    }
+    .tick-item:hover { color: #FFFFFF; text-decoration: underline; }
+    .tick-name { color: #9FB3C8; font-weight: 500; }
+    .tick-val { font-weight: 600; color: #FFFFFF; }
+    .tick-per { font-size: 0.69rem; color: #829AB1; }
+    .ticker-next {
+      background: #1B3B5A; padding: 0 14px; height: 100%; display: flex; align-items: center; gap: 6px;
+      white-space: nowrap; font-size: 0.71rem; color: #E6EFF6; cursor: pointer; flex-shrink: 0;
+      border-left: 1px solid rgba(255,255,255,0.12);
+    }
+    .ticker-next strong { font-family: "IBM Plex Mono", monospace; color: #FFFFFF; font-weight: 500; }
+
+    /* ── HEADER (UNDERSTATED EDITORIAL STYLE) ── */
+    header.site-header {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .brand-lockup { display: flex; align-items: center; gap: 11px; text-decoration: none; color: inherit; cursor: pointer; }
+    .brand-lockup img { width: 30px; height: 30px; object-fit: contain; }
+    .brand-title {
+      font-family: "IBM Plex Serif", Georgia, serif; font-weight: 600; font-size: 1.24rem;
+      letter-spacing: -0.2px; color: var(--navy); line-height: 1.1;
+    }
+    .brand-title span { color: var(--blue); font-weight: 500; }
+    .brand-sub { font-size: 0.73rem; color: var(--muted); }
+
+    nav.top-nav { display: flex; gap: 24px; font-size: 0.87rem; font-weight: 500; flex-wrap: wrap; }
+    nav.top-nav a {
+      color: var(--muted); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; cursor: pointer;
+    }
+    nav.top-nav a:hover { color: var(--navy); }
+    nav.top-nav a.active { color: var(--navy); border-bottom-color: var(--blue); font-weight: 600; }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 1320px; margin: 0 auto; padding: 30px 32px 64px; }
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    /* ── TOP SEARCH BAND (PLAIN, NO MARKETING HERO) ── */
+    .data-header {
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+    }
+    .data-header-copy h1 {
+      font-family: "IBM Plex Serif", Georgia, serif; font-size: 1.85rem; font-weight: 600;
+      color: var(--navy); margin: 0 0 6px; letter-spacing: -0.3px; line-height: 1.2;
+    }
+    .data-header-copy p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+    .search-wrap { flex: 1; min-width: 280px; max-width: 480px; position: relative; }
+    .search-wrap input {
+      width: 100%; padding: 10px 14px; border: 1px solid var(--border-strong); border-radius: 3px;
+      font-family: inherit; font-size: 0.9rem; background: #FFFFFF; color: var(--text);
+    }
+    .search-wrap input:focus { outline: none; border-color: var(--blue); }
+    .search-results-drop {
+      display: none; position: absolute; left: 0; right: 0; top: 43px; background: #FFFFFF;
+      border: 1px solid var(--border-strong); border-radius: 3px;
+      max-height: 320px; overflow-y: auto; z-index: 60;
+    }
+    .search-results-drop.open { display: block; }
+    .sr-item { padding: 10px 14px; border-bottom: 1px solid var(--surface); cursor: pointer; display: flex; justify-content: space-between; gap: 10px; font-size: 0.85rem; }
+    .sr-item:hover { background: var(--blue-soft); }
+
+    .sec-heading {
+      display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px;
+      margin: 0 0 16px;
+    }
+    .sec-heading h2 {
+      font-family: "IBM Plex Serif", Georgia, serif; font-size: 1.22rem; font-weight: 600;
+      color: var(--navy); margin: 0;
+    }
+    .sec-heading p { margin: 0; font-size: 0.84rem; color: var(--muted); }
+
+    /* ── SECTORS GRID (FLAT, CRISP, NO FLOATING AI CARDS) ── */
+    .sectors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 18px;
+      margin-bottom: 40px;
+    }
+    .sector-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--navy);
+      border-radius: 2px;
+      padding: 20px 22px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .sector-card:hover {
+      border-color: var(--blue);
+      background: #FCFDFE;
+    }
+    .sc-count { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); }
+    .sector-card h3 {
+      font-family: "IBM Plex Sans", sans-serif; font-size: 1.05rem; font-weight: 600;
+      color: var(--navy); margin: 5px 0 7px;
+    }
+    .sector-card p { font-size: 0.84rem; color: var(--muted); margin: 0 0 14px; }
+    .sc-preview {
+      border-top: 1px solid var(--border); padding-top: 11px; display: flex; flex-direction: column; gap: 5px;
+    }
+    .sc-row { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); }
+    .sc-row strong { color: var(--text); font-weight: 600; }
+    .sc-cta { margin-top: 12px; font-size: 0.8rem; font-weight: 600; color: var(--blue); }
+
+    /* Benchmarks + Weekly Preview Band */
+    .home-band { margin-top: 38px; padding-top: 28px; border-top: 1px solid var(--border); }
+    .two-col { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: start; }
+    @media (max-width: 960px) { .two-col { grid-template-columns: 1fr; } }
+
+    /* ── DEDICATED SECTOR VIEW ── */
+    .breadcrumb {
+      display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--muted); margin-bottom: 16px;
+    }
+    .breadcrumb a { color: var(--blue); text-decoration: none; font-weight: 500; cursor: pointer; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .sector-banner {
+      background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--navy);
+      border-radius: 2px; padding: 16px 20px; margin-bottom: 22px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .sector-banner h1 { font-family: "IBM Plex Serif", Georgia, serif; font-size: 1.42rem; font-weight: 600; color: var(--navy); margin: 0 0 4px; }
+    .sector-banner p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+
+    .sector-workspace { display: grid; grid-template-columns: 310px 1fr; gap: 26px; align-items: start; }
+    @media (max-width: 960px) { .sector-workspace { grid-template-columns: 1fr; } }
+    .ind-nav { background: #FFFFFF; border: 1px solid var(--border); border-radius: 2px; }
+    .ind-nav-hdr { padding: 10px 14px; background: var(--surface); border-bottom: 1px solid var(--border); font-size: 0.73rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); }
+    .ind-item { padding: 11px 14px; border-bottom: 1px solid #EEF1F4; cursor: pointer; }
+    .ind-item:hover { background: var(--surface); }
+    .ind-item.active { background: var(--blue-soft); border-left: 3px solid var(--blue); padding-left: 11px; }
+    .ind-item .it-name { font-size: 0.85rem; font-weight: 600; color: var(--text); }
+    .ind-item .it-val { font-size: 0.77rem; color: var(--muted); margin-top: 3px; }
+    .ind-item .it-val strong { color: var(--navy); }
+
+    /* Chart Area */
+    .chart-head { border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 12px; }
+    .chart-head-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; }
+    .chart-head h2 { font-family: "IBM Plex Serif", Georgia, serif; font-size: 1.38rem; font-weight: 600; color: var(--navy); margin: 0; }
+    .chart-latest { font-family: "IBM Plex Mono", monospace; font-size: 1.38rem; font-weight: 500; color: var(--navy); }
+    .chart-meta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; font-size: 0.79rem; color: var(--muted); }
+    .chart-meta strong { color: var(--text); font-weight: 600; }
+    .chart-meta a { color: var(--blue); text-decoration: none; font-weight: 600; }
+    .chart-meta a:hover { text-decoration: underline; }
+
+    .toolbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 2px; padding: 8px 12px; margin-bottom: 12px;
+    }
+    .tb-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .btn {
+      background: #FFFFFF; border: 1px solid var(--border-strong); color: var(--text); font-family: inherit;
+      font-size: 0.78rem; font-weight: 500; padding: 5px 10px; border-radius: 2px; cursor: pointer;
+    }
+    .btn:hover { background: var(--blue-soft); border-color: var(--blue); color: var(--navy); }
+    .btn.active, .btn.primary { background: var(--blue); border-color: var(--blue); color: #FFFFFF; }
+    .btn.navy { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
+    .tb-select { font-family: inherit; font-size: 0.78rem; padding: 5px 8px; border: 1px solid var(--border-strong); border-radius: 2px; background: #FFFFFF; color: var(--text); max-width: 220px; }
+
+    .edit-panel {
+      display: none; background: var(--surface); border: 1px solid var(--border); border-radius: 2px;
+      padding: 12px 14px; margin-bottom: 12px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; font-size: 0.79rem;
+    }
+    .edit-panel.open { display: grid; }
+    .swatches { display: flex; gap: 6px; margin-top: 4px; }
+    .swatch { width: 20px; height: 20px; border-radius: 2px; cursor: pointer; border: 2px solid transparent; }
+    .swatch.active { border-color: #111827; }
+
+    .chart-frame { background: #FFFFFF; border: 1px solid var(--border); border-radius: 2px; padding: 16px 16px 12px; margin-bottom: 18px; }
+    .chart-canvas-wrap { position: relative; height: 360px; }
+    .chart-foot {
+      margin-top: 10px; padding-top: 8px; border-top: 1px solid #EEF1F4; font-size: 0.76rem; color: var(--muted);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    .chart-foot a { color: var(--blue); text-decoration: none; }
+    .chart-foot a:hover { text-decoration: underline; }
+
+    /* Indicator Summary Panel Underneath Chart */
+    .summary-panel {
+      background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--blue);
+      border-radius: 2px; padding: 16px 20px; margin-bottom: 20px;
+    }
+    .summary-panel h3 {
+      font-family: "IBM Plex Sans", sans-serif; font-size: 0.92rem; font-weight: 600; color: var(--navy); margin: 0 0 10px;
+    }
+    .sum-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .sum-stat { background: #FFFFFF; border: 1px solid var(--border); border-radius: 2px; padding: 9px 12px; }
+    .sum-stat span { display: block; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.3px; }
+    .sum-stat strong { font-size: 0.92rem; color: var(--navy); font-weight: 600; }
+    .summary-panel p { margin: 0 0 8px; font-size: 0.88rem; color: #334155; }
+    .sum-src-line { font-size: 0.78rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 8px; margin-top: 8px; }
+    .sum-src-line a { color: var(--blue); text-decoration: none; word-break: break-all; }
+    .sum-src-line a:hover { text-decoration: underline; }
+
+    /* Tables */
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; border-top: 2px solid var(--navy); border-bottom: 1px solid var(--navy); }
+    table.data-table th { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border-strong); font-size: 0.73rem; font-weight: 600; color: var(--muted); text-transform: uppercase; background: var(--surface); }
+    table.data-table td { padding: 8px 10px; border-bottom: 1px solid #EEF1F4; }
+    table.data-table tr:hover td { background: var(--surface); }
+
+    /* ── WEEKLY REVIEW TAB (COMPACT 2-COL + APPROVED DESIGN #7 SWISS GALLERY GRID) ── */
+    .weekly-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; align-items: start; }
+    @media (max-width: 1040px) { .weekly-grid { grid-template-columns: 1fr; } }
+
+    #swissWeeklyCard {
+      background: #FFFFFF;
+      border: 1.5px solid #1F2937;
+      border-radius: 0px;
+      padding: 24px 26px 18px;
+      font-family: "IBM Plex Sans", sans-serif;
+      color: #111827;
+    }
+    .sw-header {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;
+      border-bottom: 2.5px solid #111827; padding-bottom: 12px; margin-bottom: 14px;
+    }
+    .sw-kicker { font-size: 0.68rem; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: #065689; }
+    .sw-title { font-family: "Space Grotesk", sans-serif; font-size: 1.65rem; font-weight: 700; color: #111827; line-height: 1.08; margin-top: 2px; }
+    .sw-period { font-family: "Space Grotesk", sans-serif; font-size: 0.9rem; font-weight: 700; color: #065689; text-align: right; }
+    .sw-dom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 700px) { .sw-dom-grid { grid-template-columns: 1fr; } }
+    .sw-box {
+      border: 1.5px solid #1F2937; border-radius: 0px; padding: 12px 14px; background: #FFFFFF;
+    }
+    .sw-box:nth-child(even) { background: #F8FAFC; }
+    .sw-box-head {
+      font-family: "Space Grotesk", sans-serif; font-size: 0.82rem; font-weight: 700;
+      color: #111827; border-bottom: 1px solid #CBD5E1; padding-bottom: 5px; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .sw-list { margin: 0; padding: 0; list-style: none; }
+    .sw-list li {
+      font-size: 0.8rem; line-height: 1.44; margin-bottom: 7px; padding-left: 14px; position: relative;
+    }
+    .sw-list li::before { content: "▪"; position: absolute; left: 0; color: #065689; font-weight: 700; }
+    .sw-foot {
+      margin-top: 14px; padding-top: 10px; border-top: 1.5px solid #1F2937;
+      display: flex; justify-content: space-between; font-size: 0.72rem; color: #4B5563; flex-wrap: wrap; gap: 6px;
+    }
+    .sw-rm { border: none; background: transparent; color: #94A3B8; cursor: pointer; font-size: 0.75rem; margin-left: 4px; }
+    .sw-rm:hover { color: #B91C1C; }
+    .exporting .sw-rm { display: none !important; }
+
+    /* Compact Live Wire */
+    .wire-panel { border: 1px solid var(--border); border-radius: 2px; background: #FFFFFF; }
+    .wire-top { padding: 12px 14px; background: var(--surface); border-bottom: 1px solid var(--border); }
+    .wire-list { max-height: 620px; overflow-y: auto; }
+    .wire-row { padding: 9px 13px; border-bottom: 1px solid #EEF1F4; font-size: 0.81rem; }
+    .wire-row:hover { background: var(--surface); }
+    .wire-row a { color: var(--text); font-weight: 500; text-decoration: none; }
+    .wire-row a:hover { color: var(--blue); text-decoration: underline; }
+    .ly-tag { display: inline-block; padding: 1px 6px; border-radius: 2px; font-size: 0.66rem; font-weight: 600; text-transform: uppercase; background: #E6EFF6; color: #144369; }
+    .ly-tag.min { background: #E9ECEF; color: #334155; }
+    .ly-tag.geo { background: #F5EFE6; color: #784B1B; }
+    .ly-tag.sec { background: #F6EAEA; color: #8A2C2C; }
+
+    /* Calendar & Prototypes */
+    .ff-impact { display: inline-block; padding: 2px 7px; border-radius: 2px; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; }
+    .imp-high { background: #F6EAEA; color: #8A2C2C; }
+    .imp-med { background: #F5EFE6; color: #784B1B; }
+
+    .articles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 18px; margin-top: 16px; }
+    .article-card { border: 1px solid var(--border); border-radius: 2px; padding: 20px; background: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between; }
+    .article-card h3 { font-family: "IBM Plex Serif", Georgia, serif; font-size: 1.05rem; margin: 6px 0 8px; color: var(--navy); }
+    .composer-box { display: none; border: 1px solid var(--border); border-radius: 2px; padding: 18px; background: var(--surface); max-width: 820px; margin-top: 14px; }
+    .composer-box.open { display: block; }
+    .composer-box input, .composer-box textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border-strong); border-radius: 2px; font-family: inherit; font-size: 0.86rem; margin-bottom: 10px; }
+    .article-reader { display: none; border: 1px solid var(--border); border-radius: 2px; padding: 24px; background: #FFFFFF; max-width: 840px; margin-top: 16px; }
+    .article-reader.open { display: block; }
+
+    /* ── FOOTER (CLEAN DARK NAVY, COPIED FROM SPRC.ORG.PK) ── */
+    footer.sprc-footer {
+      background: var(--navy);
+      color: #BCCCDC;
+      padding: 40px 32px 24px;
+      margin-top: 52px;
+      font-size: 0.83rem;
+    }
+    .footer-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1.1fr 0.9fr;
+      gap: 32px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    @media (max-width: 820px) { .footer-inner { grid-template-columns: 1fr; } }
+    .sprc-footer h4 {
+      font-family: "IBM Plex Sans", sans-serif; color: #FFFFFF; font-size: 0.84rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.6px; margin: 0 0 12px;
+    }
+    .sprc-footer p { margin: 0 0 10px; color: #BCCCDC; line-height: 1.6; }
+    .sprc-footer a { color: #D9E2EC; text-decoration: none; display: block; margin-bottom: 6px; }
+    .sprc-footer a:hover { color: #FFFFFF; text-decoration: underline; }
+    .footer-bottom {
+      max-width: 1320px; margin: 16px auto 0; display: flex; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; font-size: 0.76rem; color: #829AB1;
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP TICKER STRIP (EXPLICIT UNITS, NO CRYPTIC CODES) -->
+  <div class="ticker-bar">
+    <div class="ticker-clock" id="pktClock">PKT --:--:--</div>
+    <div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"></div></div>
+    <div class="ticker-next" onclick="openTopTab('calendar')" title="View Official Release Calendar">
+      Next Release: <strong id="nextCountdown">Calculating...</strong>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="brand-lockup" onclick="openPortalHome()">
+      <img id="hdrLogo" src="data/sprc-logo.png" alt="SPRC" onerror="this.style.display='none'" />
+      <div>
+        <div class="brand-title">SPRC <span>Data</span></div>
+        <div class="brand-sub">Social Policy Resource Centre</div>
+      </div>
+    </div>
+
+    <nav class="top-nav">
+      <a class="active" id="nav-portal" onclick="openPortalHome()">Data</a>
+      <a id="nav-weekly" onclick="openTopTab('weekly')">Weekly Review</a>
+      <a id="nav-calendar" onclick="openTopTab('calendar')">Release Calendar</a>
+      <a id="nav-opinions" onclick="openTopTab('opinions')">Opinions</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <!-- VIEW 1A: DATA HUB -->
+    <div id="view-home" class="view-section active">
+      <div class="data-header">
+        <div class="data-header-copy">
+          <h1>Data</h1>
+          <p>Pakistan macroeconomic, trade, banking, and fiscal time-series from official agencies.</p>
+        </div>
+        <div class="search-wrap">
+          <input type="text" id="globalSearch" placeholder="Search series (inflation, reserves, SME financing, tariffs, oil)..." oninput="handleGlobalSearch()" />
+          <div class="search-results-drop" id="searchDrop"></div>
+        </div>
+      </div>
+
+      <div class="sec-heading">
+        <h2>Sectors</h2>
+      </div>
+      <div class="sectors-grid" id="sectorsGrid"></div>
+
+      <!-- BENCHMARKS + WEEKLY REVIEW PREVIEW -->
+      <div class="home-band">
+        <div class="two-col">
+          <div>
+            <div class="sec-heading">
+              <h2>Cross-Country Benchmarks</h2>
+              <div class="tb-group">
+                <button class="btn active" onclick="renderPeerChart('private_credit_gdp_2025', this)">Private Credit (% GDP)</button>
+                <button class="btn" onclick="renderPeerChart('bank_sovereign_exposure_pct', this)">Bank Sovereign Exposure (%)</button>
+              </div>
+            </div>
+            <div class="chart-frame" style="margin-bottom:0;">
+              <div style="position:relative; height:290px;"><canvas id="peerChart"></canvas></div>
+              <div class="chart-foot" id="peerFoot">Source: World Bank World Development Indicators (2025)</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="sec-heading">
+              <h2>Weekly Review</h2>
+              <button class="btn navy" onclick="openTopTab('weekly')">Open Weekly Review →</button>
+            </div>
+            <div id="homeWeeklyPreview"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 1B: DEDICATED SECTOR PAGE (#sector/slug) -->
+    <div id="view-sector" class="view-section">
+      <div class="breadcrumb">
+        <a onclick="openPortalHome()">Data</a> <span>/</span>
+        <span id="bcSector" style="color:var(--text);font-weight:600;">External Sector</span>
+      </div>
+
+      <div class="sector-banner">
+        <div>
+          <h1 id="secTitle">External Sector &amp; Exchange Rate</h1>
+          <p id="secDesc">—</p>
+        </div>
+        <button class="btn" onclick="openPortalHome()">← All Sectors</button>
+      </div>
+
+      <div class="sector-workspace">
+        <aside class="ind-nav">
+          <div class="ind-nav-hdr" id="secNavCount">Series in This Sector</div>
+          <div id="secIndList"></div>
+        </aside>
+
+        <section>
+          <div class="chart-head">
+            <div class="chart-head-top">
+              <h2 id="cTitle">—</h2>
+              <div class="chart-latest" id="cLatest">—</div>
+            </div>
+            <div class="chart-meta">
+              <span>Units: <strong id="cUnits">—</strong></span>
+              <span>Frequency: <strong id="cFreq">—</strong></span>
+              <span>Source: <a id="cSrcLink" href="#" target="_blank" rel="noopener">—</a></span>
+              <span>Last Released: <strong id="cLast">—</strong></span>
+              <span>Next Expected: <strong id="cNext" style="color:var(--blue);">—</strong></span>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="tb-group">
+              <button class="btn" onclick="setRange(5, this)">Last 5</button>
+              <button class="btn" onclick="setRange(10, this)">Last 10</button>
+              <button class="btn active" onclick="setRange(999, this)">All</button>
+              <button class="btn" onclick="document.getElementById('editPanel').classList.toggle('open')">Edit Graph</button>
+            </div>
+            <div class="tb-group">
+              <select class="tb-select" id="compareSelect" onchange="renderMainChart()">
+                <option value="">Compare with another series...</option>
+              </select>
+              <button class="btn" onclick="copyCitation(this)">Cite</button>
+              <button class="btn" onclick="downloadCSV()">CSV</button>
+              <button class="btn" onclick="downloadExcel()">Excel</button>
+              <button class="btn primary" onclick="downloadPNG()">PNG</button>
+            </div>
+          </div>
+
+          <div class="edit-panel" id="editPanel">
+            <div>
+              <label style="font-size:0.71rem;font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">CHART TYPE</label>
+              <select class="tb-select" id="optType" style="width:100%;" onchange="renderMainChart()">
+                <option value="default">Default</option>
+                <option value="line">Line</option>
+                <option value="area">Area</option>
+                <option value="step">Step Line</option>
+                <option value="bar">Bar</option>
+                <option value="scatter">Points</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:0.71rem;font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">UNITS / TRANSFORMATION</label>
+              <select class="tb-select" id="optTrans" style="width:100%;" onchange="renderMainChart()">
+                <option value="levels">Original Units</option>
+                <option value="diff">Period Change (Δ)</option>
+                <option value="pct">Percent Change (%)</option>
+                <option value="index100">Indexed (First = 100)</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:0.71rem;font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">LINE COLOR</label>
+              <div class="swatches">
+                <span class="swatch active" style="background:#1D5B8C;" onclick="setChartColor('#1D5B8C', this)"></span>
+                <span class="swatch" style="background:#102A43;" onclick="setChartColor('#102A43', this)"></span>
+                <span class="swatch" style="background:#334E68;" onclick="setChartColor('#334E68', this)"></span>
+                <span class="swatch" style="background:#2B6CB0;" onclick="setChartColor('#2B6CB0', this)"></span>
+                <span class="swatch" style="background:#276749;" onclick="setChartColor('#276749', this)"></span>
+              </div>
+            </div>
+            <div>
+              <label style="font-size:0.71rem;font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">DISPLAY</label>
+              <label style="font-size:0.78rem;display:block;cursor:pointer;"><input type="checkbox" id="chkCrisis" checked onchange="renderMainChart()" /> Crisis Shading</label>
+              <label style="font-size:0.78rem;display:block;cursor:pointer;"><input type="checkbox" id="chkGrid" checked onchange="renderMainChart()" /> Horizontal Grid</label>
+            </div>
+          </div>
+
+          <div class="chart-frame">
+            <div class="chart-canvas-wrap"><canvas id="mainChart"></canvas></div>
+            <div class="chart-foot">
+              <span id="cFootSrc">Source: —</span>
+              <span>Shaded bands indicate Pakistan BOP crisis years (2008, 2013, 2018, 2022–23).</span>
+            </div>
+          </div>
+
+          <!-- SUMMARY SECTION UNDERNEATH CHART -->
+          <div class="summary-panel">
+            <h3>Summary</h3>
+            <div class="sum-stats">
+              <div class="sum-stat"><span>Latest</span><strong id="sumLatest">—</strong></div>
+              <div class="sum-stat"><span>High</span><strong id="sumHigh">—</strong></div>
+              <div class="sum-stat"><span>Low</span><strong id="sumLow">—</strong></div>
+              <div class="sum-stat"><span>Earliest</span><strong id="sumStart">—</strong></div>
+            </div>
+            <p id="sumPlain">—</p>
+            <div class="sum-src-line">
+              <strong>Data fetched from:</strong> <a id="sumSrcUrl" href="#" target="_blank" rel="noopener">—</a>
+            </div>
+          </div>
+
+          <table class="data-table">
+            <thead><tr><th>Period</th><th>Value</th><th>Change</th><th>% Change</th></tr></thead>
+            <tbody id="obsBody"></tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+
+    <!-- VIEW 2: WEEKLY REVIEW (SWISS GALLERY GRID #7 + COMPACT LIVE WIRE) -->
+    <div id="view-weekly" class="view-section">
+      <div class="sec-heading" style="margin-bottom:14px;">
+        <div>
+          <h2>Weekly Review</h2>
+          <p>Compiled from Pakistani press, official circulars, and international wires. Click any text on the card to edit before downloading.</p>
+        </div>
+        <div class="tb-group">
+          <button class="btn" onclick="autoFillWeeklyCard()">Reset Draft</button>
+          <button class="btn" onclick="copyWeeklyText(this)">Copy Text</button>
+          <button class="btn navy" onclick="downloadWeeklyPNG()">Download PNG</button>
+        </div>
+      </div>
+
+      <div class="weekly-grid">
+        <div>
+          <div id="swissWeeklyCard">
+            <div class="sw-header">
+              <div>
+                <div class="sw-kicker" contenteditable="true">SOCIAL POLICY RESOURCE CENTRE • ISLAMABAD</div>
+                <div class="sw-title" contenteditable="true">SPRC Weekly Review</div>
+              </div>
+              <div>
+                <div class="sw-period" id="swWeekLabel" contenteditable="true">Week of December 2026</div>
+                <div style="font-size:0.72rem;color:#64748b;text-align:right;" contenteditable="true">sprc.org.pk</div>
+              </div>
+            </div>
+            <div class="sw-dom-grid" id="swDomGrid"></div>
+            <div class="sw-foot">
+              <div id="swSources" contenteditable="true">Sources: Dawn, Business Recorder, Express Tribune, The News, Reuters, SBP, MoF</div>
+              <strong style="color:#111827;" contenteditable="true">SPRC Weekly Review</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="wire-panel">
+          <div class="wire-top">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong style="font-size:0.84rem;color:var(--navy);">News &amp; Circulars Wire (<span id="wireCount">0</span>)</strong>
+              <span style="font-size:0.72rem;color:var(--muted);" id="wireTime">—</span>
+            </div>
+            <input type="text" id="wireSearch" placeholder="Filter wire (Dawn, SBP, Reuters, CPEC, Balochistan)..." oninput="renderWire()"
+                   style="width:100%;padding:7px 10px;border:1px solid var(--border-strong);border-radius:2px;font-family:inherit;font-size:0.8rem;margin-bottom:8px;" />
+            <div class="tb-group">
+              <button class="btn active" onclick="setWireLayer('All', this)">All</button>
+              <button class="btn" onclick="setWireLayer('Press', this)">Press</button>
+              <button class="btn" onclick="setWireLayer('Ministry / Circular', this)">Ministries</button>
+              <button class="btn" onclick="setWireLayer('Official Statement', this)">Officials</button>
+              <button class="btn" onclick="setWireLayer('Geo-Strategic', this)">Geo-Strategic</button>
+              <button class="btn" onclick="setWireLayer('Security', this)">Security</button>
+            </div>
+          </div>
+          <div class="wire-list" id="wireList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 3: RELEASE CALENDAR -->
+    <div id="view-calendar" class="view-section">
+      <div class="sec-heading">
+        <div>
+          <h2>Release Calendar</h2>
+          <p>Upcoming release dates from SBP, PBS, FBR, and Ministry of Finance.</p>
+        </div>
+        <div class="tb-group">
+          <button class="btn active" onclick="filterCalendar('All', this)">All</button>
+          <button class="btn" onclick="filterCalendar('High', this)">High Impact</button>
+          <button class="btn" onclick="filterCalendar('Weekly', this)">Weekly</button>
+          <button class="btn" onclick="filterCalendar('Monthly', this)">Monthly</button>
+        </div>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>Next Release (PKT)</th><th>Countdown</th><th>Impact</th><th>Agency</th><th>Release</th><th>Latest</th><th>Previous</th><th>Chart</th></tr></thead>
+        <tbody id="calendarBody"></tbody>
+      </table>
+    </div>
+
+    <!-- VIEW 4: OPINIONS (NEUTRAL PROTOTYPES ONLY) -->
+    <div id="view-opinions" class="view-section">
+      <div class="sec-heading">
+        <div>
+          <h2>Opinions</h2>
+          <p>SPRC commentary and notes. Layout prototypes are shown below.</p>
+        </div>
+        <button class="btn navy" onclick="document.getElementById('composerBox').classList.toggle('open')">+ New Piece</button>
+      </div>
+
+      <div class="composer-box" id="composerBox">
+        <strong style="display:block;margin-bottom:8px;color:var(--navy);">New Piece</strong>
+        <input id="opTitle" placeholder="Headline" />
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+          <input id="opAuthor" placeholder="Author Name" />
+          <input id="opTag" placeholder="Topic (e.g., Trade Policy)" />
+          <select id="opKind" class="tb-select" style="max-width:none;margin-bottom:10px;">
+            <option value="Opinion">Opinion</option>
+            <option value="Research Brief">Policy Brief</option>
+            <option value="Data Note">Data Note</option>
+          </select>
+        </div>
+        <input id="opSummary" placeholder="Short summary (1–2 sentences)" />
+        <textarea id="opBody" rows="5" placeholder="Write paragraphs separated by a blank line..."></textarea>
+        <div class="tb-group">
+          <button class="btn navy" onclick="publishOpinion()">Save to Page</button>
+          <button class="btn" onclick="exportOpinionsJSON()">Export JSON</button>
+        </div>
+      </div>
+
+      <div class="article-reader" id="opReader"></div>
+      <div class="articles-grid" id="opGrid"></div>
+    </div>
+  </div>
+
+  <!-- AUTHENTIC SPRC FOOTER (FROM SPRC.ORG.PK) -->
+  <footer class="sprc-footer">
+    <div class="footer-inner">
+      <div>
+        <h4>Social Policy Resource Centre (SPRC)</h4>
+        <p>The Social Policy Resource Centre (SPRC) is an Islamabad-based research and policy platform focused on economic analysis, data transparency, and public policy dialogue in Pakistan.</p>
+        <p style="font-size:0.77rem;color:#829AB1;">Last updated: <strong id="ftUpdated" style="color:#D9E2EC;">—</strong></p>
+      </div>
+      <div>
+        <h4>Office &amp; Contact</h4>
+        <p><strong>Office Address:</strong><br/>1st Floor, 15-E Rehmat Centre, Jinnah Avenue, Blue Area, Islamabad</p>
+        <p><strong>Email:</strong> <a href="mailto:info@sprc.org.pk" style="display:inline;color:#93C5FD;">info@sprc.org.pk</a></p>
+        <p><strong>Website:</strong> <a href="https://www.sprc.org.pk" target="_blank" style="display:inline;color:#93C5FD;">www.sprc.org.pk</a></p>
+      </div>
+      <div>
+        <h4>Quick Links &amp; Downloads</h4>
+        <a href="https://www.sprc.org.pk/" target="_blank">SPRC Website</a>
+        <a href="https://www.sprc.org.pk/" target="_blank">Services Portfolio &amp; Partners</a>
+        <a href="https://www.sprc.org.pk/" target="_blank">Careers &amp; Contact Us</a>
+        <a href="#" onclick="downloadMasterCSV(); return false;" style="color:#93C5FD;">Download All Data (CSV with Sources)</a>
+        <a href="#" onclick="downloadMasterExcel(); return false;" style="color:#93C5FD;">Download All Data (Excel with Sources)</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Social Policy Resource Centre. All Rights Reserved.</span>
+      <span>Primary sources: SBP, PBS, FBR, Ministry of Finance, Ministry of Commerce, Power Division, NCCPL, World Bank WDI, U.S. EIA, Federal Reserve &amp; UN FAO.</span>
+    </div>
+  </footer>
+
+  <script>
+    const P = window.SPRC_PORTAL_DATA;
+    let currentSector = P.sectors[0];
+    let currentSeries = P.series[0];
+    let currentRange = 999;
+    let primaryColor = "#1D5B8C";
+    let mainChart = null;
+    let peerChart = null;
+    let wireLayer = "All";
+    let calFilter = "All";
+    let weeklyCardBullets = {};
+
+    document.getElementById("ftUpdated").textContent = P.updated_at;
+    if (window.SPRC_LOGO_DATA_URI) document.getElementById("hdrLogo").src = window.SPRC_LOGO_DATA_URI;
+
+    // ── TICKER (EXPLICIT UNITS, NO CRYPTIC SYMBOLS) ──
+    function buildTicker() {
+      const html = P.ticker_items.map(t => `
+        <a class="tick-item" href="#" onclick="openIndicatorById('${t.id}'); return false;">
+          <span class="tick-name">${t.name}:</span>
+          <span class="tick-val">${t.formatted_value}</span>
+          <span class="tick-per">(${t.period})</span>
+        </a>
+      `).join("");
+      document.getElementById("tickerTrack").innerHTML = html + html;
+    }
+
+    // ── LIVE CLOCK & COUNTDOWN ──
+    function formatCD(iso) {
+      const diff = new Date(iso).getTime() - Date.now();
+      if (isNaN(diff) || diff <= 0) return "Due / Released";
+      const d = Math.floor(diff / 86400000), h = Math.floor((diff % 86400000) / 3600000), m = Math.floor((diff % 3600000) / 60000);
+      return `${d}d ${h}h ${m}m`;
+    }
+    function tickClock() {
+      document.getElementById("pktClock").textContent = new Date().toLocaleString("en-GB", {
+        weekday: "short", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", second: "2-digit"
+      }) + " PKT";
+      const up = P.release_calendar.map(e => ({ ...e, ms: new Date(e.iso).getTime() - Date.now() })).filter(e => e.ms > 0).sort((a, b) => a.ms - b.ms)[0];
+      if (up) document.getElementById("nextCountdown").textContent = `${up.agency} — ${up.event.split("(")[0].trim().slice(0,26)} in ${formatCD(up.iso)}`;
+      document.querySelectorAll("[data-cd]").forEach(el => el.textContent = formatCD(el.getAttribute("data-cd")));
+    }
+
+    // ── NAVIGATION & HASH ROUTING ──
+    function setActiveNav(id) {
+      document.querySelectorAll("nav.top-nav a").forEach(a => a.classList.remove("active"));
+      const el = document.getElementById(id);
+      if (el) el.classList.add("active");
+    }
+    function showOnlyView(viewId) {
+      document.querySelectorAll(".view-section").forEach(v => v.classList.remove("active"));
+      document.getElementById(viewId).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function openPortalHome() {
+      history.replaceState(null, "", "#home");
+      setActiveNav("nav-portal");
+      showOnlyView("view-home");
+    }
+    function openTopTab(tab) {
+      history.replaceState(null, "", "#" + tab);
+      setActiveNav("nav-" + tab);
+      showOnlyView("view-" + tab);
+    }
+
+    // ── SECTOR HUB ──
+    function renderSectorHub() {
+      const g = document.getElementById("sectorsGrid");
+      g.innerHTML = "";
+      P.sectors.forEach(sec => {
+        const items = P.series.filter(s => s.sector_slug === sec.slug);
+        const previews = items.slice(0, 3).map(s => `
+          <div class="sc-row">
+            <span>${s.title.length > 34 ? s.title.slice(0, 34) + "…" : s.title}</span>
+            <strong>${s.latest_formatted}</strong>
+          </div>
+        `).join("");
+        const card = document.createElement("div");
+        card.className = "sector-card";
+        card.onclick = () => openSectorPage(sec.slug);
+        card.innerHTML = `
+          <div>
+            <div class="sc-count">${items.length} Series</div>
+            <h3>${sec.name}</h3>
+            <p>${sec.desc}</p>
+          </div>
+          <div>
+            <div class="sc-preview">${previews}</div>
+            <div class="sc-cta">View sector →</div>
+          </div>
+        `;
+        g.appendChild(card);
+      });
+    }
+
+    function handleGlobalSearch() {
+      const q = document.getElementById("globalSearch").value.trim().toLowerCase();
+      const drop = document.getElementById("searchDrop");
+      if (!q) { drop.classList.remove("open"); return; }
+      const hits = P.series.filter(s => s.title.toLowerCase().includes(q) || s.sector_name.toLowerCase().includes(q) || s.source.toLowerCase().includes(q)).slice(0, 10);
+      drop.innerHTML = hits.length ? hits.map(s => `
+        <div class="sr-item" onclick="openIndicatorById('${s.id}'); document.getElementById('searchDrop').classList.remove('open');">
+          <div><strong>${s.title}</strong><div style="font-size:0.74rem;color:var(--muted);">${s.sector_name} • ${s.source}</div></div>
+          <strong style="color:var(--navy);white-space:nowrap;">${s.latest_formatted}</strong>
+        </div>
+      `).join("") : '<div class="sr-item" style="color:var(--muted);">No matching series found.</div>';
+      drop.classList.add("open");
+    }
+
+    // ── DEDICATED SECTOR PAGE ──
+    function openSectorPage(slug, indicatorId = null) {
+      const sec = P.sectors.find(x => x.slug === slug) || P.sectors[0];
+      currentSector = sec;
+      const items = P.series.filter(s => s.sector_slug === sec.slug);
+      currentSeries = indicatorId ? (items.find(s => s.id === indicatorId) || items[0]) : items[0];
+
+      history.replaceState(null, "", `#sector/${sec.slug}`);
+      setActiveNav("nav-portal");
+      showOnlyView("view-sector");
+
+      document.getElementById("bcSector").textContent = sec.name;
+      document.getElementById("secTitle").textContent = sec.name;
+      document.getElementById("secDesc").textContent = sec.desc;
+      document.getElementById("secNavCount").textContent = `${items.length} Series`;
+
+      renderSectorSidebar(items);
+      renderIndicatorDetails();
+      renderMainChart();
+    }
+
+    function openIndicatorById(id) {
+      const s = P.series.find(x => x.id === id);
+      if (s) openSectorPage(s.sector_slug, s.id);
+    }
+
+    function renderSectorSidebar(items) {
+      const list = document.getElementById("secIndList");
+      list.innerHTML = "";
+      items.forEach(s => {
+        const div = document.createElement("div");
+        div.className = "ind-item" + (s.id === currentSeries.id ? " active" : "");
+        div.onclick = () => { currentSeries = s; renderSectorSidebar(items); renderIndicatorDetails(); renderMainChart(); };
+        div.innerHTML = `<div class="it-name">${s.title}</div>
+          <div class="it-val"><strong>${s.latest_formatted}</strong> • ${s.latest_period} (${s.frequency})</div>`;
+        list.appendChild(div);
+      });
+    }
+
+    const cmpSel = document.getElementById("compareSelect");
+    P.series.forEach(s => {
+      const o = document.createElement("option");
+      o.value = s.id;
+      o.textContent = `${s.title} (${s.units})`;
+      cmpSel.appendChild(o);
+    });
+
+    function renderIndicatorDetails() {
+      const s = currentSeries;
+      const srcUrl = s.source_url || "https://easydata.sbp.org.pk/";
+      document.getElementById("cTitle").textContent = s.title;
+      document.getElementById("cLatest").textContent = s.latest_formatted;
+      document.getElementById("cUnits").textContent = s.units;
+      document.getElementById("cFreq").textContent = s.frequency;
+      const srcLink = document.getElementById("cSrcLink");
+      srcLink.textContent = s.source;
+      srcLink.href = srcUrl;
+      document.getElementById("cLast").textContent = s.last_released;
+      document.getElementById("cNext").textContent = s.next_release;
+      document.getElementById("cFootSrc").innerHTML = `Source: <strong>${s.source}</strong> — <a href="${srcUrl}" target="_blank" rel="noopener">${srcUrl}</a>`;
+
+      document.getElementById("sumLatest").textContent = `${s.summary.latest_formatted} (${s.latest_period})`;
+      document.getElementById("sumHigh").textContent = s.summary.high_formatted;
+      document.getElementById("sumLow").textContent = s.summary.low_formatted;
+      document.getElementById("sumStart").textContent = s.summary.earliest_formatted;
+      document.getElementById("sumPlain").textContent = s.summary.plain_english;
+      const sumUrlEl = document.getElementById("sumSrcUrl");
+      sumUrlEl.textContent = `${s.source} (${srcUrl})`;
+      sumUrlEl.href = srcUrl;
+
+      const tb = document.getElementById("obsBody");
+      tb.innerHTML = "";
+      const rev = [...s.data].reverse();
+      rev.forEach((row, i) => {
+        const prev = rev[i + 1];
+        let diff = "—", pct = "—";
+        if (prev) {
+          const d = +(row[1] - prev[1]).toFixed(2);
+          diff = (d > 0 ? "+" : "") + d;
+          if (prev[1] !== 0) {
+            const pc = +((d / Math.abs(prev[1])) * 100).toFixed(1);
+            pct = (pc > 0 ? "+" : "") + pc + "%";
+          }
+        }
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td><strong>${row[0]}</strong></td><td>${row[1]} <span style="color:var(--muted);font-size:0.78rem;">${s.units}</span></td><td>${diff}</td><td>${pct}</td>`;
+        tb.appendChild(tr);
+      });
+    }
+
+    function setRange(n, btn) {
+      currentRange = n;
+      btn.parentElement.querySelectorAll(".btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderMainChart();
+    }
+    function setChartColor(hex, el) {
+      primaryColor = hex;
+      document.querySelectorAll(".swatch").forEach(s => s.classList.remove("active"));
+      el.classList.add("active");
+      renderMainChart();
+    }
+    function transformVals(vals, mode) {
+      if (mode === "levels") return vals;
+      if (mode === "diff") return vals.map((v, i) => i === 0 ? null : +(v - vals[i - 1]).toFixed(2));
+      if (mode === "pct") return vals.map((v, i) => (i === 0 || vals[i - 1] === 0) ? null : +(((v - vals[i - 1]) / Math.abs(vals[i - 1])) * 100).toFixed(2));
+      if (mode === "index100") { const base = vals.find(v => v !== null && v !== 0) || 1; return vals.map(v => v === null ? null : +((v / base) * 100).toFixed(1)); }
+      return vals;
+    }
+
+    const decorPlugin = {
+      id: "decor",
+      beforeDraw(chart) {
+        const { ctx, chartArea, scales } = chart;
+        ctx.save();
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, chart.width, chart.height);
+        if (document.getElementById("chkCrisis").checked && chartArea && scales.x) {
+          const labels = chart.data.labels || [];
+          ctx.fillStyle = "rgba(16, 42, 67, 0.06)";
+          const step = labels.length > 1 ? (scales.x.getPixelForValue(1) - scales.x.getPixelForValue(0)) : 40;
+          labels.forEach((lbl, idx) => {
+            if (P.crisis_periods.includes(lbl)) {
+              const cx = scales.x.getPixelForValue(idx);
+              ctx.fillRect(cx - step * 0.42, chartArea.top, step * 0.84, chartArea.bottom - chartArea.top);
+            }
+          });
+        }
+        ctx.restore();
+      }
+    };
+
+    function renderMainChart() {
+      const s = currentSeries;
+      const slice = currentRange >= s.data.length ? s.data : s.data.slice(-currentRange);
+      const labels = slice.map(d => d[0]);
+      const tMode = document.getElementById("optTrans").value;
+      const vals = transformVals(slice.map(d => d[1]), tMode);
+      const selType = document.getElementById("optType").value;
+      const chartType = selType === "default" ? s.chart_type : (["area","step","scatter"].includes(selType) ? "line" : selType);
+      const uLabel = tMode === "levels" ? s.units : (tMode === "diff" ? `Period Change (${s.units})` : (tMode === "pct" ? "Percent Change (%)" : "Index (First = 100)"));
+
+      const datasets = [{
+        label: `${s.title} (${uLabel})`,
+        data: vals, borderColor: primaryColor, backgroundColor: chartType === "bar" ? primaryColor : primaryColor + "18",
+        borderWidth: selType === "scatter" ? 0 : 2.2, showLine: selType !== "scatter", stepped: selType === "step",
+        fill: selType === "area", pointRadius: selType === "scatter" ? 5 : 3, pointBackgroundColor: primaryColor, tension: 0.1, yAxisID: "y"
+      }];
+      const scales = {
+        x: { grid: { display: false }, ticks: { color: "#486581", font: { size: 11 } } },
+        y: { grid: { display: document.getElementById("chkGrid").checked, color: "#ECEFF3" }, ticks: { color: "#486581", font: { size: 11 } }, title: { display: true, text: uLabel, color: "#5A6776", font: { size: 11 } } }
+      };
+
+      const cmpId = cmpSel.value;
+      if (cmpId && cmpId !== s.id) {
+        const s2 = P.series.find(x => x.id === cmpId);
+        if (s2) {
+          const map2 = Object.fromEntries(s2.data);
+          datasets.push({
+            label: `${s2.title} (${s2.units})`,
+            data: transformVals(labels.map(l => map2[l] !== undefined ? map2[l] : null), tMode),
+            type: "line", borderColor: "#627D98", backgroundColor: "#627D98", borderWidth: 2, borderDash: [5, 3], pointRadius: 2.8, spanGaps: true, yAxisID: "y1"
+          });
+          scales.y1 = { position: "right", grid: { display: false }, ticks: { color: "#627D98", font: { size: 11 } }, title: { display: true, text: s2.units, color: "#627D98", font: { size: 11 } } };
+        }
+      }
+
+      if (mainChart) mainChart.destroy();
+      mainChart = new Chart(document.getElementById("mainChart"), {
+        type: chartType, data: { labels, datasets }, plugins: [decorPlugin],
+        options: { responsive: true, maintainAspectRatio: false, interaction: { mode: "index", intersect: false }, plugins: { legend: { position: "top", align: "start" } }, scales }
+      });
+    }
+
+    // ── BENCHMARK CHART ──
+    function renderPeerChart(key, btn) {
+      if (btn) { btn.parentElement.querySelectorAll(".btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); }
+      const rows = (P.peer_benchmarks && P.peer_benchmarks[key]) || [];
+      document.getElementById("peerFoot").innerHTML = key === "private_credit_gdp_2025"
+        ? `Source: <strong>World Bank WDI (2025)</strong> — <a href="https://data.worldbank.org/indicator/FD.AST.PRVT.GD.ZS" target="_blank" rel="noopener">data.worldbank.org/indicator/FD.AST.PRVT.GD.ZS</a>`
+        : `Source: <strong>IMF GFSR &amp; SBP (Jun 2026)</strong> — <a href="https://www.sbp.org.pk/publications/q_reviews/q_reviews.htm" target="_blank" rel="noopener">sbp.org.pk/publications/q_reviews</a>`;
+      if (peerChart) peerChart.destroy();
+      peerChart = new Chart(document.getElementById("peerChart"), {
+        type: "bar",
+        data: { labels: rows.map(r => r[0]), datasets: [{ data: rows.map(r => r[1]), backgroundColor: rows.map(r => r[0].includes("Pakistan") ? "#1D5B8C" : "#B0BEC5") }] },
+        options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { color: "#EEF1F4" } }, y: { grid: { display: false } } } }
+      });
+    }
+
+    // ── WEEKLY REVIEW (SWISS GALLERY GRID #7 + COMPACT WIRE) ──
+    function autoFillWeeklyCard() {
+      const W = P.weekly_review;
+      document.getElementById("swWeekLabel").textContent = W.week_label;
+      document.getElementById("wireTime").textContent = W.scanned_at;
+      weeklyCardBullets = {};
+      W.domains.forEach(d => {
+        const ids = (W.auto_review && W.auto_review[d.id]) || [];
+        weeklyCardBullets[d.id] = ids.map(id => {
+          const it = W.items.find(x => x.id === id);
+          return it ? { id: it.id, text: it.text, source: it.source } : null;
+        }).filter(Boolean);
+      });
+      renderWeeklyCard();
+      renderWire();
+    }
+
+    function renderWeeklyCard() {
+      const W = P.weekly_review;
+      const grid = document.getElementById("swDomGrid");
+      grid.innerHTML = "";
+      const srcs = new Set();
+      W.domains.forEach(d => {
+        const arr = weeklyCardBullets[d.id] || [];
+        arr.forEach(b => { if (b.source) srcs.add(b.source); });
+        const box = document.createElement("div");
+        box.className = "sw-box";
+        box.innerHTML = `
+          <div class="sw-box-head"><span contenteditable="true">${d.title}</span></div>
+          <ul class="sw-list">
+            ${arr.map((b, i) => `<li><span contenteditable="true">${b.text}</span><button class="sw-rm" title="Remove" onclick="rmWeeklyBullet('${d.id}',${i})">×</button></li>`).join("")}
+          </ul>
+        `;
+        grid.appendChild(box);
+      });
+      if (srcs.size) document.getElementById("swSources").textContent = "Sources: " + Array.from(srcs).join(", ");
+
+      const hp = document.getElementById("homeWeeklyPreview");
+      hp.innerHTML = W.domains.slice(0, 2).map(d => {
+        const first = (weeklyCardBullets[d.id] || [])[0];
+        return `<div style="border:1.5px solid #1F2937;padding:12px 14px;margin-bottom:10px;background:#FFFFFF;">
+          <div style="font-family:'Space Grotesk',sans-serif;font-size:0.78rem;font-weight:700;color:#065689;margin-bottom:4px;">${d.title}</div>
+          <div style="font-size:0.84rem;color:#111827;">▪ ${first ? first.text : "Updated weekly."}</div>
+        </div>`;
+      }).join("");
+    }
+
+    function rmWeeklyBullet(domId, idx) { weeklyCardBullets[domId].splice(idx, 1); renderWeeklyCard(); renderWire(); }
+    function addWireToWeekly(itemId) {
+      const it = P.weekly_review.items.find(x => x.id === itemId);
+      if (!it) return;
+      if (!weeklyCardBullets[it.domain]) weeklyCardBullets[it.domain] = [];
+      if (!weeklyCardBullets[it.domain].some(b => b.id === it.id)) {
+        weeklyCardBullets[it.domain].push({ id: it.id, text: it.text, source: it.source });
+        renderWeeklyCard();
+        renderWire();
+      }
+    }
+    function setWireLayer(l, btn) {
+      wireLayer = l;
+      btn.parentElement.querySelectorAll(".btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderWire();
+    }
+    function renderWire() {
+      const q = (document.getElementById("wireSearch").value || "").trim().toLowerCase();
+      const items = (P.weekly_review.items || []).filter(it => (wireLayer === "All" || it.layer === wireLayer) && (!q || it.text.toLowerCase().includes(q) || it.source.toLowerCase().includes(q)));
+      document.getElementById("wireCount").textContent = items.length;
+      const list = document.getElementById("wireList");
+      list.innerHTML = "";
+      items.forEach(it => {
+        const cls = it.layer === "Ministry / Circular" ? "min" : (it.layer === "Geo-Strategic" ? "geo" : (it.layer === "Security" ? "sec" : ""));
+        const row = document.createElement("div");
+        row.className = "wire-row";
+        row.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
+            <span><span class="ly-tag ${cls}">${it.layer}</span> &nbsp;<strong style="font-size:0.74rem;color:var(--blue);">${it.source}</strong></span>
+            <button class="btn" style="padding:2px 7px;font-size:0.7rem;" onclick="addWireToWeekly('${it.id}')">+ Add</button>
+          </div>
+          <a href="${it.link}" target="_blank" rel="noopener">${it.text}</a>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    async function downloadWeeklyPNG() {
+      const card = document.getElementById("swissWeeklyCard");
+      card.classList.add("exporting");
+      try {
+        const canvas = await html2canvas(card, { scale: 2.5, backgroundColor: "#FFFFFF" });
+        const a = document.createElement("a");
+        a.href = canvas.toDataURL("image/png");
+        a.download = "SPRC_Weekly_Review.png";
+        a.click();
+      } finally { card.classList.remove("exporting"); }
+    }
+    function copyWeeklyText(btn) {
+      const lines = [`*SPRC Weekly Review — ${document.getElementById("swWeekLabel").textContent}*`, ""];
+      P.weekly_review.domains.forEach(d => {
+        lines.push(`*${d.title}*`);
+        (weeklyCardBullets[d.id] || []).forEach(b => lines.push(`▪ ${b.text}`));
+        lines.push("");
+      });
+      lines.push(document.getElementById("swSources").textContent);
+      navigator.clipboard.writeText(lines.join("\n"));
+      const o = btn.textContent; btn.textContent = "Copied!"; setTimeout(() => btn.textContent = o, 1400);
+    }
+
+    // ── RELEASE CALENDAR ──
+    function filterCalendar(m, btn) {
+      calFilter = m;
+      btn.parentElement.querySelectorAll(".btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderCalendar();
+    }
+    function renderCalendar() {
+      const tb = document.getElementById("calendarBody");
+      tb.innerHTML = "";
+      P.release_calendar.filter(e => calFilter === "All" || (calFilter === "High" ? e.impact === "High" : e.frequency.toLowerCase().includes(calFilter.toLowerCase()))).forEach(e => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td><strong>${e.date_label}</strong></td>
+          <td style="font-family:'IBM Plex Mono',monospace;color:var(--blue);font-weight:500;" data-cd="${e.iso}">${formatCD(e.iso)}</td>
+          <td><span class="ff-impact ${e.impact === "High" ? "imp-high" : "imp-med"}">${e.impact}</span></td>
+          <td>${e.agency}</td><td><strong>${e.event}</strong></td><td><strong>${e.actual}</strong></td><td style="color:var(--muted);">${e.previous}</td>
+          <td><button class="btn" onclick="openIndicatorById('${e.series_id}')">Open</button></td>`;
+        tb.appendChild(tr);
+      });
+    }
+
+    // ── OPINIONS (NEUTRAL PROTOTYPES + LOCALSTORAGE) ──
+    const OP_KEY = "sprc_portal_opinions_v2";
+    function getOpinions() {
+      let saved = [];
+      try { saved = JSON.parse(localStorage.getItem(OP_KEY) || "[]"); } catch(e) {}
+      return [...saved, ...P.opinions];
+    }
+    function renderOpinions() {
+      const g = document.getElementById("opGrid");
+      g.innerHTML = "";
+      getOpinions().forEach(a => {
+        const c = document.createElement("div");
+        c.className = "article-card";
+        c.innerHTML = `<div>
+            <div style="font-size:0.74rem;color:var(--muted);"><strong style="color:var(--blue);">${a.kind}</strong> • ${a.tag} • ${a.date}</div>
+            <h3>${a.title}</h3>
+            <p style="font-size:0.85rem;color:var(--muted);">${a.summary}</p>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn primary" onclick="openOpinion('${a.id}')">Read</button>
+            ${a.is_local ? `<button class="btn" onclick="delOpinion('${a.id}')">Delete</button>` : ""}
+          </div>`;
+        g.appendChild(c);
+      });
+    }
+    function openOpinion(id) {
+      const a = getOpinions().find(x => x.id === id);
+      if (!a) return;
+      const r = document.getElementById("opReader");
+      r.innerHTML = `<button class="btn" onclick="document.getElementById('opReader').classList.remove('open')">← Close</button>
+        <div style="font-size:0.78rem;color:var(--muted);margin-top:10px;">${a.kind} • ${a.author} • ${a.date}</div>
+        <h2 style="font-family:'IBM Plex Serif',Georgia,serif;color:var(--navy);margin:6px 0 12px;">${a.title}</h2>
+        ${a.body.map(p => `<p style="line-height:1.7;">${p}</p>`).join("")}`;
+      r.classList.add("open");
+    }
+    function publishOpinion() {
+      const title = document.getElementById("opTitle").value.trim();
+      if (!title) return alert("Enter a headline.");
+      const item = {
+        id: "op-" + Date.now(), is_local: true,
+        kind: document.getElementById("opKind").value,
+        date: new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }),
+        author: document.getElementById("opAuthor").value.trim() || "SPRC Contributor",
+        tag: document.getElementById("opTag").value.trim() || "Policy",
+        title, summary: document.getElementById("opSummary").value.trim() || "SPRC commentary.",
+        body: document.getElementById("opBody").value.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean)
+      };
+      let saved = [];
+      try { saved = JSON.parse(localStorage.getItem(OP_KEY) || "[]"); } catch(e) {}
+      saved.unshift(item);
+      localStorage.setItem(OP_KEY, JSON.stringify(saved));
+      document.getElementById("composerBox").classList.remove("open");
+      renderOpinions();
+      openOpinion(item.id);
+    }
+    function delOpinion(id) {
+      let saved = [];
+      try { saved = JSON.parse(localStorage.getItem(OP_KEY) || "[]"); } catch(e) {}
+      localStorage.setItem(OP_KEY, JSON.stringify(saved.filter(x => x.id !== id)));
+      renderOpinions();
+    }
+    function exportOpinionsJSON() {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(getOpinions(), null, 2)], { type: "application/json" }));
+      a.download = "sprc_opinions.json";
+      a.click();
+    }
+
+    // ── EXPORTS WITH FULL SOURCE & FETCH URL ATTRIBUTION ──
+    function copyCitation(btn) {
+      const s = currentSeries;
+      const url = s.source_url || "https://easydata.sbp.org.pk/";
+      navigator.clipboard.writeText(`${s.title}. Source: ${s.source} (${url}). Compiled by Social Policy Resource Centre (https://www.sprc.org.pk).`);
+      const o = btn.textContent; btn.textContent = "Copied!"; setTimeout(() => btn.textContent = o, 1400);
+    }
+
+    function downloadCSV() {
+      const s = currentSeries;
+      const url = s.source_url || "https://easydata.sbp.org.pk/";
+      const rows = [
+        ["Series", s.title],
+        ["Sector", s.sector_name],
+        ["Units", s.units],
+        ["Frequency", s.frequency],
+        ["Source", s.source],
+        ["Source URL (Fetched From)", url],
+        ["Compiled By", "Social Policy Resource Centre (https://www.sprc.org.pk)"],
+        [],
+        ["Period", `${s.title} (${s.units})`],
+        ...s.data
+      ];
+      const csv = rows.map(r => r.map(x => `"${String(x ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+      a.download = `${s.title.replace(/[^a-z0-9]+/gi, "_")}_SPRC.csv`;
+      a.click();
+    }
+
+    function downloadExcel() {
+      const s = currentSeries;
+      const url = s.source_url || "https://easydata.sbp.org.pk/";
+      const rows = [
+        ["Series", s.title],
+        ["Sector", s.sector_name],
+        ["Units", s.units],
+        ["Frequency", s.frequency],
+        ["Source", s.source],
+        ["Source URL (Fetched From)", url],
+        ["Compiled By", "Social Policy Resource Centre (https://www.sprc.org.pk)"],
+        [],
+        ["Period", `Value (${s.units})`],
+        ...s.data
+      ];
+      const fname = `${s.title.replace(/[^a-z0-9]+/gi, "_")}_SPRC`;
+      if (window.XLSX) {
+        const wb = XLSX.utils.book_new();
+        const ws = XLSX.utils.aoa_to_sheet(rows);
+        ws["!cols"] = [{ wch: 26 }, { wch: 58 }];
+        XLSX.utils.book_append_sheet(wb, ws, "Data & Source");
+        XLSX.writeFile(wb, `${fname}.xlsx`);
+      } else {
+        downloadCSV();
+      }
+    }
+
+    function downloadPNG() {
+      const s = currentSeries;
+      const url = s.source_url || "https://easydata.sbp.org.pk/";
+      const src = document.getElementById("mainChart");
+      const out = document.createElement("canvas");
+      out.width = src.width; out.height = src.height + 86;
+      const ctx = out.getContext("2d");
+      ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, out.width, out.height);
+      ctx.fillStyle = "#102A43"; ctx.font = "600 17px 'IBM Plex Sans', sans-serif";
+      ctx.fillText(`SPRC Data  |  ${s.title}`, 18, 28);
+      ctx.drawImage(src, 0, 40);
+      ctx.fillStyle = "#486581"; ctx.font = "12px 'IBM Plex Sans', sans-serif";
+      ctx.fillText(`Source: ${s.source}  •  Units: ${s.units}  •  Compiled by SPRC (sprc.org.pk)`, 18, out.height - 26);
+      ctx.fillStyle = "#1D5B8C"; ctx.font = "11px 'IBM Plex Mono', monospace";
+      ctx.fillText(`Fetched from: ${url}`, 18, out.height - 10);
+      const a = document.createElement("a");
+      a.href = out.toDataURL("image/png");
+      a.download = `${s.title.replace(/[^a-z0-9]+/gi, "_")}_SPRC.png`;
+      a.click();
+    }
+
+    function downloadMasterCSV() {
+      const rows = [["Sector", "Series", "Frequency", "Units", "Source", "Source URL (Fetched From)", "Period", "Value"]];
+      P.series.forEach(s => {
+        const url = s.source_url || "https://easydata.sbp.org.pk/";
+        s.data.forEach(([per, val]) => rows.push([s.sector_name, s.title, s.frequency, s.units, s.source, url, per, val]));
+      });
+      const csv = rows.map(r => r.map(x => `"${String(x ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+      a.download = "SPRC_Pakistan_Data_With_Sources.csv";
+      a.click();
+    }
+
+    function downloadMasterExcel() {
+      if (!window.XLSX) { downloadMasterCSV(); return; }
+      const dataRows = [["Sector", "Series", "Frequency", "Units", "Source", "Source URL (Fetched From)", "Period", "Value"]];
+      const srcRows = [["Sector", "Series", "Frequency", "Units", "Source Agency / Publication", "Source URL (Fetched From)", "Latest Period", "Latest Value"]];
+      P.series.forEach(s => {
+        const url = s.source_url || "https://easydata.sbp.org.pk/";
+        srcRows.push([s.sector_name, s.title, s.frequency, s.units, s.source, url, s.latest_period, s.latest_formatted]);
+        s.data.forEach(([per, val]) => dataRows.push([s.sector_name, s.title, s.frequency, s.units, s.source, url, per, val]));
+      });
+      const wb = XLSX.utils.book_new();
+      const ws1 = XLSX.utils.aoa_to_sheet(dataRows);
+      ws1["!cols"] = [{ wch: 28 }, { wch: 42 }, { wch: 12 }, { wch: 24 }, { wch: 36 }, { wch: 52 }, { wch: 14 }, { wch: 14 }];
+      const ws2 = XLSX.utils.aoa_to_sheet(srcRows);
+      ws2["!cols"] = [{ wch: 28 }, { wch: 42 }, { wch: 12 }, { wch: 24 }, { wch: 38 }, { wch: 54 }, { wch: 14 }, { wch: 18 }];
+      XLSX.utils.book_append_sheet(wb, ws1, "All Time Series");
+      XLSX.utils.book_append_sheet(wb, ws2, "Data Sources");
+      XLSX.writeFile(wb, "SPRC_Pakistan_Data_With_Sources.xlsx");
+    }
+
+    // Boot
+    buildTicker();
+    renderSectorHub();
+    renderPeerChart("private_credit_gdp_2025");
+    autoFillWeeklyCard();
+    renderCalendar();
+    renderOpinions();
+    tickClock();
+    setInterval(tickClock, 1000);
+
+    if (location.hash.startsWith("#sector/")) {
+      openSectorPage(location.hash.replace("#sector/", ""));
+    }
+  </script>
+</body>
+</html>
