@@ -1,5 +1,5 @@
 window.SPRC_PORTAL_DATA = {
-  "updated_at": "Dec 21, 2026 • 09:45 AM PKT",
+  "updated_at": "Dec 21, 2026 • 09:45 PM PKT",
   "live_fx_rate": 276.7,
   "sectors": [
     {
@@ -4413,15 +4413,15 @@ window.SPRC_PORTAL_DATA = {
     }
   ],
   "weekly_review": {
-    "scanned_at": "Dec 21, 2026 • 09:46 AM PKT",
+    "scanned_at": "Dec 21, 2026 • 09:45 PM PKT",
     "week_label": "Week of December 21, 2026",
-    "total_items": 4,
+    "total_items": 69,
     "layer_counts": {
-      "Press": 4,
-      "Ministry / Circular": 0,
-      "Official Statement": 0,
-      "Geo-Strategic": 0,
-      "Security": 0
+      "Press": 38,
+      "Ministry / Circular": 15,
+      "Official Statement": 7,
+      "Geo-Strategic": 5,
+      "Security": 4
     },
     "domains": [
       {
@@ -4443,29 +4443,249 @@ window.SPRC_PORTAL_DATA = {
     ],
     "auto_review": {
       "fiscal_external": [
-        "w_3"
+        "w_40",
+        "w_48",
+        "w_42"
       ],
       "trade_industry": [
-        "w_1",
-        "w_2",
-        "w_4"
+        "w_15",
+        "w_16",
+        "w_50"
       ],
-      "geostrategic": [],
-      "security": []
+      "geostrategic": [
+        "w_31",
+        "w_37",
+        "w_61"
+      ],
+      "security": [
+        "w_36",
+        "w_66",
+        "w_67"
+      ]
     },
     "items": [
       {
         "id": "w_1",
+        "text": "Govt cuts diesel price by Re1, keeps petrol rate unchanged.",
+        "source": "Dawn",
+        "layer": "Press",
+        "domain": "trade_industry",
+        "date": "Mon, 21 Dec 2026 22:07",
+        "link": "https://www.dawn.com/news/2052830/govt-cuts-diesel-price-by-re1-keeps-petrol-rate-unchanged",
+        "salience": 1.0
+      },
+      {
+        "id": "w_2",
+        "text": "Bilawal directs Sindh govt to establish provincial finance commission, empower LGs.",
+        "source": "Dawn",
+        "layer": "Press",
+        "domain": "trade_industry",
+        "date": "Mon, 21 Dec 2026 18:09",
+        "link": "https://www.dawn.com/news/2052806/bilawal-directs-sindh-govt-to-establish-provincial-finance-commission-empower-lgs",
+        "salience": 0.85
+      },
+      {
+        "id": "w_3",
+        "text": "IMF pushes govt for sweeping tax reforms.",
+        "source": "Dawn",
+        "layer": "Press",
+        "domain": "fiscal_external",
+        "date": "Mon, 21 Dec 2026 09:40",
+        "link": "https://www.dawn.com/news/2052711/imf-pushes-govt-for-sweeping-tax-reforms",
+        "salience": 0.75
+      },
+      {
+        "id": "w_4",
+        "text": "How Pakistan can turn olive oil into an industry.",
+        "source": "Dawn",
+        "layer": "Press",
+        "domain": "trade_industry",
+        "date": "Mon, 21 Dec 2026 16:23",
+        "link": "https://www.dawn.com/news/2052803/how-pakistan-can-turn-olive-oil-into-an-industry",
+        "salience": 0.7
+      },
+      {
+        "id": "w_5",
+        "text": "China’s ‘balancing act’ in car industry.",
+        "source": "Dawn",
+        "layer": "Press",
+        "domain": "trade_industry",
+        "date": "Mon, 21 Dec 2026 06:47",
+        "link": "https://www.dawn.com/news/2052682/chinas-balancing-act-in-car-industry",
+        "salience": 0.6
+      },
+      {
+        "id": "w_6",
+        "text": "‘Transnational terrorism’: DG ISPR details India-Afghanistan nexus behind Reko Diq attack.",
+        "source": "Dawn National",
+        "layer": "Press",
+        "domain": "security",
+        "date": "Tue, 22 Dec 2026 00:03",
+        "link": "https://www.dawn.com/news/2052793/transnational-terrorism-dg-ispr-details-india-afghanistan-nexus-behind-reko-diq-attack",
+        "salience": 1.0
+      },
+      {
+        "id": "w_7",
+        "text": "Israeli shells hit UN aid centre sheltering displaced people in Gaza, killing 3.",
+        "source": "Dawn National",
+        "layer": "Press",
+        "domain": "trade_industry",
+        "date": "Tue, 22 Dec 2026 01:09",
+        "link": "https://www.dawn.com/news/2052840/israeli-shells-hit-un-aid-centre-sheltering-displaced-people-in-gaza-killing-3",
+        "salience": 0.85
+      },
+      {
+        "id": "w_8",
+        "text": "Saddam Haftar replaces father as east Libya's army chief.",
+        "source": "Dawn National",
+        "layer": "Press",
+        "domain": "security",
+        "date": "Mon, 21 Dec 2026 20:16",
+        "link": "https://www.dawn.com/news/2052827/saddam-haftar-replaces-father-as-east-libyas-army-chief",
+        "salience": 0.6
+      },
+      {
+        "id": "w_9",
+        "text": "Pakistan’s strong rupee is weakening its trade balance.",
+        "source": "Business Recorder",
+        "layer": "Press",
+        "domain": "fiscal_external",
+        "date": "Sun, 20 Dec 2026 22:12",
+        "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5QcWFOM2RwNFRQMkJEajBWRjRidVdaVDhkN3VqUmE0WlU4QmhFVEF3eDdvUVB5SW5IVWF6ODJXSDM5ZE1sQkhiTXF6WFU5cFRu0gFWQVVfeXFMTjduTFVPTUhHc1RHbUhhT0ZwS1BKQXU1YkpwTldpdTVBenJxa2VFTW02T2kwSzJwbU9WVFBsZmF4X1FtSnNLN3J4RWhSNy1tMHZfN2doakE?oc=5",
+        "salience": 1.0
+      },
+      {
+        "id": "w_10",
+        "text": "Pakistan, Qatar explore trade routes linking Middle East, Türkiye, Europe.",
+        "source": "Business Recorder",
+        "layer": "Press",
+        "domain": "trade_industry",
+        "date": "Sat, 12 Sep 2026 07:00",
+        "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPdVg2aU12SlJHeDFXWTRhUmtQbjZKamh0dnZzeDJkUFlYS2ptT3lZRVFMd2NfeFVvNWR6a3dOSlY1RG1ZZENkU3p6OG5SLXZfdmh5bjZUYTVUMFVFNEstWlNITnJCZ20yV0tZWmpfUGc2M3hyazFlbE1uQWxMaHQ4TEt30gFWQVVfeXFMUEp4Q2hUTTFvaGVSaU1MQUU2ZHV0UlAtMnRyRjRKZU1rbHhCeEdhQjl0RFd4bHBsS2JNWVlzVWQ2YV9Cc0RpWDRJZnhxcl9GT2ZjczZIcXc?oc=5",
+        "salience": 0.95
+      },
+      {
+        "id": "w_11",
+        "text": "SBP urged to restore export refinance rate to 4.5pc.",
+        "source": "Business Recorder",
+        "layer": "Press",
+        "domain": "fiscal_external",
+        "date": "Mon, 21 Dec 2026 21:20",
+        "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQYzU2eU1KanlNemJiWlhHUmJxcUNXaC1BVlFxYXNLS2FEMU1XdTdnc2NEdEhSN3RZc3M2eHBQR1ZpX29LaFk2bW4tV01TTFhCNHp6akx3UEpzTlpEdThUR3RnR2ZzOVUxa1dWbWowb1RmMkxuUmdzRTdoMlpwWTIyRjg2c2FrU2RPWVZ2YlJpaTZ2bzF40gFWQVVfeXFMTjJsWTh1VUxmVENWVGlHekpJZjNHUjh0UE5hZTQwNV9zam14eWRZaUdHMWhxNXpCUm96TmZMeVR6WjQ3SHlKakRQdUpmaG5XbkhlRFJGUmc?oc=5",
+        "salience": 0.9
+      },
+      {
+        "id": "w_12",
+        "text": "Sri Lanka urges Pakistan to boost exports under Free Trade Agreement.",
+        "source": "Business Recorder",
+        "layer": "Press",
+        "domain": "trade_industry",
+        "date": "Fri, 20 Nov 2026 08:00",
+        "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5WMVFNeW9kTHhXb0RoZ214Zkl1eGd2YlhObnBvVlN1OU9TTFpBMHV0dzYyZ0g1SW9rOHg2WTlSMy1qcXg4YzFlc3pyTHNiSXNy0gFWQVVfeXFMTklwaU1HaXlJTDBkZlcyMjBzNUMtU0ZnMmt4VHY5amk2RFNkaXRKcThMNGVrZkRHdUNZX3AwcGdpbWJJZ2haUFVZXzZlZ3g2VU94cWJwRXc?oc=5",
+        "salience": 0.85
+      },
+      {
+        "id": "w_13",
+        "text": "Pakistan’s missing link: services trade agreements.",
+        "source": "Business Recorder",
+        "layer": "Press",
+        "domain": "trade_industry",
+        "date": "Sat, 05 Dec 2026 08:00",
+        "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1lUVFOa1RXTjk0a3RuYkg2VldlUUVfRjZmVGs4Y0N5UzRSQ3k1S3A3cmxsR0NxX0NfRFhLbU1KMnlUdlB6cTVtbm1jdUNwT0R00gFWQVVfeXFMUEpLcENpVVBGSkJxN3hTUmJfcTN1bE4yQlhNY1JFWHBkRmgtaHFob1BiVWdfaGRQUFBDaF9KMlBYZnIwVTJJZ1lyNm9LMldDOEFCaVVaZ0E?oc=5",
+        "salience": 0.8
+      },
+      {
+        "id": "w_14",
+        "text": "Trends - Pakistan’s export economy.",
+        "source": "Business Recorder",
+        "layer": "Press",
+        "domain": "trade_industry",
+        "date": "Wed, 02 Dec 2026 08:00",
+        "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFAyM1pmWnVmVlRyWXRzS29JYTRsaVJQSnUtZFRTQXVTdTJ5R3pjX3JMbFpfSVJ1RVI3UExrR203czdYdjNYb0tfdGNiWGxGbGhRQkV0Q1pEdkRpVlJqZjhtdjdfMmJxM3Yyb2c?oc=5",
+        "salience": 0.75
+      },
+      {
+        "id": "w_15",
+        "text": "Pakistan exports up 8.8%, but trade deficit up even more.",
+        "source": "Business Recorder",
+        "layer": "Press",
+        "domain": "trade_industry",
+        "date": "Tue, 17 Nov 2026 08:00",
+        "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBzQU1FdlVGVm5ncWVpcHZEcndGb2FoWXRETUVRYjd1QzJTZEYxbThDbF82WmpwVGpWOXczdm9QWGEyWTFJd1RKLXJ1T2loRnY00gFWQVVfeXFMTWlwMXQzcTY2cFF1QzBUUzB4NmZzR2JHZDc0VTdWV2JqbGpVTENpaEdqdWZ5S2MzUmZ5SUF6R0pJcUpfdlhKRkZxMnlFNGtUa0g5TC1BOFE?oc=5",
+        "salience": 2.7
+      },
+      {
+        "id": "w_16",
+        "text": "Illicit cigarettes' trade: Companies intentionally present inflated numbers.",
+        "source": "Business Recorder",
+        "layer": "Press",
+        "domain": "trade_industry",
+        "date": "Mon, 07 Jun 2021 07:00",
+        "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE96dDE2UnRwUUtGNUs4amlZeDZzT1E2eEIweXdCWGs2R0QxZ1U4b0loMU0tN25XTmRKVnlLbDRrWmRCaUdzeTBtRnNrQzdLcDRQ0gFWQVVfeXFMTllSNUJQclE0ckR2VXRVckhaNXo2eGRqRmlzSzc1SGpGYklOQ0hPd0pULUU5SWlJNUh6dDMyZkNTM2lVb0FnSE5xYU9Cd2NmSUtSRWpxMmc?oc=5",
+        "salience": 2.65
+      },
+      {
+        "id": "w_17",
+        "text": "Pakistan, Maldives form JWG to boost maritime links, bilateral trade.",
+        "source": "Business Recorder",
+        "layer": "Press",
+        "domain": "trade_industry",
+        "date": "Thu, 19 Nov 2026 08:00",
+        "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQTWx4dFhuRzZ1Z1NKdVN3VUh3akJyRWVyZ1BGWVB4N1FQa0pTcW8ySXJFWmxnRzdrT0pFUVk2Y0ticHN1eUszZHV5LW9IT2E3cVpwVkNnTlpIeWRfcE9vSm16aFlxTTJneW5qT05IcG1zbnNBTWNBRHBvd0ViRmlEbkxxN0N1S0U5Q0NoVFV6cmFHM0Jqdm9VN3A1T0Nyb3I2VWJZNDdRTUFzbzRIa0YwX0xrVWNQbjFZTXVrbnJ2M1UweXhuTVJTelhiZDZqd9IBVkFVX3lxTE9VQXZVTDh0Uk0wNWJQcS1jblVqX1dYRkt1a05UVG9xY0k3TmIyNm1OUG12d05nYjZaWU1jblNkRkhlMVh1Qy1TZWhPaXo5eWNqX0NRenhB?oc=5",
+        "salience": 0.6
+      },
+      {
+        "id": "w_18",
+        "text": "Pakistan, EU discuss expanding trade and investment.",
+        "source": "Business Recorder",
+        "layer": "Press",
+        "domain": "trade_industry",
+        "date": "Sat, 19 Dec 2026 07:16",
+        "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOZWFPUU1qbm0zN1lyRVBGUXJGS1dxOUEyME9GNVFWTkRfRlg1YkVsd3FWXy1MamptNnBrWmE1b2djRFNtSXVsSWdSYVN2SjV0LWtJbDB4ZkVpVm9OQnFIcnhkS2g4dzVtVDVfd09QWnVvb21QUVBCT1M1eTQzaDRXTkhXT3lWTWlQbVY2aTNXSTE5dmgt0gFWQVVfeXFMUHFxRkJQdHBqZXA4SlcxbTVWY1VBZG1nLTd0eUx5bDRoUUhGWk15ZEtLa0ptTUJvMTFlT3Q3UlZrNWJCQld0dVRZZ1VMaGxMMTVGRk1TOEE?oc=5",
+        "salience": 0.55
+      },
+      {
+        "id": "w_19",
+        "text": "Petrol unchanged as high-speed diesel reduced by Re1 for Dec 22.",
+        "source": "Express Tribune",
+        "layer": "Press",
+        "domain": "trade_industry",
+        "date": "Mon, 21 Dec 26 16:54:4",
+        "link": "https://tribune.com.pk/story/2646712/petrol-unchanged-as-high-speed-diesel-reduced-by-re1-for-dec-22",
+        "salience": 1.0
+      },
+      {
+        "id": "w_20",
+        "text": "Pakistani firm among 47 entities, individuals added to US export blacklist.",
+        "source": "Express Tribune",
+        "layer": "Press",
+        "domain": "trade_industry",
+        "date": "Mon, 21 Dec 26 19:32:3",
+        "link": "https://tribune.com.pk/story/2646722/pakistani-firm-among-47-entities-individuals-added-to-us-export-blacklist",
+        "salience": 0.95
+      },
+      {
+        "id": "w_21",
+        "text": "PSX tumbles 1,812 points amid Reko Diq project uncertainty.",
+        "source": "Express Tribune",
+        "layer": "Press",
+        "domain": "trade_industry",
+        "date": "Mon, 21 Dec 26 09:22:5",
+        "link": "https://tribune.com.pk/story/2646676/selling-pressure-drags-kse-100-down-by-more-than-1000-points",
+        "salience": 0.9
+      },
+      {
+        "id": "w_22",
         "text": "Oil prices up as Middle East attacks stoke supply uncertainty.",
         "source": "Express Tribune",
         "layer": "Press",
         "domain": "trade_industry",
         "date": "Mon, 21 Dec 26 06:50:0",
         "link": "https://tribune.com.pk/story/2646656/oil-prices-up-as-middle-east-attacks-stoke-supply-uncertainty",
-        "salience": 1.0
+        "salience": 0.85
       },
       {
-        "id": "w_2",
+        "id": "w_23",
         "text": "The next-door trap in Pakistan's exports.",
         "source": "Express Tribune",
         "layer": "Press",
@@ -4475,7 +4695,7 @@ window.SPRC_PORTAL_DATA = {
         "salience": 0.75
       },
       {
-        "id": "w_3",
+        "id": "w_24",
         "text": "SBP showcases Raast at book fair.",
         "source": "Express Tribune",
         "layer": "Press",
@@ -4485,7 +4705,7 @@ window.SPRC_PORTAL_DATA = {
         "salience": 0.7
       },
       {
-        "id": "w_4",
+        "id": "w_25",
         "text": "AI erodes entry-level IT jobs.",
         "source": "Express Tribune",
         "layer": "Press",
@@ -4493,6 +4713,446 @@ window.SPRC_PORTAL_DATA = {
         "date": "Sat, 19 Dec 26 20:16:4",
         "link": "https://tribune.com.pk/story/2646425/ai-erodes-entry-level-it-jobs",
         "salience": 0.6
+      },
+      {
+        "id": "w_26",
+        "text": "Demonetization of 5,000 rupee note.",
+        "source": "The News International",
+        "layer": "Press",
+        "domain": "fiscal_external",
+        "date": "Mon, 01 Mar 2021 08:00",
+        "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPV2RWd0R1R21hTDRMZ3JrYVF1SVNhNmljVkJPNDFqRVk1VFlzTlhUZkNvaUlzS0psVDRhbFlNam1LQzcwR0E1YXRZdEpPemVrMFlITjlpOXRJOGlDaDExQlRRNVpQTkdwcklvaXpSREJzcDVfS0I1YWlKaTJvX25SVldQcGtJdktJXzRMaUl2WExnZzJv0gF7QVVfeXFMUFQ1d2VNd2hraTRXaFB6aEdHSm1mc25fenFSeVNRV0hOZ3RzR2Q4dWo3SHNCZ1p5ajVIaVZ6ZGx6bnBOU1k1NXByVDZISlFzMEYtdWgyUDJDSnlOdGlPbk1meTcwZDBWUThKcm5PS0FyUEZ6djgyWFZLZm5V?oc=5",
+        "salience": 1.0
+      },
+      {
+        "id": "w_27",
+        "text": "Pakistan team arrive in Kolkata amid tight security.",
+        "source": "The News International",
+        "layer": "Press",
+        "domain": "security",
+        "date": "Sun, 13 Mar 2016 08:00",
+        "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNaERPNmtzMFA0VFlOWGZzdElfNV8xbnlla2sxVlFaN2NEMEN0Y2FvSTRyeW1HRkxvU09SY0F2elZDbnVnRFZhNGtwcnptX21UUTlOQ2ZDSFVmUjhCcmxXWnY4NEVrVk9SbGktWDVpLWJBNDZnbTNpdTVwc2pndUdRSkVMSUZPSHFtclFYaGR6R01fRDhabUE?oc=5",
+        "salience": 0.85
+      },
+      {
+        "id": "w_28",
+        "text": "Tax the rich, protect the poor: IMF chief tells Pakistan govt.",
+        "source": "The News International",
+        "layer": "Press",
+        "domain": "fiscal_external",
+        "date": "Thu, 21 Sep 2023 07:00",
+        "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxON0FwRko2Tnh6MDBLR044bXktV3Njd2FQZHYxWnphTFFvNExBNnJqZ3lTdlRxaXRHSWtmTDNiRVBUU0tueThaMzlwaEJENTBZUGJscXV6UDdOUDlLSXJEajBlNE41OVRXR3hFUlRyMnFxbXRGZlB4NlkzS0xRMERucHpYNVNqRlA5MklUZFlFSnVHSGNUOFJKSG0yVUhKQ21CRUHSAZ8BQVVfeXFMT1drQVpvY1E1YkQ5eDBCVXdYVjdpekRRdHo1UWdwQlpWa2ozY3Bwcmlid0VKQVZQb1NoQzdrTk5EVl9TeXFDOXU3dHhtblFHcENrakdfbTN3VUM3WUxSMkRhYTJPVi1tU3Brd1Z1MTQ4c29iVl83WlRSZEVFamZoYThGZHIwZHhVcE8xVHZpTFd4Nl9zTUpwSk55SnFUaE5v?oc=5",
+        "salience": 0.7
+      },
+      {
+        "id": "w_29",
+        "text": "Pakistani rupee plunges to record-breaking low against US dollar.",
+        "source": "The News International",
+        "layer": "Press",
+        "domain": "fiscal_external",
+        "date": "Fri, 22 Jul 2022 07:00",
+        "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPRnVkZWJWT2tsakh3VkpiNWVZNk9jN05DR3R1aUVEOE1NWnY2TTV2Zkx3bFJOVU1OV1dFbklZT0lxNEZjTUluRk5pV3pIdllVbUc3cklhblRYRGJ0RTZxS09jS3NDT0hjeWNfdUNmLXdtdm1DOEtuM0dhcmp6Qm9ycXlPaWo3NkRRQ3RmSUxaNjVBRzhIS1lPem1xRDhNa0NveFBJedIBoAFBVV95cUxPNTZ5RVpYMWdDcUUzR0FQMzNfZFBTb1pFX0pVSVJYSGpWdHhrRTVyVS1BYUpfYzlSYTNXMzkwbWp1SDVHTldBUUNvM1BXcHBOeF9uWkVFLTlNbFlfT3JLdGFaY1IteU0zQndhODU3ZXBhcENuQzFEVXBCU194VFp3eTRVcW1jYUotMnBrNVhQRVdnbzgwOG1lTGJhdDJlOFBC?oc=5",
+        "salience": 0.55
+      },
+      {
+        "id": "w_30",
+        "text": "Nvidia scandal: US adds entities from Pakistan, 11 other nations to trade blacklist.",
+        "source": "Arab News Pakistan",
+        "layer": "Press",
+        "domain": "trade_industry",
+        "date": "Sat, 19 Dec 2026 10:16",
+        "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxONXVMeDdnaVpXNG8xTWZobzNjWTVBc250RkhxTWl2NjdrX1l5c1JRTnZOVXc1STZKLW1ONV9fcE50WDhRWmdiTXJPdmhtcktzWTZPX2NEb0M0cEVRdkFTcVZselVaUHhxWjNHemZ1ejBnaUFRX3dFRFdsRnV0QjRtaW5GVDM2bzZZWHlQb2xyUUxxTWRycllMdnpLYnYySnBQNVpCWGFaOW9TZENDX2kzbzhmcjl4d3FFQVQxb3dMRQ?oc=5",
+        "salience": 1.0
+      },
+      {
+        "id": "w_31",
+        "text": "Pakistan announces end to fuel relief scheme after doling out $289 million in subsidies during Gulf conflict.",
+        "source": "Arab News Pakistan",
+        "layer": "Press",
+        "domain": "geostrategic",
+        "date": "Sat, 19 Dec 2026 16:12",
+        "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPbzRCSnZlMkVtd3MzVXM5Q0lZWWJtTlotV2FONjJ2NmZTRHl5SDdRWlZwNmdzMWpmT0I0VUFFSlNoa0Y5WFpOSkhPbkxuRVpMTk5EbzZNUEhKQ0poNDA1VjIyT3VIdWlnTWxueUpIc2gzdzZ4TWFtVnUzX0VTWlRWamt4cGtKNEJLazlpRU9ZdC13UzA5R2NyUDJaVW55bGlkRElXekwyYlFKQkk1UjMzQ3NKc3lyMVg0VmtSb0RIUmNta0ViemFieEJ5eHRJVEM3ZnpXV1ZaX2FYWTVxaXZxUy1B?oc=5",
+        "salience": 2.95
+      },
+      {
+        "id": "w_32",
+        "text": "Pakistan expects Barrick team within days for Reko Diq security talks-minister.",
+        "source": "Arab News Pakistan",
+        "layer": "Press",
+        "domain": "security",
+        "date": "Fri, 18 Dec 2026 03:48",
+        "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPZS12MHk5NXFLWUwxTU9TeFhXMksySUo3bHJNekZZc0gyLVA5cHhuWFU3S2FSSnNrWGtpc0EwcTZDdFVRSXhkdDM0dVhxZkJibmdjSjNBUDItZGt2RjF0V2pZV3dMX1VOd3ZDdDQzT05EMWZsM2diSE8tOE02Z3NuRi0taWVpLUhTcFBlVWtVMmRFRWZ3S1U4SmhrMlZzakxMY3hfSjZFeXpNckh6ckNsVjNhc1Q3V0ttZjE4?oc=5",
+        "salience": 0.9
+      },
+      {
+        "id": "w_33",
+        "text": "Pakistan struggles to export surplus sugar amid Afghan border closure, Middle East conflict.",
+        "source": "Arab News Pakistan",
+        "layer": "Press",
+        "domain": "trade_industry",
+        "date": "Fri, 18 Dec 2026 08:10",
+        "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPMHRzNVNwWEh4Ujh2VkJjeFpVSVBDdkhpWDQ3NWstcDdKYUNqc0JOTmhlaDFxOVFRYVI1MDdtN3hYcUdfRC1oaEUyak1ZWHRCU2VkWUJvVktJVUROTlRsMS1ocUVXenJEUFp2Y2VCMDkwRXlDM194cTZfcmpmUUs5dlJKWHJZdUR4R19JMmhRZG9yRklSYlAwQjRpdmRsc1hBRVRoSnlmRnVvZVNJOUVJYXRBRlhKVV9FTFdjbDFXRFExWEtYM24weUIyQQ?oc=5",
+        "salience": 0.85
+      },
+      {
+        "id": "w_34",
+        "text": "Pakistan’s Moscow visit will be judged by a train.",
+        "source": "Arab News Pakistan",
+        "layer": "Press",
+        "domain": "trade_industry",
+        "date": "Wed, 16 Dec 2026 05:02",
+        "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQVGp5eDNoOFBaLVFPSTRjdWNiajVIT01EbmtmRlZDeVpSV2s2M3BmTGY1NUNKd0ExZEpnTzdsZW9BSmhxZDN6N3Nfd3BYNm9UWkVLend6R0daZjFfbEQ4SGhGMHMtV3FvbHpnektzelgtVWNSNEhmWFJwS0hiSzJySUZwb3ZaZW01UjUyUXhVd21Sd2c?oc=5",
+        "salience": 0.8
+      },
+      {
+        "id": "w_35",
+        "text": "Pakistan, Iran, China, Russia hold talks, agree to more frequent dialogue on Afghanistan.",
+        "source": "Arab News Pakistan",
+        "layer": "Press",
+        "domain": "geostrategic",
+        "date": "Mon, 14 Dec 2026 16:18",
+        "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOUmUxWWw5NVQ1Nk8xaUJZTzF3a29ZZ3dOS3duSVo2TmgyQWpONUdNYktzVk5zWHVHSGlFMy1hMF9UREVTMjNNUGtzS3Vjd1g5cFFfR3ZCVHc2Ujd3U1hHVk1Zc1NrZ3I2UnVfU0xPNk1LbXdkYnFFTzhnY0RuUWxkOGJTYTIxeFA3dEhLeDcwOUV4SjNVM0lKTDF2MTZveUdLa3RmYnlSazRqQWtpWkpIQ3ZaX1pTQXJibFl6Nm0xdlQtMlk?oc=5",
+        "salience": 0.75
+      },
+      {
+        "id": "w_36",
+        "text": "Pakistan car manufacturers blame slump in Nov. sales on delay in new auto policy.",
+        "source": "Arab News Pakistan",
+        "layer": "Press",
+        "domain": "security",
+        "date": "Sun, 13 Dec 2026 04:56",
+        "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNUlBDUXI3QlhlSHZWQk45MEtscGFucTVyWGxSaVVLZXNVRHk0MXVHZFN3RXk5TzVjX1VqQ1FPY3ljemp5SVRweGNjS0ZZb0VuQ3RZTlBGTW9KOER0UkVucGEzSHJSVGRkLUh6NERvR2tDMDJQZ2xiV3ZsNk9iTHJHREgzanNaOEk5a2dZOHBnMkZ0M3Rrd0lBdkduMEt1enRidFJPb3NGa1lLYVc5eXQyclVrcHNrVjRaeWU4cA?oc=5",
+        "salience": 2.65
+      },
+      {
+        "id": "w_37",
+        "text": "Pakistan says $261 million subsidy shielded 20 million from US-Iran war fuel price surge.",
+        "source": "Arab News Pakistan",
+        "layer": "Press",
+        "domain": "geostrategic",
+        "date": "Wed, 16 Dec 2026 21:22",
+        "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPenkzaEZMY3JoeVVfLTFqLU56TloyMVNaclNITkJxSlFvMHVobzE5Q3hFYUFlTUlrWkltVDVVSVZHVFFYUHNoT1lTdDhsdkgxRWRuQXFKQWozcDZ6U3dZTHB6eXRxVi1pdHFuSXJjano0V1Y1V2NvdHcxbEMyRFhkOGhUcDJtdjJZYVJNdUJsci1DY0lyZG1pbWR6Z3V3aGg1ZFFUNGxoVGFnQ0h1dWxyVmFnd0g0ZDNCdjBLM05TczNBWlFTNTlB?oc=5",
+        "salience": 2.6
+      },
+      {
+        "id": "w_38",
+        "text": "Pakistan rules out assurance on reopening Afghan border until security situation improves.",
+        "source": "Arab News Pakistan",
+        "layer": "Press",
+        "domain": "security",
+        "date": "Fri, 11 Dec 2026 08:00",
+        "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNeEhnaHRPTnhlQUNmLUg5dmJJc3NvcHI0a0NvajlmWHBxU3IzeGpEb2wtV3o0RER1OU9paWFNbnU0eHFlbkFwVGl4c3AwWHFOMnh3SjR3TFV4OVJJMjFoT1JvYkNMUDczWlU4aUlRcU5VdGlENUtGeW1fWHJRbWhoTG1idFhLWjBrVUNBd2ptWXBOZlUzSGNfWVZlWXZwRjlvbWpUVGF2dkR5N3ZnQ3JsUjFtVG9qWk5UT2pkRXFDTHU3Wm5ISzVrLTd3?oc=5",
+        "salience": 0.55
+      },
+      {
+        "id": "w_39",
+        "text": "State Bank of Pakistan keeps policy rate unchanged at 12pc.",
+        "source": "SBP & Monetary Policy",
+        "layer": "Ministry / Circular",
+        "domain": "fiscal_external",
+        "date": "Mon, 14 Dec 2026 10:42",
+        "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5OUjljZEk3RVdJNU5Hd3V3NUFKV1pFSzU0V3JkOThxcXo2RkVySjY3RERsZElTa3dGdzhBcU1UNDNQRzVQVVp6bQ?oc=5",
+        "salience": 2.0
+      },
+      {
+        "id": "w_40",
+        "text": "Pakistan's rupee strengthens over 1.4% as reserves improve, dollar premium narrows.",
+        "source": "SBP & Monetary Policy",
+        "layer": "Ministry / Circular",
+        "domain": "fiscal_external",
+        "date": "Sun, 20 Dec 2026 20:49",
+        "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOYnRuMGY4MVhtRHQtekNxTF94WjZrYnNSQmh6blRnRFVTY1Y4cl8wYWNmYkxPQ1VDNmFQU0N4c01xWThRdE0tQlRHcXVmU1otUUpuYXhLd2dYelRBNHhnQlNDVUp1QnpPNS02Q0xaMkFlNVpWSlNBcHIyT1pva3JKY1djWmZ1Qmp3bEJkNkF2R0haaWQ5cENzanJsZ0gzWkczZkxSTVNNd3Q?oc=5",
+        "salience": 3.95
+      },
+      {
+        "id": "w_41",
+        "text": "What remittances reveal.",
+        "source": "SBP & Monetary Policy",
+        "layer": "Ministry / Circular",
+        "domain": "fiscal_external",
+        "date": "Fri, 18 Dec 2026 08:17",
+        "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5kQ1ltbHYzOHpIS1ZlXzk2SDc4VHhNWXptbGxodlhQZGdNZENpRUlKcEpxTUdVVzFudnduRmFNd0NYOGVnRnkxb3BR?oc=5",
+        "salience": 1.9
+      },
+      {
+        "id": "w_42",
+        "text": "SBP-held foreign exchange reserves rise $231mn to $21.84bn.",
+        "source": "SBP & Monetary Policy",
+        "layer": "Ministry / Circular",
+        "domain": "fiscal_external",
+        "date": "Thu, 17 Dec 2026 15:58",
+        "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBnbHJBUElpR1JUbkpNdUN2Z3hIOHZOWnp5RTkxVGEzSGNXNGx1eEV6aTR3cWk4c3ZjMFdyZ2RLSnJXV2JYSnBFcFJ3dXJXYVB10gFWQVVfeXFMTnM5STFwUEZmRi14bGRuNHlxLU9FcklkaFFvLVFjbVFIQlk5bW42Y2g3NUZLY19FNmo0dGxPaGhRUlhxbF8zb0I2VnVVSU81LW45dTlSbGc?oc=5",
+        "salience": 3.85
+      },
+      {
+        "id": "w_43",
+        "text": "Pakistan’s forex reserves reach $26.93 billion, SBP reports.",
+        "source": "SBP & Monetary Policy",
+        "layer": "Ministry / Circular",
+        "domain": "fiscal_external",
+        "date": "Thu, 17 Dec 2026 18:25",
+        "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNS0EtMUMtZ25aYTQ5UnFpSlRqM2dVUC1QSV83eFpiRWt6cEFQQTZMUl9vV3lEYW5rbjJMVWVJc0xMQmJuWkFKNUtrLXJIdXRDeU5MX1kzRTM5cmpELXpNQVhqVkFHTGgtWmEwczRpYl95cTVmWHNJSjlNSUNZbjN1eF93NkptUXU1bHZXNTNWRExfMnhRY1VF?oc=5",
+        "salience": 3.8
+      },
+      {
+        "id": "w_44",
+        "text": "State Bank chief eyes $1.2bn from IMF this week.",
+        "source": "SBP & Monetary Policy",
+        "layer": "Ministry / Circular",
+        "domain": "fiscal_external",
+        "date": "Tue, 15 Dec 2026 23:02",
+        "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE80b3V1MTh6dVhBZWpjRWhfZ2o5YzZOdXl6QnJqdTdxTWlRaTlhRWp6ZTNqRW4xdk9zWGp0YXFpTHY5TmZJZ0xyaw?oc=5",
+        "salience": 3.75
+      },
+      {
+        "id": "w_45",
+        "text": "Pakistan receives $1.2 billion from IMF as Middle East conflict clouds economic outlook.",
+        "source": "SBP & Monetary Policy",
+        "layer": "Ministry / Circular",
+        "domain": "fiscal_external",
+        "date": "Wed, 16 Dec 2026 09:59",
+        "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQUGppT3IwclZvaHBBcmNNNnNqam1pcklueGV6dXNXZjNMNFJmcUtvOEEwaWZxZUM3RERmMXFSTVJ0VUphRGd2Zmg1QzR0MDh5VE9LTGlhcE8yTlU0TW1rMHVvNE5sWHJwNnZZMFllVUxIdHA5ejVlVHd3WTN4VGgxQUpSVHloUDRvWjFab3Q5NkthYVo4ejlMakJhRng1RzR5dUliYmd2eHJGYUJnR3lQMnhSWG44emlfakRhY0VEVDZmUHhn?oc=5",
+        "salience": 3.7
+      },
+      {
+        "id": "w_46",
+        "text": "SBP holds policy rate at 12%.",
+        "source": "SBP & Monetary Policy",
+        "layer": "Ministry / Circular",
+        "domain": "fiscal_external",
+        "date": "Mon, 14 Dec 2026 20:50",
+        "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9HQU9ubEF5NHNrT0xiZ3FxdjJQaXJsaDNSOEo4SWxjMzJqekFaVThTYm1HRU9MU1hfdktJNGpWZ3hWaTdvdy1jQ3dEdm1uVEFJSnItLUZGTzA4SVBMdEZsVjFDdUY4Nlc5d1pvNlFmWndOZG5K0gF8QVVfeXFMT0FUcEw2aVktaF81X2drY3pPWVBOeGtNRENzYWxMaFlNRVlPUl9MMEVQVnIxNkxrZjgtU3BvSkdleHdPR2pQTE1zQ2RrcFp0c3RscXBPSUdWVmY5RFNWR09QZGo0aDhnM1NvbjNwU0tZS0p3RU1uM3EtbHBmTQ?oc=5",
+        "salience": 3.65
+      },
+      {
+        "id": "w_47",
+        "text": "FBR moves to bring crypto assets into tax net.",
+        "source": "MoF, FBR & Commerce SROs",
+        "layer": "Ministry / Circular",
+        "domain": "fiscal_external",
+        "date": "Tue, 15 Dec 2026 23:39",
+        "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1LWmM1X1QzU3hiR1d1ZklUV3BvVWR1Q3dybFZXa2xtdFAtUWs0VHVhb3Zkd1ZwSTB5T3pTVHByNXkwQkx4elplVg?oc=5",
+        "salience": 2.0
+      },
+      {
+        "id": "w_48",
+        "text": "FBR to tax non-resident social media account holders.",
+        "source": "MoF, FBR & Commerce SROs",
+        "layer": "Ministry / Circular",
+        "domain": "fiscal_external",
+        "date": "Fri, 03 Apr 2026 07:00",
+        "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE40RzdqOGkycUg3d19sSFR6cHl6WG5HWXktQjhYR09BYzlzVU9SV3N0TzIzaDJIV1MyMXJlXzNQWDRQcVFJSTV0RlJGcG5VTmxq0gFWQVVfeXFMTWx3NjNOeTcxTXljaFhpNnRsYlVKNjVab2tHaXliazZKenppMG1WWEhxUDNPZTRkWVQ3d1U4d0tYUUZ3aC1Xb0JZQXg5TkJhOWVaWFctVGc?oc=5",
+        "salience": 3.95
+      },
+      {
+        "id": "w_49",
+        "text": "FBR Proposes ATL Relief for Late Tax Filers Without Surcharge.",
+        "source": "MoF, FBR & Commerce SROs",
+        "layer": "Ministry / Circular",
+        "domain": "fiscal_external",
+        "date": "Wed, 07 Oct 2026 07:00",
+        "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPajgySDNEM3p3b3c2b2pzMEhSWFI1MWhJYm5qRlprcFFBams3aVhzY1I5eWl0a1NvUk5SOGJPa3pRVmlMUVdLdzNWZWpURktUXzh2MG5TT3dfdGZobWh2VmxBcnBUUDJQdzhsSm1Zbksxa3Z4QXNCZGtJcVVMcVN0MFFPd29aUFNQQWRRdExBbDJ3SHM?oc=5",
+        "salience": 3.85
+      },
+      {
+        "id": "w_50",
+        "text": "Govt moves to overhaul ‘weak’ audit system.",
+        "source": "MoF, FBR & Commerce SROs",
+        "layer": "Ministry / Circular",
+        "domain": "trade_industry",
+        "date": "Mon, 23 Nov 2026 08:00",
+        "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9qQ2w0bHJ3RzlWTkRQLXpwRXA2RUhzbHNNajZtNHl1ZVZxNU1PWnJfbHZ1SDlzeHpTVWZrcTlnVl9JRnRQRFh4Mg?oc=5",
+        "salience": 1.8
+      },
+      {
+        "id": "w_51",
+        "text": "SECP, FBR to hold joint stakeholder webinar on conversion of AOPs into companies on July 8 -.",
+        "source": "MoF, FBR & Commerce SROs",
+        "layer": "Ministry / Circular",
+        "domain": "fiscal_external",
+        "date": "Tue, 07 Jul 2026 16:18",
+        "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOdHIxMHdxNS1SNm10Z2JMWHZfSlcwdGoxaE9KeVg1QzlNN09VSGhtUWZjSjN1YVNzckw0R0FmM2dhQ244UHNnTGZUcFZPejZVUkRsaDdSQld4RlBlTFRsSGdaYnpRRi1jeS1EVzZhcTExYkRSU3Z0T2Y2S0JIdmxJZC1QT3kyN1cwVVhxVXpPcGJCMVhsZFlUdGlxUUUwS0JTbVgzTlFmNmpnTHhJRGJQeDVnWURYclVwbjFoanpEZw?oc=5",
+        "salience": 3.75
+      },
+      {
+        "id": "w_52",
+        "text": "FBR issues SRO to launch Phase-II of Pak-China FTA.",
+        "source": "MoF, FBR & Commerce SROs",
+        "layer": "Ministry / Circular",
+        "domain": "fiscal_external",
+        "date": "Wed, 01 Jan 2020 08:00",
+        "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNa2Ixc25hNjNIUkN2czNJdFM3X1dVaUxRa3VNQjA3c2NWa0JHQUxYQ2pOOFJ2ZGVuTzNQRVlSa0dxbmRuV3ZFRzV0QW5BaWdJeUQ0Tzd0VzlGTXB6a2dDMEM0SjlvOWl0ZUNhTEo4NTdFOVV3MnZpdTlLTzVDbWlUMkNiMjhEaW9pZ3BzaFNUTWRRSnN2QlHSAZIBQVVfeXFMT2EzbUhKMU1mazFvdzZBUGFZNE55TGYzUHh1Z3ZiVXJXZjJBd1lKSWVuVmhZcWVscW5hd3k5SzV3VGQ4cHJGaXVTRzNFaFZSTllkVEdTNHhkWXp6Nk40eVBwUEF1ZjFDOHJWb3h6RVB3d0ZIVTRPYkMzSW1ER3lZNFdiT0dtMU5YLUg3d2NkUTU5Mnc?oc=5",
+        "salience": 1.6
+      },
+      {
+        "id": "w_53",
+        "text": "FBR’s SRO notifies Tajikistan-Pakistan Transit Trade Rules, 2023.",
+        "source": "MoF, FBR & Commerce SROs",
+        "layer": "Ministry / Circular",
+        "domain": "trade_industry",
+        "date": "Tue, 07 Mar 2023 08:00",
+        "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPcXQybXkwZ2h5VDJ5OFFEd0g0eGJISjJWWFQ1V3FCY09ndXIwVjRWbTFYQWx2cGFVeUdsTWpJX3UyTktwakl5dFhHZEpvWVZVZXI5LTk0aDBnVktpTHlxM3dnWkppTmsybFY5MHlUY3BBa0xNRjF6TXY1a3FLc0ViYktHUkJmS0ZvaWwtSmhKYWotMkVoSFl6cTFMNXNHbGVaOGQwUtIBVkFVX3lxTE4xeW9YNnBNTDdoYTJBRXNOR1V0V09fSDh2dEVRVkpKcldTajZjTHRKWWNmUXZzaHZoaG5kLTZ6UUd6cVE1TFFrUkRFRENqWGF5ZnNlNlJ3?oc=5",
+        "salience": 1.55
+      },
+      {
+        "id": "w_54",
+        "text": "Pakistan agrees to five new IMF benchmarks.",
+        "source": "Officials & Multilaterals",
+        "layer": "Official Statement",
+        "domain": "fiscal_external",
+        "date": "Sat, 19 Dec 2026 01:50",
+        "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9COWhXUUlHN21rd1lINWhSVFBnLWdVQ29DeFhmQVl3OXNUZ3M1djUwQkx3ZVp2djhYLWtCeFNLNkhkM1VDOVNVYw?oc=5",
+        "salience": 2.0
+      },
+      {
+        "id": "w_55",
+        "text": "IMF Pakistan | IMF New Conditions | Pakistan Economy | IMF Programme.",
+        "source": "Officials & Multilaterals",
+        "layer": "Official Statement",
+        "domain": "fiscal_external",
+        "date": "Sat, 19 Dec 2026 10:52",
+        "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5wWnVBWTZhQ2FpVnFlc0VrT1F3VTNpMDJZcmloamtkS1lTeXE2U0JHWGF6LWw2LVM3c2lUYmlWRzhEaFNwOGF5d1dLMnDSAUxBVV95cUxOcFp1QVk2YUNhaVZxZXNFa09Rd1UzaTAyWXJpaGprZEtZU3lxNlNCR1hhei1sNi1TN3NpVGJpVkc4RGhTcDhheXdXSzJw?oc=5",
+        "salience": 1.9
+      },
+      {
+        "id": "w_56",
+        "text": "The IMF Deal Is Done: Now Pakistan Must Deliver Growth.",
+        "source": "Officials & Multilaterals",
+        "layer": "Official Statement",
+        "domain": "fiscal_external",
+        "date": "Fri, 18 Dec 2026 08:00",
+        "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPRXNhMWJIRHNhazJDVFljNlhUeldkYTl5VkVYRGtlZmhHRnFUbTJYQ0hjTWp3Sk12Rk92V2dhTEFTQU1BMWxONGJmS2c1Unk0dm5Da2drdGZaWFl5cWdQdEwzQjhxTHBNdUdqSWpGUVotZTRwcDJyYlBuVzRqM0ZCbndVcDdUZjZlYUR1clJ5aUVaeWM?oc=5",
+        "salience": 1.85
+      },
+      {
+        "id": "w_57",
+        "text": "IMF clears $1.2 billion for Pakistan.",
+        "source": "Officials & Multilaterals",
+        "layer": "Official Statement",
+        "domain": "fiscal_external",
+        "date": "Fri, 11 Dec 2026 08:00",
+        "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPa0NCVHA0U3RtUElSaHBhdW5WV2kwMG1tOUNRanB3N21kQkpCU0VhenhDR0NMR001ZTV1d09rbzFxTHYyWUhoYkNWTHBITFNGbzNYd2xPWVpBYVJRMi1aaElQYzdrUnluZ0t5cU1iMUk2SGpBNzZsMzF3MFNGbWJfWnBxeE1HMG5QQnc3N0tB?oc=5",
+        "salience": 3.75
+      },
+      {
+        "id": "w_58",
+        "text": "IMF Says Pakistan’s Economy Is Stable, but Growth Still Lags Behind Population.",
+        "source": "Officials & Multilaterals",
+        "layer": "Official Statement",
+        "domain": "fiscal_external",
+        "date": "Thu, 17 Dec 2026 06:07",
+        "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOUVRTdjJ4UkNtOXhDZHh2eUVacWpXQ0MtdjFSYzdGempYeXNWRVpTbnFqQ1o5bUVKZ3hGY0M2UWp5dk1FbHRhTlhHeVIzWEE5aGx0eWZmS3ppUEI2U2c5Sm5ybGdldl9PWldJbE5raGZLRDJEY3VCV3ozOTNVaXcyTWhFTTVpdmlZcHpDYUhZdms5Q3dscXhsUTgyajlmSjJM?oc=5",
+        "salience": 1.7
+      },
+      {
+        "id": "w_59",
+        "text": "IMF Approves $1.2 Billion in Loans to Bolster Pakistan Finances.",
+        "source": "Officials & Multilaterals",
+        "layer": "Official Statement",
+        "domain": "fiscal_external",
+        "date": "Fri, 11 Dec 2026 08:00",
+        "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPbm0zT3ZqM29NTmo1X0lXc280MXNYdlpKYWp2RURHN3NmUEZQZi1LY0cybldCYWM3NzM0LTFNN3JjSXVmQkVlal8waWN1b29kOERSVEQ1anU0alpUTWNsRy1raDNkUFYxWVlGRFJoTTg2dVdvODEyandKSFc0RjZMMmxtbmI5dnE5ODY0Y3M3Q0h4ZWRJbmlfUmVIVzhQRlU0aW91YnFkLTYwemNSTElQejNRNA?oc=5",
+        "salience": 3.65
+      },
+      {
+        "id": "w_60",
+        "text": "IMF says Pakistan stable but warns of population pressures.",
+        "source": "Officials & Multilaterals",
+        "layer": "Official Statement",
+        "domain": "fiscal_external",
+        "date": "Wed, 16 Dec 2026 16:56",
+        "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE4zQnFiVzBCRTFJcExudkVfYURrNHptbVNfY0tYNlRfdVZnY0w3Qmc2YU8zRUdpZlBrR2syZE05NUhuTjdFb09xeVJnVzZGbldMUlo1b1NB0gFWQVVfeXFMTjNCcWJXMEJFMUlwTG52RV9hRGs0em1tU19jS1g2VF91VmdjTDdCZzZhTzNFR2lmUGtHazJkTTk1SG5ON0VvT3F5UmdXNkZuV0xSWjVvU0E?oc=5",
+        "salience": 1.6
+      },
+      {
+        "id": "w_61",
+        "text": "Pakistan says four nationals killed in Iran.",
+        "source": "Geo-Strategic Wire",
+        "layer": "Geo-Strategic",
+        "domain": "geostrategic",
+        "date": "Sun, 20 Dec 2026 15:47",
+        "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOejJiM2ZJREVSaUJJN3FPZFlwVW5qLTREMWJTTTZqRlM1Si1kSXNFYmJLLUlkSVlFVG00c2NvQ0JHM19JNGZWTlA3Vk5BWVNLYzM2c0hTdnhHNVNUeVY4QjZGQWY2LTRRTnJrU1llUF9WMjRKclhHbEdMSlFjUjhqdkRaX25HQ2xTZlhiS3VDQUo1UHBEc0VyakRWZw?oc=5",
+        "salience": 1.95
+      },
+      {
+        "id": "w_62",
+        "text": "4 Pakistanis killed, 2 injured in attack in Iran's Sistan-Baluchestan: FO.",
+        "source": "Geo-Strategic Wire",
+        "layer": "Geo-Strategic",
+        "domain": "geostrategic",
+        "date": "Sun, 20 Dec 2026 16:13",
+        "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5tcXhySmVCVXZhOFBLTFkxME9uaEhFalJhN0JTRkYxUmtVYTJvUnM1REVsWUR3NzBtQzhyUUFFOTg4VUY2Mkhseg?oc=5",
+        "salience": 1.8
+      },
+      {
+        "id": "w_63",
+        "text": "Pakistan denounces Houthi attack on Saudi Arabia's Jizan port: FO.",
+        "source": "Geo-Strategic Wire",
+        "layer": "Geo-Strategic",
+        "domain": "geostrategic",
+        "date": "Mon, 21 Dec 2026 17:28",
+        "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPOXN0SmR3OWNEVWxIdFdhMUxUMHR2N0VrLTBBZ0dBRzRoTUt4RU82TFVZSGxTbV81ckdUM1pBU1JoOTZpU0xtd0dRQjNldGFvU0psYlF5WU51a1h4cHNTN0JXT0FNVGt2aVVrOVdhVjRhMGl1b2t4Y3VoTDJpb2s3R1RKbmtTWVFSNC1qR250aTRGM2ZIcE1QTnJzUlNzUQ?oc=5",
+        "salience": 1.75
+      },
+      {
+        "id": "w_64",
+        "text": "How can Pakistan turn olive oil into an industry?",
+        "source": "Geo-Strategic Wire",
+        "layer": "Geo-Strategic",
+        "domain": "geostrategic",
+        "date": "Mon, 21 Dec 2026 01:47",
+        "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBIQ1ZjX08wdWkyREFXWktfWmtHTlFSbmVnMGNrWFJTWC1pSmVLVGVlTFBqRmZZOWc2Q0FYOEM3QS12dzZpejBLTQ?oc=5",
+        "salience": 1.65
+      },
+      {
+        "id": "w_65",
+        "text": "Dec 20, 2026 | Saudi Arabia, Pakistan hail ‘special bond’.",
+        "source": "Geo-Strategic Wire",
+        "layer": "Geo-Strategic",
+        "domain": "geostrategic",
+        "date": "Sat, 19 Dec 2026 19:00",
+        "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBmR1hIYUJ4MWZhcFF6aDlsVzJjeDNpbVNuYmNseGgxQW9xcHpYVGgzZXROcEIzd29FLTZaZk9wTkIyMHgtTmZqandjLXZIWVpiVTlwd2YxYi1WQjEwdVRBejJGdV8wa0phT2otMzlaQmZJak5pOWc?oc=5",
+        "salience": 1.6
+      },
+      {
+        "id": "w_66",
+        "text": "Barrick invokes force majeure at Pakistan mine after militant attack.",
+        "source": "Security & Borders Watch",
+        "layer": "Security",
+        "domain": "security",
+        "date": "Mon, 21 Dec 2026 11:03",
+        "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQbFZYdnEzX2NOZzVzSko3NE9NZEFybGN1T1hBQldnbEFFN0Fzdl9mbDNQYjNFelA2YmQtZ1FXSWVtUkllTkktODlnUTVBTmlQYWdZSWZpWU1ZVUU4VEhVZEhuODJYZjlxZDFIdVhTd3FWclNRRUtRS0Zqbmt3MS1qUGdad2xtYVgyRjUwanExdEc1d1pJdWVXY2Rxd0NlY2JmNlFjXy1CSEFLcnVVS2cwbl9qVmhRZ2tPUFA4MjRn?oc=5",
+        "salience": 1.95
+      },
+      {
+        "id": "w_67",
+        "text": "Severe cold disrupts life in Gilgit-Baltistan, Balochistan.",
+        "source": "Security & Borders Watch",
+        "layer": "Security",
+        "domain": "security",
+        "date": "Mon, 21 Dec 2026 01:42",
+        "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1LSnRpUHdCdkpOd0diU3VHcFpBcjlESlpUemViZWMtT3dNbXZUYW0ydTVWR0xha01mdzg2YVBIZVNNY1habXRMTw?oc=5",
+        "salience": 1.85
+      },
+      {
+        "id": "w_68",
+        "text": "Balochistan Assembly seeks action on population growth.",
+        "source": "Security & Borders Watch",
+        "layer": "Security",
+        "domain": "security",
+        "date": "Mon, 21 Dec 2026 01:42",
+        "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFAzdzJSZl93dzFXZ1oyVkxqeWZwdmNXR3ozYkxtSjZmUFFNNUhDUUFEZVBrdi14bG4wckZrUkttMW93NHFyRlh0WA?oc=5",
+        "salience": 1.75
+      },
+      {
+        "id": "w_69",
+        "text": "Balochistan CM Bugti calls for greater investment in youth.",
+        "source": "Security & Borders Watch",
+        "layer": "Security",
+        "domain": "security",
+        "date": "Mon, 21 Dec 2026 01:42",
+        "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNWjUzWmVDZXZvdEUyYWdPdVc5TE1OcE4xcUV5NWE1TEFPMlNiZE1GSFVuVlNFQ190MXM2SEFpczdwWkxHbTJDUkFYd2FtNFVKbjVtZFJRdFVULV9UVG9razR0YmVKUFZNalJmVmRyRVZoSlM5b0NtX1RuN1NFdUNxbm00Yw?oc=5",
+        "salience": 1.7
       }
     ]
   }
