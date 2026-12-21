@@ -4582,7 +4582,7 @@ window.SPRC_PORTAL_DATA = {
         "domain": "trade_industry",
         "date": "Sat, 05 Dec 2026 08:00",
         "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1lUVFOa1RXTjk0a3RuYkg2VldlUUVfRjZmVGs4Y0N5UzRSQ3k1S3A3cmxsR0NxX0NfRFhLbU1KMnlUdlB6cTVtbm1jdUNwT0R00gFWQVVfeXFMUEpLcENpVVBGSkJxN3hTUmJfcTN1bE4yQlhNY1JFWHBkRmgtaHFob1BiVWdfaGRQUFBDaF9KMlBYZnIwVTJJZ1lyNm9LMldDOEFCaVVaZ0E?oc=5",
-        "salience": 0.8
+        "salience": 0.75
       },
       {
         "id": "w_13",
@@ -4735,7 +4735,7 @@ window.SPRC_PORTAL_DATA = {
         "salience": 0.9
       },
       {
-        "id": "w_28",
+        "id": "w_27",
         "text": "After Reko Diq, Pakistan must take its case to the world.",
         "source": "Arab News Pakistan",
         "layer": "Press",
@@ -4745,7 +4745,7 @@ window.SPRC_PORTAL_DATA = {
         "salience": 0.85
       },
       {
-        "id": "w_29",
+        "id": "w_28",
         "text": "Pakistan’s Moscow visit will be judged by a train.",
         "source": "Arab News Pakistan",
         "layer": "Press",
@@ -4755,7 +4755,7 @@ window.SPRC_PORTAL_DATA = {
         "salience": 0.8
       },
       {
-        "id": "w_30",
+        "id": "w_29",
         "text": "Pakistan, Iran, China, Russia hold talks, agree to more frequent dialogue on Afghanistan.",
         "source": "Arab News Pakistan",
         "layer": "Press",
@@ -4765,7 +4765,7 @@ window.SPRC_PORTAL_DATA = {
         "salience": 0.75
       },
       {
-        "id": "w_31",
+        "id": "w_30",
         "text": "Pakistan car manufacturers blame slump in Nov. sales on delay in new auto policy.",
         "source": "Arab News Pakistan",
         "layer": "Press",
@@ -4775,7 +4775,7 @@ window.SPRC_PORTAL_DATA = {
         "salience": 2.65
       },
       {
-        "id": "w_32",
+        "id": "w_31",
         "text": "Pakistani, regional officials to meet today in Iran for talks on Afghanistan.",
         "source": "Arab News Pakistan",
         "layer": "Press",
@@ -4785,7 +4785,7 @@ window.SPRC_PORTAL_DATA = {
         "salience": 0.6
       },
       {
-        "id": "w_33",
+        "id": "w_32",
         "text": "Pakistan says $261 million subsidy shielded 20 million from US-Iran war fuel price surge.",
         "source": "Arab News Pakistan",
         "layer": "Press",
@@ -4982,7 +4982,7 @@ window.SPRC_PORTAL_DATA = {
         "domain": "fiscal_external",
         "date": "Fri, 11 Dec 2026 08:00",
         "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPa0NCVHA0U3RtUElSaHBhdW5WV2kwMG1tOUNRanB3N21kQkpCU0VhenhDR0NMR001ZTV1d09rbzFxTHYyWUhoYkNWTHBITFNGbzNYd2xPWVpBYVJRMi1aaElQYzdrUnluZ0t5cU1iMUk2SGpBNzZsMzF3MFNGbWJfWnBxeE1HMG5QQnc3N0tB?oc=5",
-        "salience": 3.6
+        "salience": 3.55
       },
       {
         "id": "w_53",
